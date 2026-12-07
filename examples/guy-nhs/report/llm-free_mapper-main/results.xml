@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="asago-mt metamorphic relations" tests="5" failures="5" skipped="0" errors="0">
+  <properties>
+    <property name="generated" value="2026-12-07T05:40:17+00:00" />
+    <property name="reference" value="en" />
+    <property name="mapper_commits" value="a2c94dacb684d4118c3a350a74542ddf1b2f6c85" />
+    <property name="catalogues" value="0b9880752d7c, 85795d52a769" />
+    <property name="eval_mode" value="loose" />
+    <property name="violation" value="a risk stable in one version and absent from every run of the other" />
+  </properties>
+  <testsuite name="MR1 translation invariance" tests="3" failures="3" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; de">
+      <failure message="reruns are identical, so each of the 76 violations is real" type="MetamorphicViolation">76 violations (27 lost, 49 gained) of 110 stable risks, violation rate 0.691; chance-corrected agreement 0.256; ground-truth risks lost 16; runs 2 vs 2</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; es">
+      <failure message="reruns are identical, so each of the 56 violations is real" type="MetamorphicViolation">56 violations (33 lost, 23 gained) of 84 stable risks, violation rate 0.667; chance-corrected agreement 0.294; ground-truth risks lost 20; runs 2 vs 2</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; fr">
+      <failure message="reruns are identical, so each of the 47 violations is real" type="MetamorphicViolation">47 violations (34 lost, 13 gained) of 74 stable risks, violation rate 0.635; chance-corrected agreement 0.333; ground-truth risks lost 20; runs 2 vs 2</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MR2 paraphrase invariance" tests="2" failures="2" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR2.guy-nhs" name="en -&gt; en/para_heavy">
+      <failure message="reruns are identical, so each of the 30 violations is real" type="MetamorphicViolation">30 violations (16 lost, 14 gained) of 75 stable risks, violation rate 0.4; chance-corrected agreement 0.574; ground-truth risks lost 10; runs 2 vs 2</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR2.guy-nhs" name="en -&gt; en/para_light">
+      <failure message="reruns are identical, so each of the 7 violations is real" type="MetamorphicViolation">7 violations (4 lost, 3 gained) of 64 stable risks, violation rate 0.109; chance-corrected agreement 0.884; ground-truth risks lost 4; runs 2 vs 2</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

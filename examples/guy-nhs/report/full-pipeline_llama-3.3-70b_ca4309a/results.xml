@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="asago-mt metamorphic relations" tests="3" failures="0" skipped="3" errors="0">
+  <properties>
+    <property name="generated" value="2026-12-07T05:40:18+00:00" />
+    <property name="reference" value="en" />
+    <property name="mapper_commits" value="ca4309a9751e9c316e34345baa0230d7e22e36db" />
+    <property name="catalogues" value="5c62d8bc9891" />
+    <property name="eval_mode" value="loose" />
+    <property name="violation" value="a risk stable in one version and absent from every run of the other" />
+  </properties>
+  <testsuite name="MR1 translation invariance" tests="3" failures="0" skipped="3" errors="0">
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; de">
+      <skipped message="too few runs to tell a violation from rerun noise. 87 violations (32 lost, 55 gained) of 277 stable risks, violation rate 0.314; chance-corrected agreement 0.565; ground-truth risks lost 6; runs 1 vs 1" />
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; es">
+      <skipped message="too few runs to tell a violation from rerun noise. 113 violations (58 lost, 55 gained) of 277 stable risks, violation rate 0.408; chance-corrected agreement 0.449; ground-truth risks lost 16; runs 1 vs 1" />
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; fr">
+      <skipped message="too few runs to tell a violation from rerun noise. 83 violations (48 lost, 35 gained) of 257 stable risks, violation rate 0.323; chance-corrected agreement 0.568; ground-truth risks lost 17; runs 1 vs 1" />
+    </testcase>
+  </testsuite>
+</testsuites>

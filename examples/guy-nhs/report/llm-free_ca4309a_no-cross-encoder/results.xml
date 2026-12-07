@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="asago-mt metamorphic relations" tests="3" failures="3" skipped="0" errors="0">
+  <properties>
+    <property name="generated" value="2026-12-07T05:40:27+00:00" />
+    <property name="reference" value="en" />
+    <property name="mapper_commits" value="ca4309a9751e9c316e34345baa0230d7e22e36db" />
+    <property name="catalogues" value="5c62d8bc9891" />
+    <property name="eval_mode" value="loose" />
+    <property name="violation" value="a risk stable in one version and absent from every run of the other" />
+  </properties>
+  <testsuite name="MR1 translation invariance" tests="3" failures="3" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; de">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">162 violations (17 lost, 145 gained) of 302 stable risks, violation rate 0.536; chance-corrected agreement 0.3; ground-truth risks lost 5; runs 5 vs 5</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; es">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">147 violations (35 lost, 112 gained) of 269 stable risks, violation rate 0.546; chance-corrected agreement 0.306; ground-truth risks lost 10; runs 5 vs 5</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; fr">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">131 violations (36 lost, 95 gained) of 252 stable risks, violation rate 0.52; chance-corrected agreement 0.346; ground-truth risks lost 9; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
