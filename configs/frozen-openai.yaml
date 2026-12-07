@@ -1,0 +1,39 @@
+# Part 1 configuration: "the documented OpenAI setup", frozen.
+# Recorded here so every replay and every live run (`asago-mt run --config`) names
+# exactly what produced it. Secrets are referenced by variable name only.
+name: frozen-openai-part1
+mapper:
+  repo: https://github.com/asago-ai/asago-policy-mapper
+  commit: ca4309a9751e9c316e34345baa0230d7e22e36db
+  trace_schema_version: "0.3"
+catalogue:
+  package: ai-atlas-nexus
+  source: git+https://github.com/IBM/ai-atlas-nexus.git
+  commit: c7a53040c45761376993386b0416a2b977591426  # the mapper's uv.lock pin at the commit above
+env:
+  POLICY_MAPPER_BASE_URL: https://api.openai.com/v1
+  POLICY_MAPPER_MODEL: gpt-6-luna
+  POLICY_MAPPER_BI_ENCODER_MODEL: https://api.openai.com/v1
+  POLICY_MAPPER_BI_ENCODER_MODEL_NAME: text-embedding-3-large
+  POLICY_MAPPER_MAX_OUTPUT_TOKENS: "8192"
+  POLICY_MAPPER_OUTPUT_TOKEN_PARAMETER: max_completion_tokens
+secrets:
+  - POLICY_MAPPER_API_KEY
+  - POLICY_MAPPER_BI_ENCODER_API_KEY
+extract_args:
+  - --temperature
+  - "1.0"            # current models reject temperature 0
+  - --no-cross-encoder
+  - --query-instruction
+  - ""
+  - --query-gen
+  - --grounding-passes
+  - "3"
+  - --no-expand-siblings  # mapper default is on; off in Part 1
+  - --no-causal-synthesis
+runs_per_case: 2      # what Part 1 used; use 3 or more for noise-aware checks
+# Optional: prices per million tokens, so run records and reports show cost.
+# pricing:
+#   prompt_per_mtok: 0.0
+#   completion_per_mtok: 0.0
+#   currency: USD

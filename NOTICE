@@ -1,0 +1,29 @@
+asago-policy-mapper cross-lingual testing harness (asago-mt)
+Copyright 2026 Bowen Xu
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The harness code is the licensed work.
+This repository also contains material from others, listed below with its own terms.
+
+1. asago-policy-mapper (https://github.com/asago-ai/asago-policy-mapper), Apache License 2.0,
+   copyright the asago-policy-mapper authors:
+   - tests/upstream_schema/eval_ca4309a.py and tests/upstream_schema/models_ca4309a.py, vendored
+     unchanged (below their headers) from commit ca4309a, used only in tests;
+   - src/asago_mt/data/risk_to_category.sssom.tsv, the risk-to-category mapping shipped with the
+     mapper (its header declares CC BY 4.0);
+   - benchmark/sources/asago-policy-examples/ground_truth/guy-nhs.yaml, upstream ground truth
+     (evals/ground_truth/guy-nhs.yaml).
+
+2. AI Atlas Nexus (https://github.com/IBM/ai-atlas-nexus), Apache License 2.0:
+   src/asago_mt/data/catalogue_graph.json is a snapshot of its risk catalogue's structure (risk
+   names, groups, mappings) with embedding similarities computed from its descriptions.
+
+3. Guy's and St Thomas' NHS Foundation Trust, "Artificial Intelligence (AI) IT Security and
+   Information Governance Policy", version 1 (effective June 2024), as distributed in
+   asago-policy-mapper's policy_examples:
+   - benchmark/sources/asago-policy-examples/originals/guy-nhs.pdf and examples/guy-nhs/guy-nhs.pdf
+     (unchanged copies);
+   - benchmark/sources/asago-policy-examples/text/guy-nhs/: its Markdown conversion and the German,
+     French, Spanish and English-paraphrase versions derived from it for testing.
+   The policy remains the work of its authors. It is included only as a test input; the Apache
+   License of this repository does not apply to it. Machine translations and paraphrases are not
+   official versions of the policy.

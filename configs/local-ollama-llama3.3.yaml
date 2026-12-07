@@ -1,0 +1,36 @@
+# Full pipeline on a local model, for runs without an API key.
+# Same pipeline flags as frozen-openai.yaml (query generation, judge, 3 grounding passes,
+# no sibling expansion, no causal synthesis); only the LLM and the embedding model differ:
+#   - LLM: Llama 3.3 70B (Q4_K_M) served by Ollama's OpenAI-compatible endpoint on this machine
+#   - embeddings: the mapper's default local bi-encoder (all-mpnet-base-v2, English-trained),
+#     because text-embedding-3-large needs an OpenAI key
+# Results are therefore NOT comparable with Part 1 numbers; use this config to exercise the
+# whole pipeline (judge, grounding, variant grounding) and its localisation, not to reproduce Part 1.
+name: local-ollama-llama3.3
+mapper:
+  repo: https://github.com/asago-ai/asago-policy-mapper
+  commit: ca4309a9751e9c316e34345baa0230d7e22e36db
+  trace_schema_version: "0.3"
+catalogue:
+  package: ai-atlas-nexus
+  source: git+https://github.com/IBM/ai-atlas-nexus.git
+  commit: c7a53040c45761376993386b0416a2b977591426
+env:
+  POLICY_MAPPER_BASE_URL: http://localhost:11434/v1
+  POLICY_MAPPER_MODEL: llama3.3:latest
+  POLICY_MAPPER_MAX_OUTPUT_TOKENS: "8192"
+secrets: []
+extract_args:
+  - --temperature
+  - "1.0"            # as in frozen-openai.yaml, so rerun noise is comparable in kind
+  - --query-instruction
+  - ""
+  - --no-cross-encoder
+  - --query-gen
+  - --grounding-passes
+  - "3"
+  - --no-expand-siblings
+  - --no-causal-synthesis
+  - --max-concurrent
+  - "4"              # one local GPU model; more parallel calls only queue
+runs_per_case: 3

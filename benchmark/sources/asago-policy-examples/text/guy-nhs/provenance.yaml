@@ -1,0 +1,85 @@
+# Provenance of each language version of the Guy's and St Thomas' AI policy.
+document: guy-nhs.pdf
+title: Guy's and St Thomas' NHS Foundation Trust, Artificial Intelligence (AI) IT Security and Information Governance Policy, version 1 (effective June 2024)
+picked: by the project owner as the focus case (healthcare; the better known of the two NHS policies in upstream policy_examples)
+known_gaps: >-
+  The upstream PDF has 9 pages, but its footer reads "Page 9 of 13": Appendix A (risk assessment and
+  countermeasures) and Appendix B, referenced in sections 5.3.1, 5.3.3 and 9, are not in the upstream copy.
+  The upstream ground truth was made from the same 9 pages.
+versions:
+  en:
+    method: conversion
+    source: ../../originals/guy-nhs.pdf
+    tool: asago_policy_mapper.extract.parse.parse_document (docling) @ ca4309a9751e9c316e34345baa0230d7e22e36db
+    raw_output: en.docling.md
+    cleanup: >-
+      mechanical, meaning-preserving fixes of page-break artefacts so the text can be translated line by
+      line: removed 9 "<!-- image -->" placeholders; rejoined 5 sentences split across pages (sections 2,
+      4.4, 5.2.4, 5.4.1, 5.5.2); moved the 2 footnotes that landed mid-text to a Footnotes section at the
+      end; decoded "&amp;" to "&". Source typos (e.g. "Governnment") are kept.
+    note: all language versions enter the mapper as Markdown, so chunking treats them alike
+  de:
+    method: machine-translation
+    source: en.md
+    translator: claude-opus-5-5 (subagent, fresh context)
+    date: "2026-11-21"
+    locale: de-DE
+    instructions: >-
+      line-for-line, meaning-preserving, formal register; section numbers, URLs, acronyms, organisation
+      and law names kept; quoted titles of cited English documents kept in English verbatim; modal force
+      kept exactly (must / must not / should / may)
+    reviewed: independent model review (claude-opus-5-5, separate agent), not a human bilingual review
+    review_log: review-de.md
+  fr:
+    method: machine-translation
+    source: en.md
+    translator: claude-opus-5-5 (subagent, fresh context)
+    date: "2026-11-21"
+    locale: fr-FR
+    instructions: >-
+      line-for-line, meaning-preserving, formal register; section numbers, URLs, acronyms, organisation
+      and law names kept; quoted titles of cited English documents kept in English verbatim; modal force
+      kept exactly (must / must not / should / may)
+    reviewed: independent model review (claude-opus-5-5, separate agent), not a human bilingual review
+    review_log: review-fr.md
+  es:
+    method: machine-translation
+    source: en.md
+    translator: claude-opus-5-5 (subagent, fresh context)
+    date: "2026-11-21"
+    locale: es-ES
+    instructions: >-
+      line-for-line, meaning-preserving, formal register; section numbers, URLs, acronyms, organisation
+      and law names kept; quoted titles of cited English documents kept in English verbatim; modal force
+      kept exactly (must / must not / should / may)
+    reviewed: independent model review (claude-opus-5-5, separate agent), not a human bilingual review
+    review_log: review-es.md
+  en/para_light:
+    method: machine-paraphrase
+    strength: light
+    source: en.md
+    paraphraser: claude-opus-5-5 (subagent, fresh context)
+    date: "2026-12-06"
+    instructions: >-
+      line-for-line, meaning-preserving and natural-sounding formal NHS policy prose; sentence
+      structure and clause order kept, wording changed naturally; modal force kept exactly (must /
+      must not / should / may); numbers, dates, section numbers, acronyms, organisation, law and
+      product names, URLs, quotations and cited document titles kept verbatim; AI-risk terms of art
+      kept where no equally standard alternative exists
+    reviewed: independent model review (claude-opus-5-5, separate agent) of meaning and naturalness, not a human review
+    review_log: review-en-para_light.md
+  en/para_heavy:
+    method: machine-paraphrase
+    strength: heavy
+    source: en.md
+    paraphraser: claude-opus-5-5 (subagent, fresh context)
+    date: "2026-12-06"
+    instructions: >-
+      line-for-line, meaning-preserving and natural-sounding formal NHS policy prose; sentences
+      restructured (voice, clause order, phrasing) as if written by a different author; modal force
+      kept exactly, rephrased only with an exact equivalent (must -> is required to); numbers, dates,
+      section numbers, acronyms, organisation, law and product names, URLs, quotations and cited
+      document titles kept verbatim; AI-risk terms of art kept where no equally standard
+      alternative exists
+    reviewed: independent model review (claude-opus-5-5, separate agent) of meaning, modal force and naturalness, not a human review
+    review_log: review-en-para_heavy.md

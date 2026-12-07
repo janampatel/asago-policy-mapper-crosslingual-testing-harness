@@ -1,0 +1,9 @@
+upstream: https://github.com/asago-ai/asago-policy-mapper
+commit: b8ac8876beec6593ef5685d7d7e64cc94f9cc55b
+note: Copied unchanged from policy_examples/ and evals/ground_truth/. Only the guy-nhs
+  example is included in this repository; the other examples are in the upstream repository.
+  The policy is a third-party document (see NOTICE).
+originals:
+  guy-nhs.pdf: 2b8b67f921667356cdde8133324dca090321e871fc247d77181d8658ffe1ca39
+ground_truth:
+  guy-nhs.yaml: 0cc25dc102d727f9a6696b22d21147f459dbcd350a3ebf4e622e480fff67f469

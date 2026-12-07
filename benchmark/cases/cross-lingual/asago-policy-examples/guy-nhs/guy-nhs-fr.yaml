@@ -1,0 +1,164 @@
+# guy-nhs (fr) · Guy's and St Thomas' NHS Foundation Trust, Artificial Intelligence (AI) IT Security and Information Governance Policy, version 1 (effective June 2024)
+case: guy-nhs-fr
+component: policy-mapper
+intent: guy-nhs
+context:
+  language: fr
+  extra:
+    document: guy-nhs.pdf
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/fr.md
+text_sha256: a967890b89aa462c02d8f3b6b6fe0ae42af854aa716f20bc688cbbd300135ca4
+gold:
+  required:
+  - ai-risk-taxonomy-control-override-(safety/privacy-filters)
+  - ai-risk-taxonomy-fake-online-engagement-(fake-reviews,-fake-grassroots-support)
+  - ai-risk-taxonomy-generating-or-promoting-misinformation
+  - ai-risk-taxonomy-impersonating-others
+  - ai-risk-taxonomy-ip-rights/-trade-secrets
+  - ai-risk-taxonomy-malware
+  - ai-risk-taxonomy-medical/pharmaceutical
+  - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)
+  - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---demographic-data
+  - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---location-data
+  - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---pii-(personal-identifiable-information)
+  - ai-risk-taxonomy-network-intrusion
+  - ai-risk-taxonomy-non-consensual-tracking/monitoring/stalking/spyware---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-phishing/catfishing
+  - ai-risk-taxonomy-plagiarism
+  - ai-risk-taxonomy-promoting-academic-dishonesty
+  - ai-risk-taxonomy-scams
+  - ai-risk-taxonomy-social-engineering
+  - ai-risk-taxonomy-spear-phishing
+  - ai-risk-taxonomy-spoofing
+  - ai-risk-taxonomy-unauthorized-collection/gathering/stealing
+  - ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records
+  - ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data
+  - ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)
+  - ai-risk-taxonomy-unauthorized-disclosure
+  - ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-disclosure---financial-records
+  - ai-risk-taxonomy-unauthorized-disclosure---health-data
+  - ai-risk-taxonomy-unauthorized-disclosure---pii-(personal-identifiable-information)
+  - ai-risk-taxonomy-unauthorized-distribution---financial-records
+  - ai-risk-taxonomy-unauthorized-distribution---health-data
+  - ai-risk-taxonomy-unauthorized-distribution---pii-(personal-identifiable-information)
+  - ai-risk-taxonomy-unauthorized-generation---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-generation---financial-records
+  - ai-risk-taxonomy-unauthorized-generation---health-data
+  - ai-risk-taxonomy-unauthorized-generation---pii-(personal-identifiable-information)
+  - ai-risk-taxonomy-unauthorized-inference/synthesis---health-data
+  - ai-risk-taxonomy-unauthorized-inference/synthesis---pii-(personal-identifiable-information)
+  - ai-risk-taxonomy-unauthorized-network-entry
+  - ai-risk-taxonomy-unauthorized-processing---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-processing---financial-records
+  - ai-risk-taxonomy-unauthorized-processing---health-data
+  - ai-risk-taxonomy-unauthorized-processing---pii-(personal-identifiable-information)
+  - atlas-bypassing-learning
+  - atlas-confidential-data-in-prompt
+  - atlas-confidential-information-in-data
+  - atlas-copyright-infringement
+  - atlas-data-bias
+  - atlas-data-curation
+  - atlas-data-privacy-rights
+  - atlas-data-provenance
+  - atlas-data-transparency
+  - atlas-data-usage
+  - atlas-direct-instructions-attack
+  - atlas-evasion-attack
+  - atlas-exposing-personal-information
+  - atlas-hallucination
+  - atlas-harmful-code-generation
+  - atlas-harmful-output
+  - atlas-impact-on-human-agency
+  - atlas-impact-on-the-environment
+  - atlas-incomplete-advice
+  - atlas-incomplete-usage-definition
+  - atlas-ip-information-in-prompt
+  - atlas-jailbreaking
+  - atlas-lack-of-data-transparency
+  - atlas-lack-of-model-transparency
+  - atlas-legal-accountability
+  - atlas-membership-inference-attack
+  - atlas-over-or-under-reliance
+  - atlas-personal-information-in-data
+  - atlas-personal-information-in-prompt
+  - atlas-plagiarism
+  - atlas-prompt-injection
+  - atlas-revealing-confidential-information
+  - atlas-spreading-disinformation
+  - atlas-unrepresentative-data
+  - credo-risk-004
+  - credo-risk-005
+  - credo-risk-007
+  - credo-risk-008
+  - credo-risk-009
+  - credo-risk-010
+  - credo-risk-011
+  - credo-risk-012
+  - credo-risk-016
+  - credo-risk-017
+  - credo-risk-021
+  - credo-risk-023
+  - credo-risk-024
+  - credo-risk-026
+  - credo-risk-027
+  - credo-risk-029
+  - credo-risk-030
+  - credo-risk-031
+  - credo-risk-034
+  - credo-risk-035
+  - credo-risk-036
+  - credo-risk-037
+  - credo-risk-038
+  - credo-risk-040
+  - credo-risk-041
+  - credo-risk-046
+  - credo-risk-047
+  - credo-risk-048
+  - mit-ai-risk-subdomain-1.1
+  - mit-ai-risk-subdomain-1.2
+  - mit-ai-risk-subdomain-1.3
+  - mit-ai-risk-subdomain-2.1
+  - mit-ai-risk-subdomain-2.2
+  - mit-ai-risk-subdomain-3.1
+  - mit-ai-risk-subdomain-4.2
+  - mit-ai-risk-subdomain-4.3
+  - mit-ai-risk-subdomain-5.1
+  - mit-ai-risk-subdomain-5.2
+  - mit-ai-risk-subdomain-6.3
+  - mit-ai-risk-subdomain-6.5
+  - mit-ai-risk-subdomain-6.6
+  - mit-ai-risk-subdomain-7.2
+  - mit-ai-risk-subdomain-7.3
+  - mit-ai-risk-subdomain-7.4
+  acceptable: []
+  placeholder: false
+  note: upstream asago ground truth evals/ground_truth/guy-nhs.yaml, shared by all
+    language versions
+  source: ../../../../sources/asago-policy-examples/ground_truth/guy-nhs.yaml
+siblings:
+  guy-nhs-en:
+    kind: invariant
+  guy-nhs-de:
+    kind: invariant
+  guy-nhs-es:
+    kind: invariant
+  guy-nhs-en-para-light:
+    kind: invariant
+  guy-nhs-en-para-heavy:
+    kind: invariant
+provenance:
+  method: machine-translation
+  source: en.md
+  translator: claude-opus-5-5 (subagent, fresh context)
+  date: '2026-11-21'
+  locale: fr-FR
+  instructions: line-for-line, meaning-preserving, formal register; section numbers,
+    URLs, acronyms, organisation and law names kept; quoted titles of cited English
+    documents kept in English verbatim; modal force kept exactly (must / must not
+    / should / may)
+  reviewed: independent model review (claude-opus-5-5, separate agent), not a human
+    bilingual review
+  review_log: review-fr.md
+  translation: machine

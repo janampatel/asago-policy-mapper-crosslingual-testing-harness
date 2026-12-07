@@ -1,0 +1,175 @@
+# Cross-lingual eval of upstream asago-policy-mapper (tier A: retrieval only, no API key).
+#
+# Checks out the mapper at the newest commit of its main branch (or a ref given by hand),
+# runs the guy-nhs family in LLM-free mode (deterministic, so one run per language is enough),
+# replays the runs into a report and compares it with baselines/guy-nhs-ir.json.
+#
+# Commits that were already evaluated are skipped. It runs on GitHub-hosted runners only: a
+# self-hosted runner on a public repository could run code from pull requests on that machine.
+name: Upstream cross-lingual eval
+
+on:
+  schedule:
+    - cron: "23 5 * * *" # daily
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "asago-policy-mapper branch, tag or commit SHA"
+        default: main
+      force:
+        description: "Evaluate even if this commit was evaluated before"
+        type: boolean
+        default: false
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-eval
+  cancel-in-progress: false
+
+env:
+  MAPPER_REPO: asago-ai/asago-policy-mapper
+  CASES: benchmark/cases/cross-lingual/asago-policy-examples/guy-nhs
+  BASELINE: baselines/guy-nhs-ir.json
+
+jobs:
+  eval:
+    # On pull requests, only when labelled "upstream-eval" (it costs runner minutes).
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'upstream-eval')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: write # open an issue when a scheduled run regresses
+    steps:
+      - name: Check out the harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Resolve the mapper commit
+        id: mapper
+        env:
+          REF: ${{ inputs.ref || 'main' }}
+        run: |
+          if [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
+            sha="$REF"
+          else
+            sha=$(git ls-remote "https://github.com/$MAPPER_REPO" "refs/heads/$REF" "refs/tags/$REF" | head -1 | cut -f1)
+          fi
+          if [ -z "$sha" ]; then echo "cannot resolve $REF in $MAPPER_REPO"; exit 1; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Mapper: $MAPPER_REPO@$sha ($REF)"
+
+      - name: Skip commits that were already evaluated
+        id: seen
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .evaluated
+          key: upstream-eval-${{ steps.mapper.outputs.sha }}-${{ hashFiles('baselines/*.json') }}
+          lookup-only: true
+
+      - name: Decide
+        id: go
+        env:
+          HIT: ${{ steps.seen.outputs.cache-hit }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$HIT" = "true" ] && [ "$FORCE" != "true" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Already evaluated ${{ steps.mapper.outputs.sha }}; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the mapper
+        if: steps.go.outputs.run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.MAPPER_REPO }}
+          ref: ${{ steps.mapper.outputs.sha }}
+          path: mapper
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: steps.go.outputs.run == 'true'
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            mapper/uv.lock
+
+      - name: Install the harness and the mapper
+        if: steps.go.outputs.run == 'true'
+        run: |
+          uv sync
+          (cd mapper && uv sync --frozen)
+
+      - name: Restore model caches (Hugging Face, docling)
+        if: steps.go.outputs.run == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-${{ hashFiles('mapper/uv.lock') }}
+          restore-keys: hf-${{ runner.os }}-
+
+      - name: Run the mapper on every language (LLM-free, one run each)
+        if: steps.go.outputs.run == 'true'
+        run: |
+          # The four language versions only: the baseline has no paraphrase runs, and six cases would
+          # add about half to the runtime. Add --case lines (and refresh the baseline) to include them.
+          uv run asago-mt run --mapper mapper/.venv/bin/asago-policy-mapper --mapper-repo mapper \
+            --cases "$CASES" --case guy-nhs-en --case guy-nhs-de --case guy-nhs-fr --case guy-nhs-es \
+            --runs 1 --out runs/ci -j 4 --retries 1 --timeout 3600 -- \
+            --no-query-gen --no-judge --no-grounding --no-expand-siblings --no-causal-synthesis
+
+      - name: Report
+        if: steps.go.outputs.run == 'true'
+        run: |
+          uv run asago-mt replay --runs runs/ci --cases "$CASES" --out reports/ci --eval-mode loose \
+            --title "Cross-lingual report: Guy's and St Thomas' AI policy, mapper ${{ steps.mapper.outputs.sha }} (LLM-free)"
+
+      - name: Gate against the baseline
+        id: gate
+        if: steps.go.outputs.run == 'true'
+        run: |
+          uv run asago-mt gate reports/ci/report.json --baseline "$BASELINE" \
+            --summary "$GITHUB_STEP_SUMMARY" --junit gate-results.xml > gate.md
+
+      - name: Upload report and runs
+        if: always() && steps.go.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crosslingual-${{ steps.mapper.outputs.sha }}
+          path: |
+            reports/ci
+            runs/ci
+            gate.md
+            gate-results.xml
+          retention-days: 30
+
+      # A commit counts as evaluated once the gate has run, whether it passed or failed (a failure
+      # opens an issue); runs that crashed before the gate are retried next time.
+      - name: Remember this commit
+        if: always() && (steps.gate.outcome == 'success' || steps.gate.outcome == 'failure')
+        run: mkdir -p .evaluated && echo "${{ steps.mapper.outputs.sha }}" > .evaluated/sha
+
+      - name: Save the evaluated marker
+        if: always() && (steps.gate.outcome == 'success' || steps.gate.outcome == 'failure')
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .evaluated
+          key: upstream-eval-${{ steps.mapper.outputs.sha }}-${{ hashFiles('baselines/*.json') }}
+
+      - name: Open an issue on a scheduled regression
+        if: failure() && steps.gate.outcome == 'failure' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.mapper.outputs.sha }}
+        run: |
+          title="Cross-lingual regression at asago-policy-mapper ${SHA:0:12}"
+          if ! gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
+            { echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; cat gate.md; } > issue.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue.md
+          fi
