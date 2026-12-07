@@ -1,4 +1,4 @@
-# asago-policy-mapper-crosslingual-testing-framework
+# asago-policy-mapper-crosslingual-testing-harness
 
 A metamorphic testing harness for the [asago Policy Mapper](https://github.com/asago-ai/asago-policy-mapper),
 starting with cross-lingual consistency. It sits outside the mapper: it reads the
