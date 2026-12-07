@@ -4,6 +4,11 @@ A metamorphic testing harness for the [asago Policy Mapper](https://github.com/a
 starting with cross-lingual consistency. It sits outside the mapper: it reads the
 mapper's own `risk-extraction.json` traces and never changes the mapper.
 
+![How the harness works: one AI policy becomes several versions that mean the same (the English original, translations and paraphrases); the asago Policy Mapper runs on each version several times; their risk sets should be identical, so the harness compares them against the mapper's own rerun noise, flags risks one version finds and another never does, explains where each was lost, scores each version against the ground truth, and writes reports.](docs/images/how-it-works.svg)
+
+The same policy, written differently, should map to the same risks. The harness checks exactly
+that, and explains every risk that goes missing.
+
 - **No labels needed.** Language versions of one AI policy should yield the same risks
   (a metamorphic relation with Δ = none). Agreement across languages is judged against the
   mapper's own rerun agreement, so LLM noise is not mistaken for a language effect.

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How the cross-lingual metamorphic testing harness works</title>
+  <desc id="d">One AI policy is turned into versions that mean the same: the English original, translations and paraphrases. The asago Policy Mapper runs on each version several times. Their risk sets should be identical; the harness compares them against the mapper's own rerun noise, flags risks found in one version but never in another, explains where each was lost, scores each version against the ground truth, and writes reports.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B778C"/>
+    </marker>
+  </defs>
+
+  <!-- canvas -->
+  <rect x="1" y="1" width="1198" height="588" rx="16" fill="#FFFFFF" stroke="#D6DCE4" stroke-width="2"/>
+
+  <!-- step headers -->
+  <g font-size="18" font-weight="700" fill="#1F2A44">
+    <circle cx="46" cy="44" r="14" fill="#2F5D8A"/><text x="46" y="50" fill="#FFFFFF" text-anchor="middle" font-size="16">1</text>
+    <text x="70" y="50">Versions of one policy</text>
+    <circle cx="344" cy="44" r="14" fill="#2F5D8A"/><text x="344" y="50" fill="#FFFFFF" text-anchor="middle" font-size="16">2</text>
+    <text x="368" y="50">Run the mapper</text>
+    <circle cx="614" cy="44" r="14" fill="#2F5D8A"/><text x="614" y="50" fill="#FFFFFF" text-anchor="middle" font-size="16">3</text>
+    <text x="638" y="50">Risks each version yields</text>
+    <circle cx="894" cy="44" r="14" fill="#2F5D8A"/><text x="894" y="50" fill="#FFFFFF" text-anchor="middle" font-size="16">4</text>
+    <text x="918" y="50">Compare and explain</text>
+  </g>
+
+  <!-- 1: the policy and its versions -->
+  <rect x="32" y="74" width="250" height="44" rx="8" fill="#EEF2F7"/>
+  <path d="M48 82 h18 l8 8 v20 h-26 z" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="2"/>
+  <path d="M66 82 v8 h8" fill="none" stroke="#2F5D8A" stroke-width="2"/>
+  <text x="86" y="101" font-size="15" fill="#1F2A44" font-weight="700">One AI policy</text>
+  <line x1="157" y1="118" x2="157" y2="134" stroke="#6B778C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g font-size="16" fill="#1F2A44">
+    <rect x="32" y="140" width="250" height="76" rx="10" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="2"/>
+    <text x="50" y="172" font-weight="700">English</text>
+    <text x="50" y="196" font-size="14" fill="#4A5568">the original text</text>
+
+    <rect x="32" y="240" width="250" height="76" rx="10" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="2"/>
+    <text x="50" y="272" font-weight="700">German · French · Spanish</text>
+    <text x="50" y="296" font-size="14" fill="#4A5568">translations</text>
+
+    <rect x="32" y="340" width="250" height="76" rx="10" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="2"/>
+    <text x="50" y="372" font-weight="700">English, reworded</text>
+    <text x="50" y="396" font-size="14" fill="#4A5568">paraphrases, same meaning</text>
+  </g>
+  <text x="157" y="442" font-size="14" fill="#4A5568" text-anchor="middle" font-style="italic">all say the same thing</text>
+
+  <!-- arrows 1 -> 2 -->
+  <g stroke="#6B778C" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="284" y1="178" x2="326" y2="178"/>
+    <line x1="284" y1="278" x2="326" y2="278"/>
+    <line x1="284" y1="378" x2="326" y2="378"/>
+  </g>
+
+  <!-- 2: the mapper -->
+  <rect x="330" y="140" width="210" height="276" rx="12" fill="#1F2A44"/>
+  <text x="435" y="252" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">asago</text>
+  <text x="435" y="278" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Policy Mapper</text>
+  <text x="435" y="312" font-size="14" fill="#C9D3E3" text-anchor="middle">each version,</text>
+  <text x="435" y="332" font-size="14" fill="#C9D3E3" text-anchor="middle">run several times</text>
+
+  <!-- arrows 2 -> 3 -->
+  <g stroke="#6B778C" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="542" y1="178" x2="596" y2="178"/>
+    <line x1="542" y1="278" x2="596" y2="278"/>
+    <line x1="542" y1="378" x2="596" y2="378"/>
+  </g>
+
+  <!-- 3: risk sets (each row compared with English) -->
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="600" y="148" width="240" height="60" rx="10" fill="#F4F6F9"/>
+    <rect x="610" y="163" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="630" y="183" fill="#1F2A44">R1</text>
+    <rect x="654" y="163" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="674" y="183" fill="#1F2A44">R2</text>
+    <rect x="698" y="163" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="718" y="183" fill="#1F2A44">R3</text>
+    <rect x="742" y="163" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="762" y="183" fill="#1F2A44">R4</text>
+    <rect x="600" y="248" width="240" height="60" rx="10" fill="#F4F6F9"/>
+    <rect x="610" y="263" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="630" y="283" fill="#1F2A44">R1</text>
+    <rect x="654" y="263" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="674" y="283" fill="#1F2A44">R2</text>
+    <rect x="698" y="263" width="40" height="30" rx="15" fill="#FFFFFF" stroke="#C8641E" stroke-width="2" stroke-dasharray="5 4"/><text x="718" y="283" fill="#C8641E">R3</text>
+    <rect x="742" y="263" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="762" y="283" fill="#1F2A44">R4</text>
+    <rect x="786" y="263" width="40" height="30" rx="15" fill="#FBE3D2" stroke="#C8641E" stroke-width="2"/><text x="806" y="283" fill="#9A4410">R5</text>
+    <rect x="600" y="348" width="240" height="60" rx="10" fill="#F4F6F9"/>
+    <rect x="610" y="363" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="630" y="383" fill="#1F2A44">R1</text>
+    <rect x="654" y="363" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="674" y="383" fill="#1F2A44">R2</text>
+    <rect x="698" y="363" width="40" height="30" rx="15" fill="#DCE7F3"/><text x="718" y="383" fill="#1F2A44">R3</text>
+    <rect x="742" y="363" width="40" height="30" rx="15" fill="#FFFFFF" stroke="#C8641E" stroke-width="2" stroke-dasharray="5 4"/><text x="762" y="383" fill="#C8641E">R4</text>
+  </g>
+  <!-- legend -->
+  <g font-size="13" fill="#4A5568">
+    <rect x="604" y="428" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#C8641E" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="640" y="442">missing</text>
+    <rect x="704" y="428" width="30" height="18" rx="9" fill="#FBE3D2" stroke="#C8641E" stroke-width="2"/>
+    <text x="740" y="442">extra (vs. English)</text>
+  </g>
+
+  <!-- arrow 3 -> 4 -->
+  <line x1="844" y1="278" x2="872" y2="278" stroke="#6B778C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4: compare and explain -->
+  <rect x="878" y="74" width="290" height="372" rx="12" fill="#F4F6F9"/>
+  <g font-size="14" fill="#4A5568">
+    <rect x="894" y="94" width="5" height="52" rx="2" fill="#2F5D8A"/>
+    <text x="910" y="110" font-size="15" font-weight="700" fill="#1F2A44">Expected</text>
+    <text x="910" y="129">every version yields the same risks</text>
+    <text x="910" y="146">(the metamorphic relation)</text>
+
+    <rect x="894" y="164" width="5" height="52" rx="2" fill="#2F5D8A"/>
+    <text x="910" y="180" font-size="15" font-weight="700" fill="#1F2A44">Noise floor</text>
+    <text x="910" y="199">the same text run twice: how much</text>
+    <text x="910" y="216">the mapper varies on its own</text>
+
+    <rect x="894" y="234" width="5" height="52" rx="2" fill="#C8641E"/>
+    <text x="910" y="250" font-size="15" font-weight="700" fill="#1F2A44">Violation</text>
+    <text x="910" y="269">a risk one version finds and</text>
+    <text x="910" y="286">another never does</text>
+
+    <rect x="894" y="304" width="5" height="52" rx="2" fill="#2F5D8A"/>
+    <text x="910" y="320" font-size="15" font-weight="700" fill="#1F2A44">Explain</text>
+    <text x="910" y="339">the pipeline stage that lost it,</text>
+    <text x="910" y="356">e.g. retrieval or grounding</text>
+
+    <rect x="894" y="374" width="5" height="52" rx="2" fill="#2F5D8A"/>
+    <text x="910" y="390" font-size="15" font-weight="700" fill="#1F2A44">Score</text>
+    <text x="910" y="409">recall and precision against the</text>
+    <text x="910" y="426">policy’s ground-truth risks</text>
+  </g>
+
+  <!-- outputs -->
+  <line x1="1023" y1="448" x2="1023" y2="474" stroke="#6B778C" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="32" y="480" width="1136" height="86" rx="12" fill="#EEF2F7"/>
+  <text x="52" y="512" font-size="16" font-weight="700" fill="#1F2A44">Outputs</text>
+  <g font-size="14" fill="#1F2A44">
+    <rect x="52" y="526" width="196" height="28" rx="6" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="2"/>
+    <text x="150" y="545" text-anchor="middle" font-weight="700">report.md · the overview</text>
+    <rect x="260" y="526" width="160" height="28" rx="6" fill="#FFFFFF" stroke="#C9D0DA"/>
+    <text x="340" y="545" text-anchor="middle">detailed_results.md</text>
+    <rect x="432" y="526" width="110" height="28" rx="6" fill="#FFFFFF" stroke="#C9D0DA"/>
+    <text x="487" y="545" text-anchor="middle">report.json</text>
+    <rect x="554" y="526" width="170" height="28" rx="6" fill="#FFFFFF" stroke="#C9D0DA"/>
+    <text x="639" y="545" text-anchor="middle">results.xml (JUnit)</text>
+    <rect x="736" y="526" width="140" height="28" rx="6" fill="#FFFFFF" stroke="#C9D0DA"/>
+    <text x="806" y="545" text-anchor="middle">violations.jsonl</text>
+    <rect x="888" y="526" width="110" height="28" rx="6" fill="#FFFFFF" stroke="#C9D0DA"/>
+    <text x="943" y="545" text-anchor="middle">metrics.csv</text>
+  </g>
+  <text x="1010" y="512" font-size="13" fill="#4A5568">plus a CI gate that</text>
+  <text x="1010" y="530" font-size="13" fill="#4A5568">checks every new</text>
+  <text x="1010" y="548" font-size="13" fill="#4A5568">mapper commit</text>
+</svg>
