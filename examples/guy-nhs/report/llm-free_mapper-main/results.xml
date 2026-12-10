@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="asago-mt metamorphic relations" tests="5" failures="5" skipped="0" errors="0">
   <properties>
-    <property name="generated" value="2026-12-07T05:40:17+00:00" />
+    <property name="generated" value="2026-12-10T04:03:27+00:00" />
     <property name="reference" value="en" />
     <property name="mapper_commits" value="a2c94dacb684d4118c3a350a74542ddf1b2f6c85" />
     <property name="catalogues" value="0b9880752d7c, 85795d52a769" />

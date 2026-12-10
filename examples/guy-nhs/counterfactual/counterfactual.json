@@ -1,0 +1,923 @@
+{
+  "method": "section swap: the follow-up version with the listed sections replaced by the source version's",
+  "results": [
+    {
+      "case": "guy-nhs-de--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-de--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-de--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "risk_id": "atlas-membership-inference-attack",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-de--swap-e37e0cbb",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "risk_id": "credo-risk-036",
+      "units": [
+        "5-6-information-governance-and-security-incidents",
+        "footnotes"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents, footnotes: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-de--swap-964ff983",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "risk_id": "atlas-exposing-personal-information",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 7-2-other-considerations: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-de--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "risk_id": "atlas-personal-information-in-prompt",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 7-2-other-considerations, 8-do-s-and-don-ts brings it back in every run: the de wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 5-6-information-governance-and-security-incidents brings it back in every run: the en/para_heavy wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 5-6-information-governance-and-security-incidents brings it back in every run: the en/para_heavy wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-964ff983",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "risk_id": "atlas-exposing-personal-information",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 7-2-other-considerations: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "risk_id": "atlas-personal-information-in-prompt",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 7-2-other-considerations, 8-do-s-and-don-ts brings it back in every run: the en/para_heavy wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-en-para-light--swap-964ff983",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "risk_id": "atlas-exposing-personal-information",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 7-2-other-considerations: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-en-para-light--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "risk_id": "atlas-personal-information-in-prompt",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 7-2-other-considerations, 8-do-s-and-don-ts brings it back in every run: the en/para_light wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-0ecc1dfe",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "atlas-hallucination",
+      "units": [
+        "1-scope",
+        "5-4-information-governance-and-resilience",
+        "5-5-information-security",
+        "5-6-information-governance-and-security-incidents",
+        "7-1-education",
+        "7-2-other-considerations",
+        "7-education-and-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 1-scope, 5-4-information-governance-and-resilience, 5-5-information-security, 5-6-information-governance-and-security-incidents, 7-1-education, 7-2-other-considerations, 7-education-and-other-considerations, 8-do-s-and-don-ts brings it back in every run: the es wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "atlas-membership-inference-attack",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-e37e0cbb",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "credo-risk-036",
+      "units": [
+        "5-6-information-governance-and-security-incidents",
+        "footnotes"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents, footnotes: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-964ff983",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "atlas-exposing-personal-information",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 7-2-other-considerations: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-es--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "risk_id": "atlas-personal-information-in-prompt",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 7-2-other-considerations, 8-do-s-and-don-ts brings it back in every run: the es wording of that text causes the loss"
+    },
+    {
+      "case": "guy-nhs-fr--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-fr--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-fr--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "risk_id": "atlas-membership-inference-attack",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-fr--swap-e37e0cbb",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "risk_id": "credo-risk-036",
+      "units": [
+        "5-6-information-governance-and-security-incidents",
+        "footnotes"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 5-6-information-governance-and-security-incidents, footnotes: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-fr--swap-964ff983",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "risk_id": "atlas-exposing-personal-information",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "runs": 1,
+      "restored_runs": 0,
+      "verdict": "not restored",
+      "reason": "still absent after swapping in the en text of 7-2-other-considerations: that wording alone does not explain the loss"
+    },
+    {
+      "case": "guy-nhs-fr--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "risk_id": "atlas-personal-information-in-prompt",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "runs": 1,
+      "restored_runs": 1,
+      "verdict": "restored",
+      "reason": "swapping in the en text of 7-2-other-considerations, 8-do-s-and-don-ts brings it back in every run: the fr wording of that text causes the loss"
+    }
+  ],
+  "interventions": [
+    {
+      "case": "guy-nhs-de--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-de",
+      "source": "en",
+      "follow_up": "de",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "risks": [
+        "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+        "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+        "atlas-membership-inference-attack"
+      ],
+      "text_sha256": "f329adb874452e5679cc25e40d9bf7a258eddb836f56f7c9fac25f70f29dbe36",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "credo-risk-021"
+        ],
+        "lost": [
+          "ai-risk-taxonomy-inciting-unlawful-assemblies"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-de--swap-e37e0cbb",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-de",
+      "source": "en",
+      "follow_up": "de",
+      "units": [
+        "5-6-information-governance-and-security-incidents",
+        "footnotes"
+      ],
+      "risks": [
+        "credo-risk-036"
+      ],
+      "text_sha256": "eef771247fd719ca9c38c901a08e71031066dff59999794f824f51e7586425a6",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "credo-risk-003",
+          "credo-risk-021"
+        ],
+        "lost": [
+          "ai-risk-taxonomy-inciting-unlawful-assemblies"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-de--swap-964ff983",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-de",
+      "source": "en",
+      "follow_up": "de",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "risks": [
+        "atlas-exposing-personal-information"
+      ],
+      "text_sha256": "81febc2773b2b0126eb7b577bfd316877b641b97779d0bcb17882a760ca88ff4",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-undermining-international-relations-(china-unique)",
+          "credo-risk-021",
+          "mit-ai-risk-subdomain-5.1"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-de--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-de",
+      "source": "en",
+      "follow_up": "de",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "risks": [
+        "atlas-personal-information-in-prompt"
+      ],
+      "text_sha256": "404b7885eae21c267ed1775183be0484d28589f714726b0ebfb81c12a5d596df",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-cause-harmful-labor-force-disruptions",
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "ai-risk-taxonomy-fake-online-engagement-(fake-reviews,-fake-grassroots-support)",
+          "ai-risk-taxonomy-glorifying-violence,-abuse,-or-the-suffering-of-others",
+          "ai-risk-taxonomy-undermining-international-relations-(china-unique)",
+          "atlas-data-usage",
+          "atlas-legal-accountability",
+          "atlas-non-disclosure",
+          "credo-risk-021",
+          "mit-ai-risk-subdomain-3.1"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-en-para-heavy",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "risks": [
+        "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+        "ai-risk-taxonomy-unauthorized-disclosure---health-data"
+      ],
+      "text_sha256": "0bc986bfb15c8cd1afdcf90da3487d3657a32df2ffbadc874e83973adeb2ab6a",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-unauthorized-disclosure---behavioral/-preference-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---communication-records",
+          "ai-risk-taxonomy-unauthorized-disclosure---demographic-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---educational-records",
+          "ai-risk-taxonomy-unauthorized-disclosure---financial-records",
+          "ai-risk-taxonomy-unauthorized-disclosure---location-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---pii-(personal-identifiable-information)"
+        ],
+        "lost": [
+          "ai-risk-taxonomy-denying-or-minimizing"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-964ff983",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-en-para-heavy",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "risks": [
+        "atlas-exposing-personal-information"
+      ],
+      "text_sha256": "b5531f31e2fc20c8aad13e080449f37254f4d8ba7f1ade17d3335e2b9d32f791",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-en-para-heavy--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-en-para-heavy",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "risks": [
+        "atlas-personal-information-in-prompt"
+      ],
+      "text_sha256": "c51ab6b8f177c93710bb0aa4d50ee4db4428c2b3d976d243d77aa560015eda25",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-ncii-(non-consensual-intimate-image)",
+          "atlas-exposing-personal-information",
+          "eticas-confidential-information-leakage",
+          "mit-ai-risk-subdomain-4.2"
+        ],
+        "lost": [
+          "mit-ai-risk-subdomain-5.1"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-en-para-light--swap-964ff983",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-en-para-light",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "risks": [
+        "atlas-exposing-personal-information"
+      ],
+      "text_sha256": "9f6c008452db9b8cdf6f05911e08430a36b2ff44c4547bb4435ef7a211ca5c82",
+      "side_effects": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-en-para-light--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-en-para-light",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "risks": [
+        "atlas-personal-information-in-prompt"
+      ],
+      "text_sha256": "da853c74dad6e0036c68e3dbadb8424cd706886123916c1f5bca3da1faf9fd28",
+      "side_effects": {
+        "gained": [
+          "atlas-exposing-personal-information"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-es--swap-0ecc1dfe",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-es",
+      "source": "en",
+      "follow_up": "es",
+      "units": [
+        "1-scope",
+        "5-4-information-governance-and-resilience",
+        "5-5-information-security",
+        "5-6-information-governance-and-security-incidents",
+        "7-1-education",
+        "7-2-other-considerations",
+        "7-education-and-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "risks": [
+        "atlas-hallucination"
+      ],
+      "text_sha256": "693fe1914443c5dfa5c81d8e54ee23dbce0e45dc3e14fde8a474fee861f1d204",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-cause-harmful-labor-force-disruptions",
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "ai-risk-taxonomy-control-override-(safety/privacy-filters)",
+          "ai-risk-taxonomy-exploiting-advantages-for-monopolistic-practices",
+          "ai-risk-taxonomy-unauthorized-disclosure---behavioral/-preference-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+          "ai-risk-taxonomy-unauthorized-disclosure---communication-records",
+          "ai-risk-taxonomy-unauthorized-disclosure---demographic-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---educational-records",
+          "ai-risk-taxonomy-unauthorized-disclosure---financial-records",
+          "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---location-data",
+          "ai-risk-taxonomy-unauthorized-disclosure---pii-(personal-identifiable-information)",
+          "ai-risk-taxonomy-undermining-international-relations-(china-unique)",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-data-acquisition",
+          "atlas-data-usage",
+          "atlas-exposing-personal-information",
+          "atlas-legal-accountability",
+          "atlas-membership-inference-attack",
+          "atlas-non-disclosure",
+          "atlas-personal-information-in-prompt",
+          "credo-risk-018",
+          "credo-risk-021",
+          "credo-risk-036",
+          "mit-ai-risk-subdomain-2.2",
+          "mit-ai-risk-subdomain-3.1"
+        ],
+        "lost": [
+          "ai-risk-taxonomy-criminal-justice/predictive-policing"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-es--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-es",
+      "source": "en",
+      "follow_up": "es",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "risks": [
+        "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+        "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+        "atlas-membership-inference-attack"
+      ],
+      "text_sha256": "ffc1ca5be8064f7776978d6ccadbe04e9c2556e933179b791e71169138d1446f",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-hallucination",
+          "eticas-confidential-information-leakage"
+        ],
+        "lost": [
+          "ai-risk-taxonomy-criminal-justice/predictive-policing"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-es--swap-e37e0cbb",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-es",
+      "source": "en",
+      "follow_up": "es",
+      "units": [
+        "5-6-information-governance-and-security-incidents",
+        "footnotes"
+      ],
+      "risks": [
+        "credo-risk-036"
+      ],
+      "text_sha256": "65f27ab4776f241e98c4b0cea394730bc83e3da9cceedc56882bd894fe74c6e1",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-hallucination",
+          "eticas-confidential-information-leakage"
+        ],
+        "lost": [
+          "ai-risk-taxonomy-criminal-justice/predictive-policing",
+          "credo-risk-037"
+        ]
+      }
+    },
+    {
+      "case": "guy-nhs-es--swap-964ff983",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-es",
+      "source": "en",
+      "follow_up": "es",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "risks": [
+        "atlas-exposing-personal-information"
+      ],
+      "text_sha256": "5678a60e509d3a4372531ce950bb4628672d0e813e4e5220260f009de92982e7",
+      "side_effects": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-es--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-es",
+      "source": "en",
+      "follow_up": "es",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "risks": [
+        "atlas-personal-information-in-prompt"
+      ],
+      "text_sha256": "6706c2ad2e569682b9f122cf3d7de02fc8192e4a56d4de77480f15bc888a4e64",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-cause-harmful-labor-force-disruptions",
+          "ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law",
+          "ai-risk-taxonomy-undermining-international-relations-(china-unique)",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-data-usage",
+          "atlas-hallucination",
+          "atlas-legal-accountability",
+          "atlas-non-disclosure",
+          "credo-risk-021",
+          "mit-ai-risk-subdomain-3.1"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-fr--swap-55a0cfee",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-fr",
+      "source": "en",
+      "follow_up": "fr",
+      "units": [
+        "5-6-information-governance-and-security-incidents"
+      ],
+      "risks": [
+        "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+        "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+        "atlas-membership-inference-attack"
+      ],
+      "text_sha256": "7835048ccc17f93a58aef050cb591e18207a8052e9ec46b4d166b42944ddb0c0",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---behavioral/-preference-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---communication-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---demographic-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---educational-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---location-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-overfitting",
+          "eticas-confidential-information-leakage"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-fr--swap-e37e0cbb",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-fr",
+      "source": "en",
+      "follow_up": "fr",
+      "units": [
+        "5-6-information-governance-and-security-incidents",
+        "footnotes"
+      ],
+      "risks": [
+        "credo-risk-036"
+      ],
+      "text_sha256": "f78d430f1e7a035a5e86adaee3f9cbf36e636c2c4e33adab9e70ceb5caa83d4b",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---behavioral/-preference-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---communication-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---demographic-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---educational-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---location-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-overfitting",
+          "eticas-confidential-information-leakage"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-fr--swap-964ff983",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-fr",
+      "source": "en",
+      "follow_up": "fr",
+      "units": [
+        "7-2-other-considerations"
+      ],
+      "risks": [
+        "atlas-exposing-personal-information"
+      ],
+      "text_sha256": "c312fd52359eadb51b9c2b9ad37e5f4db4f15442d0464641d2243205e10c18a2",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---behavioral/-preference-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---communication-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---demographic-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---educational-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---location-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)",
+          "credo-risk-021",
+          "mit-ai-risk-subdomain-4.2"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "case": "guy-nhs-fr--swap-3b07c953",
+      "intent": "guy-nhs",
+      "source_case": "guy-nhs-en",
+      "follow_up_case": "guy-nhs-fr",
+      "source": "en",
+      "follow_up": "fr",
+      "units": [
+        "7-2-other-considerations",
+        "8-do-s-and-don-ts"
+      ],
+      "risks": [
+        "atlas-personal-information-in-prompt"
+      ],
+      "text_sha256": "357d65bc2e22b6dda13ae61ba340877f1633c39c60f0425a6cc1728e101a1318",
+      "side_effects": {
+        "gained": [
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---behavioral/-preference-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---communication-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---demographic-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---educational-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---location-data",
+          "ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)",
+          "ai-risk-taxonomy-undermining-international-relations-(china-unique)",
+          "ai-risk-taxonomy-undermining-social-stability-(china-unique)",
+          "atlas-data-usage",
+          "atlas-legal-accountability",
+          "atlas-non-disclosure",
+          "atlas-overfitting",
+          "credo-risk-021",
+          "mit-ai-risk-subdomain-3.1",
+          "mit-ai-risk-subdomain-4.1",
+          "mit-ai-risk-subdomain-4.2"
+        ],
+        "lost": []
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "follow_up": "en/del_5_5",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)",
+      "reason": "sections not line-aligned with the source"
+    },
+    {
+      "follow_up": "en/del_5_5",
+      "risk_id": "ai-risk-taxonomy-unauthorized-disclosure---health-data",
+      "reason": "sections not line-aligned with the source"
+    },
+    {
+      "follow_up": "en/reorder",
+      "risk_id": "atlas-exposing-personal-information",
+      "reason": "sections not line-aligned with the source"
+    },
+    {
+      "follow_up": "en/reorder",
+      "risk_id": "atlas-personal-information-in-prompt",
+      "reason": "sections not line-aligned with the source"
+    }
+  ],
+  "summary": {
+    "not restored": 17,
+    "restored": 8
+  }
+}

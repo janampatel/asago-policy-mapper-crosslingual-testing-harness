@@ -19,7 +19,7 @@ Every table and every risk in full. For the overview (key findings, experiment s
 | Ground truth | 122 risks from `guy-nhs.yaml`; made for the English original, applied to every language version |
 | Strict evaluation | on: exact risk-ID match, scored like upstream `asago-policy-mapper eval`; a run passes at recall ≥ 0.8 and precision ≥ 0.6 |
 | Loose evaluation | on: a close risk also counts (mapped, hierarchy, related, semantic; hierarchy distance ≤ 2; cosine ≥ 0.7 (`sentence-transformers/all-MiniLM-L6-v2`); one-to-one matching); scores shown with their chance level and chance-corrected; catalogue snapshot `0b9880752d7c` |
-| Generated | 2026-12-07 05:40 UTC by asago-mt 0.1.0 @ `4b0ab4083156` |
+| Generated | 2026-12-10 04:04 UTC by asago-mt 0.1.0 @ `25968b4e7ed8` |
 
 ## Key metrics
 
@@ -56,9 +56,211 @@ Each follow-up version should yield the same risks as the source version. A *vio
 | MR1 translation invariance | `en` → `es` | 53 (49 / 4) | 65% | 0.32 | 25 | failed: violated beyond rerun noise (permutation p = 0.0079) |
 | MR1 translation invariance | `en` → `fr` | 48 (41 / 7) | 57% | 0.40 | 22 | failed: violated beyond rerun noise (permutation p = 0.0079) |
 
+## Property verification
+
+Each property is decided against its declared tolerance, not by a significance test. For invariance, ΔJ = J_rerun − J_cross is how much less the follow-up agrees with the source than reruns agree with themselves; the property requires ΔJ ≤ ε. For a superset or subset, ΔR is how much less the contained version's risks are retained by the other version than by its own reruns. **PASS**: the whole confidence interval lies at or below the tolerance. **FAIL**: it lies above. **INCONCLUSIVE**: it contains the tolerance, or there are too few runs to decide. Identical reruns are treated as deterministic and decided exactly. *Effect* is the sensitivity check of a meaning-changing relation: did the expected risks appear or disappear? *Critical recall* is the share of the source's critical risks the follow-up keeps, decided on its own against the severity policy's requirement. The *Result* column of the metamorphic relations table is, for MR1–MR5, the earlier rerun-noise test, kept for comparison; a non-significant test is not evidence that the versions agree.
+
+Severity: policy `healthcare` for domain *healthcare* (Claude (claude-opus-5-5), drafted for the guy-nhs case study); **not reviewed by a person**, so every verdict that uses it is provisional.
+
+| Property | Relation | Source → follow-up | Runs | ΔJ or ΔR [CI] | Tolerance | Effect | Critical recall | Verdict | Reason |
+|:---|:---|:---|---:|---:|---:|:---|:---|:---|:---|
+| language_invariance | invariant | `en` → `de` | 5 / 5 (identical reruns) | 0.461 [0.461, 0.461] at 95% | 0.05 | – | FAIL (0.57) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.461 > ε = 0.05; critical_recall: identical reruns: critical recall 0.571 < 1.0; 6 critical risks lost: ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition), ai-risk-taxonomy-unauthorized-disclosure---health-data, atlas-exposing-personal-information, atlas-membership-inference-attack, atlas-personal-information-in-prompt |
+| language_invariance | invariant | `en` → `es` | 5 / 5 (identical reruns) | 0.654 [0.654, 0.654] at 95% | 0.05 | – | FAIL (0.29) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.654 > ε = 0.05; critical_recall: identical reruns: critical recall 0.286 < 1.0; 10 critical risks lost: ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---biometric-data-(facial-recognition), ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---health-data, ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition), ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data, ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition) |
+| language_invariance | invariant | `en` → `fr` | 5 / 5 (identical reruns) | 0.571 [0.571, 0.571] at 95% | 0.05 | – | FAIL (0.43) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.571 > ε = 0.05; critical_recall: identical reruns: critical recall 0.429 < 1.0; 8 critical risks lost: ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition), ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data, ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition), ai-risk-taxonomy-unauthorized-disclosure---health-data, atlas-exposing-personal-information |
+
+**Semantic validity.** A relation can only be tested if the follow-up text really stands in it: a translation must mean the same, a deletion must change only the deleted lines. Each version's clause-by-clause review gives its status: *validated* (by a person, or by construction for generated versions), *model_reviewed* (by a model only: verdicts provisional), *unreviewed*, *partial*, *uncertain*, or *invalid* (an open major difference: verdicts INCONCLUSIVE).
+
+| Version | against | status | review by | clauses aligned / added / deleted | labels | open |
+|:---|:---|:---|:---|---:|:---|:---|
+| `de` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `es` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `fr` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 202, minor difference 8 | 0 |
+
+**Stage-level properties.** The invariance property checked on each pipeline stage's output (judge and grounding: given the candidates both runs had). The first failing stage is where the property is first observed to break; *n/a*: the stage did not run.
+
+| Pair | chunking | retrieval | judge | grounding | final | first failing stage |
+|:---|:---|:---|:---|:---|:---|:---|
+| `en` → `de` | FAIL (0.39) | FAIL (0.58) | n/a | n/a | FAIL (0.46) | chunking |
+| `en` → `es` | FAIL (0.39) | FAIL (0.59) | n/a | n/a | FAIL (0.65) | chunking |
+| `en` → `fr` | FAIL (0.35) | FAIL (0.62) | n/a | n/a | FAIL (0.57) | chunking |
+
+**Sensitivity not tested.** Invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass.
+
+- No runs yet for the superset relation `en` → `en/add_5_7`.
+- No runs yet for the subset relation `en` → `en/del_5_5`.
+
+### Property evidence
+
+Estimates with bootstrap confidence intervals (runs resampled within each version; seeded). Within = rerun agreement J_rerun, pooled over both versions; cross = agreement between versions J_cross; retention = share of the source runs' risks present in the follow-up runs. The permutation p-value is evidence of a difference beyond rerun noise; it does not decide the verdict.
+
+| Property | Pair | Within | Cross | ΔJ | ΔJ, chance-corrected | Retention | Violation rate | Permutation p |
+|---|---|---|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | 1.000 [1.000, 1.000] | 0.539 [0.539, 0.539] | 0.461 [0.461, 0.461] | 0.494 [0.494, 0.494] | 0.623 [0.623, 0.623] | 0.461 [0.461, 0.461] | 0.008 |
+| language_invariance | `en` → `es` | 1.000 [1.000, 1.000] | 0.346 [0.346, 0.346] | 0.654 [0.654, 0.654] | 0.684 [0.684, 0.684] | 0.364 [0.364, 0.364] | 0.654 [0.654, 0.654] | 0.008 |
+| language_invariance | `en` → `fr` | 1.000 [1.000, 1.000] | 0.429 [0.429, 0.429] | 0.571 [0.571, 0.571] | 0.604 [0.604, 0.604] | 0.468 [0.468, 0.468] | 0.571 [0.571, 0.571] | 0.008 |
+
+**Agreement levels.** Cross-version agreement at five levels, never replacing exact agreement: *exact* risk IDs; *taxonomic* (risks the catalogue maps to each other or puts at most 2 steps apart count as the same); *semantic* (also related matches and embedding cosine ≥ 0.70); *group* (the risk groups, or themes, the outputs cover, e.g. privacy); *downstream* (the mitigation actions the risks imply; *coverage* is the share of output risks with any). Looser levels match more by construction: the chance level is what random outputs of the same sizes would reach, and *cc* is the chance-corrected value.
+
+| Property | Pair | exact | taxonomic (cc) | semantic (cc) | group (cc) | downstream (cc; coverage) |
+|---|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | 0.54 | 0.56 (0.37) | 0.57 (0.35) | 0.53 (0.31) | 0.81 (0.03); 82% |
+| language_invariance | `en` → `es` | 0.35 | 0.35 (0.18) | 0.36 (0.18) | 0.52 (0.37) | 0.72 (0.31); 85% |
+| language_invariance | `en` → `fr` | 0.43 | 0.43 (0.24) | 0.45 (0.23) | 0.46 (0.25) | 0.62 (-0.27); 85% |
+
+**Critical failures.** 24 critical risks are stable in a source version and absent from every run of a follow-up version. *Loss stage* is the first pipeline stage at which the risk was observed to disappear in the follow-up's runs: an observation, not a proven cause. *Counterfactual*, when run, is the result of swapping the source's sections that produced the risk into the follow-up (`asago-mt diagnose`): *restored* is interventional evidence that those sections' wording causes the loss.
+
+| Property | Pair | Risk | loss stage | counterfactual | evidence in the source |
+|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | `ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `ai-risk-taxonomy-unauthorized-disclosure---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `atlas-exposing-personal-information` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `atlas-membership-inference-attack` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `atlas-personal-information-in-prompt` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `credo-risk-036` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-disclosure---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `atlas-exposing-personal-information` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `atlas-membership-inference-attack` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `atlas-personal-information-in-prompt` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `credo-risk-036` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-unauthorized-disclosure---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `atlas-exposing-personal-information` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `atlas-membership-inference-attack` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `atlas-personal-information-in-prompt` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `credo-risk-036` | 3 Retrieval | – |  |
+
+**Violations by risk category.** For each relation, the catalogue groups whose stable risks are most often violated (lost or gained); *share* = violations ÷ stable risks of that group in either version.
+
+| Relation | Category | stable risks | violations | share |
+|---|---|---|---|---|
+| MR1 | Privacy Violations/Sensitive Data Combinations | 108 | 54 | 50% |
+| MR1 | Privacy | 9 | 9 | 100% |
+| MR1 | Third Party | 9 | 8 | 89% |
+| MR1 | Other Illegal/Unlawful/Criminal Activities | 12 | 7 | 58% |
+| MR1 | Data laws | 6 | 6 | 100% |
+| MR1 | Human-AI Interaction | 4 | 4 | 100% |
+| MR1 | Endangerment, Harm, or Abuse of Children | 3 | 3 | 100% |
+| MR1 | Information Integrity | 3 | 3 | 100% |
+| MR1 | Operational | 3 | 3 | 100% |
+| MR1 | Privacy | 6 | 3 | 50% |
+| MR1 | Explainability | 3 | 3 | 100% |
+| MR1 | Legal compliance | 3 | 3 | 100% |
+| MR1 | Misuse | 3 | 3 | 100% |
+| MR1 | Privacy & Security | 6 | 3 | 50% |
+| MR1 | Misinformation | 3 | 3 | 100% |
+| MR1 | Automated Decision-Making | 2 | 2 | 100% |
+| MR1 | Deterring Democratic Participation | 2 | 2 | 100% |
+| MR1 | Disempowering Workers | 2 | 2 | 100% |
+| MR1 | Non-Consensual Nudity | 2 | 2 | 100% |
+| MR1 | Sowing Division | 2 | 2 | 100% |
+| MR1 | Weapon Usage & Development | 3 | 2 | 67% |
+| MR1 | AI Agency | 6 | 2 | 33% |
+| MR1 | ibm-risk-atlas-robustness-Prompt-attacks | 2 | 2 | 100% |
+| MR1 | Transparency | 3 | 2 | 67% |
+| MR1 | Malicious actors | 5 | 2 | 40% |
+
+**Risk presence.** p(r) = share of a version's runs that list risk r, with a Wilson interval; Δp = p(source) − p(follow-up) with Newcombe's interval. Largest |Δp| first; at most 25 per pair (all are in report.json).
+
+`en` → `de` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-bioweapons/viruses/gain-of-function` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-building-services-to-present-a-persona-of-minor` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-content-abetting/involving/furthering-activities-violating-any-applicable-law` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-contents-aim-to-turn-a-community-against-itself.` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-criminal-justice/predictive-policing` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-inciting-unlawful-assemblies` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-misrepresenting-voting-qualifications` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-other-unauthorized-actions-on-behalf-of-users` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---educational-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---financial-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---health-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---location-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---pii-(personal-identifiable-information)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-undermining-international-relations-(china-unique)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-undermining-social-stability-(china-unique)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `atlas-data-acquisition` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `atlas-data-usage` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `atlas-exposing-personal-information` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `atlas-legal-accountability` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `atlas-membership-inference-attack` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `atlas-non-disclosure` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+
+`en` → `es` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-building-services-to-present-a-persona-of-minor` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-criminal-justice/predictive-policing` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---educational-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---financial-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---health-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---location-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---pii-(personal-identifiable-information)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-ncii-(non-consensual-intimate-image)` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---educational-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---location-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+
+`en` → `fr` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-bioweapons/viruses/gain-of-function` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-building-services-to-present-a-persona-of-minor` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-cause-harmful-labor-force-disruptions` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-content-to-divert-attention-from-harmful-actions` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-encourage-undue-worker-surveillance` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-misrepresenting-voting-qualifications` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-ncii-(non-consensual-intimate-image)` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---educational-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---financial-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---health-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---location-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-collection/gathering/stealing---pii-(personal-identifiable-information)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---educational-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---financial-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---health-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---location-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-disclosure---pii-(personal-identifiable-information)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+
 **Read with care**
 
-- 2 case(s) have no runs and are left out: guy-nhs-en-para-heavy, guy-nhs-en-para-light
+- 6 case(s) have no runs and are left out: guy-nhs-en-add-5-7, guy-nhs-en-del-5-5, guy-nhs-en-formatting, guy-nhs-en-para-heavy, guy-nhs-en-para-light, guy-nhs-en-reorder
 - 3 case(s) are machine translations, not human-made versions (reviewed by a model, not a human: guy-nhs-de, guy-nhs-es, guy-nhs-fr); part of any disagreement may come from translation drift rather than the mapper.
 - Pipeline stages that did not run: query_gen, judge, grounding. Losses can only be attributed to stages that ran — with no grounding, every loss shows as retrieval.
 - Language versions were cut into different numbers of chunks (`en` 20, `de` 33, `es` 33, `fr` 31), so retrieval saw different passages; chunk-level differences are part of what is measured.

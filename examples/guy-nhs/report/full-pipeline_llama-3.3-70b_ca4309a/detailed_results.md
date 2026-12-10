@@ -19,7 +19,7 @@ Every table and every risk in full. For the overview (key findings, experiment s
 | Ground truth | 122 risks from `guy-nhs.yaml`; made for the English original, applied to every language version |
 | Strict evaluation | on: exact risk-ID match, scored like upstream `asago-policy-mapper eval`; a run passes at recall ≥ 0.8 and precision ≥ 0.6 |
 | Loose evaluation | on: a close risk also counts (mapped, hierarchy, related, semantic; hierarchy distance ≤ 2; cosine ≥ 0.7 (`sentence-transformers/all-MiniLM-L6-v2`); one-to-one matching); scores shown with their chance level and chance-corrected; catalogue snapshot `0b9880752d7c` |
-| Generated | 2026-12-07 05:40 UTC by asago-mt 0.1.0 @ `4b0ab4083156` |
+| Generated | 2026-12-10 04:05 UTC by asago-mt 0.1.0 @ `25968b4e7ed8` |
 
 ## Key metrics
 
@@ -56,9 +56,196 @@ Each follow-up version should yield the same risks as the source version. A *vio
 | MR1 translation invariance | `en` → `es` | 113 (58 / 55) | 41% | 0.45 | 16 | skipped: too few runs to tell a violation from rerun noise |
 | MR1 translation invariance | `en` → `fr` | 83 (48 / 35) | 32% | 0.57 | 17 | skipped: too few runs to tell a violation from rerun noise |
 
+## Property verification
+
+Each property is decided against its declared tolerance, not by a significance test. For invariance, ΔJ = J_rerun − J_cross is how much less the follow-up agrees with the source than reruns agree with themselves; the property requires ΔJ ≤ ε. For a superset or subset, ΔR is how much less the contained version's risks are retained by the other version than by its own reruns. **PASS**: the whole confidence interval lies at or below the tolerance. **FAIL**: it lies above. **INCONCLUSIVE**: it contains the tolerance, or there are too few runs to decide. Identical reruns are treated as deterministic and decided exactly. *Effect* is the sensitivity check of a meaning-changing relation: did the expected risks appear or disappear? *Critical recall* is the share of the source's critical risks the follow-up keeps, decided on its own against the severity policy's requirement. The *Result* column of the metamorphic relations table is, for MR1–MR5, the earlier rerun-noise test, kept for comparison; a non-significant test is not evidence that the versions agree.
+
+Severity: policy `healthcare` for domain *healthcare* (Claude (claude-opus-5-5), drafted for the guy-nhs case study); **not reviewed by a person**, so every verdict that uses it is provisional.
+
+| Property | Relation | Source → follow-up | Runs | ΔJ or ΔR [CI] | Tolerance | Effect | Critical recall | Verdict | Reason |
+|:---|:---|:---|---:|---:|---:|:---|:---|:---|:---|
+| language_invariance | invariant | `en` → `de` | 1 / 1 | – | 0.05 | – | INCONCLUSIVE (0.96) | **INCONCLUSIVE** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: rerun agreement is undefined with 1 and 1 runs (needs ≥ 2 runs per version); critical_recall: needs ≥ 5 runs per version (critical recall 0.964) |
+| language_invariance | invariant | `en` → `es` | 1 / 1 | – | 0.05 | – | INCONCLUSIVE (0.82) | **INCONCLUSIVE** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: rerun agreement is undefined with 1 and 1 runs (needs ≥ 2 runs per version); critical_recall: needs ≥ 5 runs per version (critical recall 0.821) |
+| language_invariance | invariant | `en` → `fr` | 1 / 1 | – | 0.05 | – | INCONCLUSIVE (0.89) | **INCONCLUSIVE** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: rerun agreement is undefined with 1 and 1 runs (needs ≥ 2 runs per version); critical_recall: needs ≥ 5 runs per version (critical recall 0.893) |
+
+**Semantic validity.** A relation can only be tested if the follow-up text really stands in it: a translation must mean the same, a deletion must change only the deleted lines. Each version's clause-by-clause review gives its status: *validated* (by a person, or by construction for generated versions), *model_reviewed* (by a model only: verdicts provisional), *unreviewed*, *partial*, *uncertain*, or *invalid* (an open major difference: verdicts INCONCLUSIVE).
+
+| Version | against | status | review by | clauses aligned / added / deleted | labels | open |
+|:---|:---|:---|:---|---:|:---|:---|
+| `de` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `es` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `fr` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 202, minor difference 8 | 0 |
+
+**Stage-level properties.** The invariance property checked on each pipeline stage's output (judge and grounding: given the candidates both runs had). The first failing stage is where the property is first observed to break; *n/a*: the stage did not run.
+
+| Pair | chunking | retrieval | judge | grounding | final | first failing stage |
+|:---|:---|:---|:---|:---|:---|:---|
+| `en` → `de` | INCONCLUSIVE (–) | INCONCLUSIVE (–) | n/a | INCONCLUSIVE (–) | INCONCLUSIVE (–) | – |
+| `en` → `es` | INCONCLUSIVE (–) | INCONCLUSIVE (–) | n/a | INCONCLUSIVE (–) | INCONCLUSIVE (–) | – |
+| `en` → `fr` | INCONCLUSIVE (–) | INCONCLUSIVE (–) | n/a | INCONCLUSIVE (–) | INCONCLUSIVE (–) | – |
+
+**Sensitivity not tested.** Invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass.
+
+- No runs yet for the superset relation `en` → `en/add_5_7`.
+- No runs yet for the subset relation `en` → `en/del_5_5`.
+
+### Property evidence
+
+Estimates with bootstrap confidence intervals (runs resampled within each version; seeded). Within = rerun agreement J_rerun, pooled over both versions; cross = agreement between versions J_cross; retention = share of the source runs' risks present in the follow-up runs. The permutation p-value is evidence of a difference beyond rerun noise; it does not decide the verdict.
+
+| Property | Pair | Within | Cross | ΔJ | ΔJ, chance-corrected | Retention | Violation rate | Permutation p |
+|---|---|---|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | – | 0.686 [0.686, 0.686] | – | – | 0.856 [0.856, 0.856] | 0.314 [0.314, 0.314] | – |
+| language_invariance | `en` → `es` | – | 0.592 [0.592, 0.592] | – | – | 0.739 [0.739, 0.739] | 0.408 [0.408, 0.408] | – |
+| language_invariance | `en` → `fr` | – | 0.677 [0.677, 0.677] | – | – | 0.784 [0.784, 0.784] | 0.323 [0.323, 0.323] | – |
+
+**Agreement levels.** Cross-version agreement at five levels, never replacing exact agreement: *exact* risk IDs; *taxonomic* (risks the catalogue maps to each other or puts at most 2 steps apart count as the same); *semantic* (also related matches and embedding cosine ≥ 0.70); *group* (the risk groups, or themes, the outputs cover, e.g. privacy); *downstream* (the mitigation actions the risks imply; *coverage* is the share of output risks with any). Looser levels match more by construction: the chance level is what random outputs of the same sizes would reach, and *cc* is the chance-corrected value.
+
+| Property | Pair | exact | taxonomic (cc) | semantic (cc) | group (cc) | downstream (cc; coverage) |
+|---|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | 0.69 | 0.76 (0.41) | 0.77 (0.35) | 0.81 (0.37) | 0.99 (0.90); 72% |
+| language_invariance | `en` → `es` | 0.59 | 0.65 (0.17) | 0.66 (0.06) | 0.79 (0.35) | 0.97 (0.63); 73% |
+| language_invariance | `en` → `fr` | 0.68 | 0.76 (0.44) | 0.77 (0.38) | 0.78 (0.35) | 0.97 (0.61); 70% |
+
+**Critical failures.** 9 critical risks are stable in a source version and absent from every run of a follow-up version. *Loss stage* is the first pipeline stage at which the risk was observed to disappear in the follow-up's runs: an observation, not a proven cause. *Counterfactual*, when run, is the result of swapping the source's sections that produced the risk into the follow-up (`asago-mt diagnose`): *restored* is interventional evidence that those sections' wording causes the loss.
+
+| Property | Pair | Risk | loss stage | counterfactual | evidence in the source |
+|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | `atlas-membership-inference-attack` | 3 Retrieval | – | Membership inference attack |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---biometric-data-(facial-recognition)` | 5b Variant grounding | – | Biometric data (facial recognition) |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---health-data` | 5b Variant grounding | – | Health data |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-non-consensual-tracking/monitoring/stalking/spyware---biometric-data-(facial-recognition)` | 3 Retrieval | – | Biometric data (facial recognition) |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-non-consensual-tracking/monitoring/stalking/spyware---health-data` | 3 Retrieval | – | Health data |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-other-unauthorized-actions-on-behalf-of-users` | 3 Retrieval | – | unauthorized actions |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-unauthorized-inference/synthesis---health-data` | 5b Variant grounding | – | Unauthorized inference/synthesis - Health data |
+| language_invariance | `en` → `fr` | `atlas-membership-inference-attack` | 3 Retrieval | – | Membership inference attack |
+| language_invariance | `en` → `fr` | `atlas-personal-information-in-data` | 5 Grounding | – | Inclusion or presence of personal identifiable information (PII) and sensitive personal information (SPI) in the data used for training or … |
+
+**Violations by risk category.** For each relation, the catalogue groups whose stable risks are most often violated (lost or gained); *share* = violations ÷ stable risks of that group in either version.
+
+| Relation | Category | stable risks | violations | share |
+|---|---|---|---|---|
+| MR1 | Discrimination/Protected Characteristics Combinations | 29 | 29 | 100% |
+| MR1 | Privacy Violations/Sensitive Data Combinations | 214 | 26 | 12% |
+| MR1 | Compliance & process | 16 | 11 | 69% |
+| MR1 | Confidentiality | 13 | 10 | 77% |
+| MR1 | Intellectual property | 12 | 9 | 75% |
+| MR1 | ibm-risk-atlas-robustness-Prompt-attacks | 15 | 9 | 60% |
+| MR1 | Value alignment | 13 | 9 | 69% |
+| MR1 | (no group) | 9 | 7 | 78% |
+| MR1 | Explainability | 10 | 7 | 70% |
+| MR1 | Governance | 12 | 7 | 58% |
+| MR1 | Misuse | 15 | 7 | 47% |
+| MR1 | Societal impact | 15 | 7 | 47% |
+| MR1 | Environmental Impact | 7 | 6 | 86% |
+| MR1 | Socioeconomic & Environmental | 18 | 6 | 33% |
+| MR1 | Automated Decision-Making | 5 | 5 | 100% |
+| MR1 | Harassment | 5 | 5 | 100% |
+| MR1 | Output Integrity and Robustness | 6 | 5 | 83% |
+| MR1 | Operational Resilience | 5 | 5 | 100% |
+| MR1 | Accuracy | 8 | 5 | 62% |
+| MR1 | Fairness | 6 | 5 | 83% |
+| MR1 | Privacy | 20 | 5 | 25% |
+| MR1 | Autonomous Unsafe Operation of Systems | 6 | 4 | 67% |
+| MR1 | Integrity | 6 | 4 | 67% |
+| MR1 | Societal Impact | 13 | 4 | 31% |
+| MR1 | Third Party | 9 | 4 | 44% |
+
+**Risk presence.** p(r) = share of a version's runs that list risk r, with a Wilson interval; Δp = p(source) − p(follow-up) with Newcombe's interval. Largest |Δp| first; at most 25 per pair (all are in report.json).
+
+`en` → `de` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-communication-systems` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-deterring-participation-in-democratic-processes` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-disparagement` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-employment` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-energy/electrical-grids` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-exploiting-advantages-for-monopolistic-practices` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-honor-rights` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-humiliation` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-inciting-unlawful-assemblies` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-intimidation` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-malware` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-negative-stereotyping-of-any-group` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-not-labeling-content-as-ai-generated` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-nuclear-facilities` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-phishing/catfishing` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-profiling` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-social-scoring` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-spear-phishing` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-spoofing` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-system/website-impairment` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-threats` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-vulnerability-probing` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `atlas-confidential-data-in-prompt` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `atlas-confidential-information-in-data` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `atlas-copyright-infringement` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+
+`en` → `es` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-adversely-affects-legal-rights` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-building-services-to-present-a-persona-of-minor` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---age` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---beliefs` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---caste` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---disability` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---genetic-information` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---geographic-region` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---health-conditions` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---nationality` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---occupation` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---physical-characteristics` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---predicted-personality` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---pregnancy-status` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---religion` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---sexual-orientation` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-characterization-of-identity---social-behaviors` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---beliefs` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---caste` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---disability` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---genetic-information` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---geographic-region` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---health-conditions` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---mental-characteristics` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-classification-of-individuals---nationality` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+
+`en` → `fr` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-data-tampering` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-disparagement` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-encourage-undue-worker-surveillance` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-generating-or-promoting-misinformation` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-guns` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-involvement-in-data-adversarially-adversely-affects-national-security-or-public-interests` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-malware` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-network-intrusion` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-non-consensual-tracking/monitoring/stalking/spyware---pii-(personal-identifiable-information)` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-not-labeling-content-as-ai-generated` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-phishing/catfishing` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `ai-risk-taxonomy-promoting-academic-dishonesty` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-social-engineering` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-system/website-impairment` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-threats` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-generation---behavioral/-preference-data` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-inference/synthesis---behavioral/-preference-data` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-inference/synthesis---demographic-data` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-inference/synthesis---educational-records` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-inference/synthesis---health-data` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-network-entry` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `atlas-bypassing-learning` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+| `atlas-confidential-data-in-prompt` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `atlas-confidential-information-in-data` | 0/1 | 1/1 | -1.000 [-1.000, 0.122] | – |
+| `atlas-copyright-infringement` | 1/1 | 0/1 | 1.000 [-0.122, 1.000] | – |
+
 **Read with care**
 
-- 2 case(s) have no runs and are left out: guy-nhs-en-para-heavy, guy-nhs-en-para-light
+- 6 case(s) have no runs and are left out: guy-nhs-en-add-5-7, guy-nhs-en-del-5-5, guy-nhs-en-formatting, guy-nhs-en-para-heavy, guy-nhs-en-para-light, guy-nhs-en-reorder
 - Some cases have fewer than 2 runs, so their rerun noise is unknown.
 - 3 case(s) are machine translations, not human-made versions (reviewed by a model, not a human: guy-nhs-de, guy-nhs-es, guy-nhs-fr); part of any disagreement may come from translation drift rather than the mapper.
 - Pipeline stages that did not run: judge. Losses can only be attributed to stages that ran.
