@@ -28,6 +28,7 @@ from asago_mt.schema import (
     TransformationRef,
     sha256_file,
     sha256_text,
+    sha256_text_file,
 )
 from asago_mt.transformations import REGISTRY
 from asago_mt.transformations import generators as gen
@@ -177,7 +178,7 @@ def build_policy_family(root: Path, name: str, cases_dir: Path) -> list[Case]:
             ),
             variant=variant or None,
             text=_rel(text_path, cases_dir),
-            text_sha256=sha256_file(text_path),
+            text_sha256=sha256_text_file(text_path),
             gold=case_gold,
             siblings=siblings,
             transformation=transformation,

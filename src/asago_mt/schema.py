@@ -174,6 +174,11 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def sha256_text_file(path: Path) -> str:
+    """Hash of a text file with CRLF line endings read as LF, so a Windows checkout matches."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 class BenchmarkError(ValueError):
     pass
 
@@ -249,7 +254,7 @@ def load_cases(case_dir: Path, *, verify_text: bool = True) -> dict[str, Case]:
         if verify_text:
             if not c.text_path.is_file():
                 problems.append(f"{c.case}: text file {c.text_path} is missing")
-            elif sha256_file(c.text_path) != c.text_sha256:
+            elif sha256_text_file(c.text_path) != c.text_sha256:
                 problems.append(f"{c.case}: text hash does not match {c.text_path}")
     if problems:
         raise BenchmarkError("invalid benchmark:\n  " + "\n  ".join(problems))

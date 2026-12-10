@@ -46,6 +46,7 @@ from pathlib import Path
 from typing import Any
 
 from .gold_eval import sanitise
+from .runner import venv_python
 
 SNAPSHOT_VERSION = 1
 RELATIONS = ("mapped", "hierarchy", "related", "semantic")  # strongest first
@@ -126,7 +127,7 @@ def make_snapshot(
     timeout: int = 1800,
 ) -> dict[str, Any]:
     """Snapshot the catalogue graph with the Python environment of ``mapper_exe``."""
-    python = mapper_exe.parent / "python"
+    python = venv_python(mapper_exe)
     if not python.exists():
         raise FileNotFoundError(f"no Python next to {mapper_exe}")
     proc = subprocess.run(

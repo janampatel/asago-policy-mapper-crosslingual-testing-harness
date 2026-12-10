@@ -29,6 +29,7 @@ import os
 import re
 import socket
 import subprocess
+import sys
 import threading
 import time
 from collections.abc import Callable
@@ -173,9 +174,17 @@ print(json.dumps(out))
 """
 
 
+def venv_python(mapper_exe: Path) -> Path:
+    """The interpreter next to the mapper executable: ``python`` on POSIX, ``python.exe`` on Windows."""
+    for name in ("python", "python.exe"):
+        if (mapper_exe.parent / name).exists():
+            return mapper_exe.parent / name
+    return mapper_exe.parent / "python"
+
+
 def installed_packages(mapper_exe: Path) -> dict[str, Any]:
     """Versions of the mapper and ai-atlas-nexus installed next to the mapper executable."""
-    python = mapper_exe.parent / "python"
+    python = venv_python(mapper_exe)
     if not python.exists():
         return {}
     try:
@@ -326,12 +335,33 @@ def lock_owner(run_dir: Path) -> str | None:
     if host != socket.gethostname():
         return owner  # cannot check another machine's process; assume it is alive
     try:
-        os.kill(int(pid), 0)
-    except (ValueError, ProcessLookupError):
+        return owner if _pid_alive(int(pid)) else None
+    except ValueError:
         return None
+
+
+def _pid_alive(pid: int) -> bool:
+    """Whether a local process is running. On Windows ``os.kill(pid, 0)`` is not a probe
+    (signal 0 is ``CTRL_C_EVENT``), so ask the OS for the process's exit code instead."""
+    if sys.platform == "win32":
+        import ctypes
+
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return ctypes.get_last_error() == 5  # ERROR_ACCESS_DENIED: it exists, owned by someone else
+        try:
+            code = ctypes.c_ulong()
+            return bool(kernel32.GetExitCodeProcess(handle, ctypes.byref(code))) and code.value == 259  # STILL_ACTIVE
+        finally:
+            kernel32.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
     except PermissionError:
-        return owner
-    return owner
+        return True
+    return True
 
 
 def _acquire_lock(run_dir: Path) -> bool:

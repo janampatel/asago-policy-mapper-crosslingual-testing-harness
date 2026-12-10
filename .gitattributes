@@ -1,0 +1,4 @@
+# Check out text with LF on every platform: the benchmark records SHA-256 hashes of the texts'
+# bytes, so a CRLF checkout (Git for Windows' default) would fail `asago-mt benchmark verify`.
+* text=auto eol=lf
+*.pdf binary
