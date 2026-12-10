@@ -1,6 +1,7 @@
 """The milestone-2 runner, driven against a fake mapper executable.
 
-The fake mapper lives at ``<repo>/.venv/bin/asago-policy-mapper`` inside a
+The fake mapper lives at ``<repo>/.venv/bin/asago-policy-mapper`` (a ``.cmd``
+launcher in ``.venv/Scripts`` on Windows) inside a
 throwaway git repo, like a real ``uv sync``-ed checkout, so the runner can read
 its commit. It writes a schema-faithful trace (from ``tests.factory``) and can
 be told to fail its first attempt or to echo its environment.
@@ -47,6 +48,23 @@ trace["metadata"]["seen_key"] = os.environ.get("POLICY_MAPPER_API_KEY", "")
 """
 
 
+def _install_fake_mapper(venv: Path, root: Path) -> Path:
+    """Install the fake mapper as a console script: a shebang script on POSIX, a ``.cmd`` launcher on Windows."""
+    script = FAKE_MAPPER.format(python=sys.executable, root=str(root))
+    if sys.platform == "win32":
+        scripts = venv / "Scripts"
+        scripts.mkdir(parents=True)
+        (scripts / "fake_mapper.py").write_text(script)
+        exe = scripts / "asago-policy-mapper.cmd"
+        exe.write_text(f'@"{sys.executable}" "%~dp0fake_mapper.py" %*\n')
+        return exe
+    exe = venv / "bin" / "asago-policy-mapper"
+    exe.parent.mkdir(parents=True)
+    exe.write_text(script)
+    exe.chmod(0o755)
+    return exe
+
+
 def _git_repo(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "init", "-q", str(path)], check=True)
@@ -69,10 +87,7 @@ def env(tmp_path):
     (mapper_repo / "README").write_text("fake mapper\n")
     (mapper_repo / ".gitignore").write_text(".venv/\n")
     _git_repo(mapper_repo)
-    exe = mapper_repo / ".venv" / "bin" / "asago-policy-mapper"
-    exe.parent.mkdir(parents=True)
-    exe.write_text(FAKE_MAPPER.format(python=sys.executable, root=str(root)))
-    exe.chmod(0o755)
+    exe = _install_fake_mapper(mapper_repo / ".venv", root)
 
     nexus = tmp_path / "nexus"
     (nexus / "src").mkdir(parents=True)
