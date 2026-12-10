@@ -1,0 +1,13 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of es to lines 206-210
+coverage: all
+source_sha256: 55c82a9a3d8950dee10e3b09eea12598aa78419ba812df82d96f6e02f6f54738
+follow_sha256: f3dbe58c990e38b9111a880b484f28a3752fc039c9f577ce5bada4fc72add757
+log: review-es.md
+notes: []
+entries: []

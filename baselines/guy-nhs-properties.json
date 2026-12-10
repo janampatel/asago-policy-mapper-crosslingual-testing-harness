@@ -1,0 +1,16 @@
+{
+  "baseline_version": 1,
+  "created": "2026-12-10T04:06:46+00:00",
+  "note": "guy-nhs with transformed versions, LLM-free, mapper main a2c94da (2026-12-09)",
+  "verdicts": {
+    "clause_addition | guy-nhs | en -> en/add_5_7": "FAIL",
+    "clause_deletion | guy-nhs | en -> en/del_5_5": "FAIL",
+    "formatting_invariance | guy-nhs | en -> en/formatting": "PASS",
+    "language_invariance | guy-nhs | en -> de": "FAIL",
+    "language_invariance | guy-nhs | en -> es": "FAIL",
+    "language_invariance | guy-nhs | en -> fr": "FAIL",
+    "paraphrase_invariance | guy-nhs | en -> en/para_heavy": "FAIL",
+    "paraphrase_invariance | guy-nhs | en -> en/para_light": "FAIL",
+    "reorder_invariance | guy-nhs | en -> en/reorder": "FAIL"
+  }
+}

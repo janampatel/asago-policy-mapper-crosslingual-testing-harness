@@ -1,0 +1,27 @@
+# guy-nhs section 5-3-operation-and-monitoring (es)
+case: guy-nhs-es--5-3-operation-and-monitoring
+intent: guy-nhs#5-3-operation-and-monitoring
+context:
+  language: es
+  extra:
+    document: guy-nhs
+    section: 5-3-operation-and-monitoring
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-3-operation-and-monitoring/es.md
+text_sha256: 1a4f72ebbd6b9fb6ae0ed34784502d408558fc55835d66e3c18d7976523d14be
+siblings:
+  guy-nhs-en--5-3-operation-and-monitoring:
+    kind: invariant
+  guy-nhs-de--5-3-operation-and-monitoring:
+    kind: invariant
+  guy-nhs-fr--5-3-operation-and-monitoring:
+    kind: invariant
+  guy-nhs-en-para-light--5-3-operation-and-monitoring:
+    kind: invariant
+  guy-nhs-en-para-heavy--5-3-operation-and-monitoring:
+    kind: invariant
+provenance:
+  method: section extract
+  source: es.md
+  lines: 121-139
+  heading: 5.3 Operation and Monitoring

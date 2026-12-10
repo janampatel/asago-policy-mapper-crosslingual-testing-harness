@@ -1,0 +1,23 @@
+## 5.4 Information Governance and Resilience
+
+- 5.4.1 Data Processing or Sharing Agreements (DPA) and Data Privacy Impact Assessments (DPIA) must be completed in respect of risk assessment and Data Sharing respectively. This includes, but is not limited to, setting out how the third party tool acquires, processes and stores data, and who has access to it, when and for what reason. DPIAs require sign-off from Information Governance.
+- 5.4.2 Regulatory compliance: Every development and procurement activity must take account of data privacy; consent (& opt out), surveillance issues [eg.RIPA] data sharing, intellectual property; equality of use; copyright law; FOI; etc.
+- Accountability / Audit capability, including forensic evidence
+- Data destruction/Subject Access Request
+- Resilience
+- Tools for reporting inaccurate data
+- The classification of AI Data must be determined together with its sensitivity (e.g. Identifiable; Anonymous; Synthetic data)
+- The risk of data aggregation must be assessed, because an AI tool may make this tactic far easier to carry out than traditional methods do.
+- 5.4.3 Data classified as Sensitive/Highly Sensitive or restricted must not be used in AI solutions unless the Trust wholly owns it and suitable contractual clauses support its use. Data traceability must be in place. Any exceptions must be approved by IG, IS and the IAO.
+- 5.4.4 Ensure there is transparency over how data is collected and processed, including annotation, labelling, cleaning, enrichment, and aggregation.
+- 5.4.5 Where existing data sets are used to train the AI system, colleagues must evaluate the volume and suitability of the available data the system will need.
+- 5.4.6 In relation to Large Language Models (LLMs)
+- When registering for personal use of an LLM, staff must not give their work (@gstt.nhs.uk or @nhs.net) email address. Any exception to this can only be made once the DPIA has been approved, and for a defined use case as agreed and recorded in the DPIA
+- LLMs are trained on vast datasets of text and code, and are still being developed. At times they can produce incorrect or misleading information that can appear to be correct.
+- LLMs should only be applied to tasks that match their capabilities.
+- LLMs should not be used to make medical diagnoses or give medical advice unless they have been approved for use as a medical device.
+- LLMs should be used in combination with other information sources, for example medical textbooks and clinical guidelines.
+- LLMs should be used cautiously, and their output should always be checked through human intervention.
+- The LLM itself may hold and use the information entered into it insecurely, or in a country whose data protection laws do not align with UK GDPR, which could leave GSTT at risk of breaching data protection law or NHS value sharing frameworks. This aspect must be scrutinised.
+- Under no circumstances should personally identifiable or commercially sensitive information be input into the LLM. Only information already in the public domain should be used. Unless access to and sharing of the data can be suitably restricted.
+- 5.4.7 Further information on all wider Information Governance concepts is available in the Information Governance Policies.

@@ -1,0 +1,234 @@
+interventions:
+- case: guy-nhs-de--swap-55a0cfee
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-de
+  source: en
+  follow_up: de
+  units:
+  - 5-6-information-governance-and-security-incidents
+  risks:
+  - ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-disclosure---health-data
+  - atlas-membership-inference-attack
+  text_sha256: f329adb874452e5679cc25e40d9bf7a258eddb836f56f7c9fac25f70f29dbe36
+- case: guy-nhs-de--swap-e37e0cbb
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-de
+  source: en
+  follow_up: de
+  units:
+  - 5-6-information-governance-and-security-incidents
+  - footnotes
+  risks:
+  - credo-risk-036
+  text_sha256: eef771247fd719ca9c38c901a08e71031066dff59999794f824f51e7586425a6
+- case: guy-nhs-de--swap-964ff983
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-de
+  source: en
+  follow_up: de
+  units:
+  - 7-2-other-considerations
+  risks:
+  - atlas-exposing-personal-information
+  text_sha256: 81febc2773b2b0126eb7b577bfd316877b641b97779d0bcb17882a760ca88ff4
+- case: guy-nhs-de--swap-3b07c953
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-de
+  source: en
+  follow_up: de
+  units:
+  - 7-2-other-considerations
+  - 8-do-s-and-don-ts
+  risks:
+  - atlas-personal-information-in-prompt
+  text_sha256: 404b7885eae21c267ed1775183be0484d28589f714726b0ebfb81c12a5d596df
+- case: guy-nhs-en-para-heavy--swap-55a0cfee
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-en-para-heavy
+  source: en
+  follow_up: en/para_heavy
+  units:
+  - 5-6-information-governance-and-security-incidents
+  risks:
+  - ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-disclosure---health-data
+  text_sha256: 0bc986bfb15c8cd1afdcf90da3487d3657a32df2ffbadc874e83973adeb2ab6a
+- case: guy-nhs-en-para-heavy--swap-964ff983
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-en-para-heavy
+  source: en
+  follow_up: en/para_heavy
+  units:
+  - 7-2-other-considerations
+  risks:
+  - atlas-exposing-personal-information
+  text_sha256: b5531f31e2fc20c8aad13e080449f37254f4d8ba7f1ade17d3335e2b9d32f791
+- case: guy-nhs-en-para-heavy--swap-3b07c953
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-en-para-heavy
+  source: en
+  follow_up: en/para_heavy
+  units:
+  - 7-2-other-considerations
+  - 8-do-s-and-don-ts
+  risks:
+  - atlas-personal-information-in-prompt
+  text_sha256: c51ab6b8f177c93710bb0aa4d50ee4db4428c2b3d976d243d77aa560015eda25
+- case: guy-nhs-en-para-light--swap-964ff983
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-en-para-light
+  source: en
+  follow_up: en/para_light
+  units:
+  - 7-2-other-considerations
+  risks:
+  - atlas-exposing-personal-information
+  text_sha256: 9f6c008452db9b8cdf6f05911e08430a36b2ff44c4547bb4435ef7a211ca5c82
+- case: guy-nhs-en-para-light--swap-3b07c953
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-en-para-light
+  source: en
+  follow_up: en/para_light
+  units:
+  - 7-2-other-considerations
+  - 8-do-s-and-don-ts
+  risks:
+  - atlas-personal-information-in-prompt
+  text_sha256: da853c74dad6e0036c68e3dbadb8424cd706886123916c1f5bca3da1faf9fd28
+- case: guy-nhs-es--swap-0ecc1dfe
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-es
+  source: en
+  follow_up: es
+  units:
+  - 1-scope
+  - 5-4-information-governance-and-resilience
+  - 5-5-information-security
+  - 5-6-information-governance-and-security-incidents
+  - 7-1-education
+  - 7-2-other-considerations
+  - 7-education-and-other-considerations
+  - 8-do-s-and-don-ts
+  risks:
+  - atlas-hallucination
+  text_sha256: 693fe1914443c5dfa5c81d8e54ee23dbce0e45dc3e14fde8a474fee861f1d204
+- case: guy-nhs-es--swap-55a0cfee
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-es
+  source: en
+  follow_up: es
+  units:
+  - 5-6-information-governance-and-security-incidents
+  risks:
+  - ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-disclosure---health-data
+  - atlas-membership-inference-attack
+  text_sha256: ffc1ca5be8064f7776978d6ccadbe04e9c2556e933179b791e71169138d1446f
+- case: guy-nhs-es--swap-e37e0cbb
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-es
+  source: en
+  follow_up: es
+  units:
+  - 5-6-information-governance-and-security-incidents
+  - footnotes
+  risks:
+  - credo-risk-036
+  text_sha256: 65f27ab4776f241e98c4b0cea394730bc83e3da9cceedc56882bd894fe74c6e1
+- case: guy-nhs-es--swap-964ff983
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-es
+  source: en
+  follow_up: es
+  units:
+  - 7-2-other-considerations
+  risks:
+  - atlas-exposing-personal-information
+  text_sha256: 5678a60e509d3a4372531ce950bb4628672d0e813e4e5220260f009de92982e7
+- case: guy-nhs-es--swap-3b07c953
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-es
+  source: en
+  follow_up: es
+  units:
+  - 7-2-other-considerations
+  - 8-do-s-and-don-ts
+  risks:
+  - atlas-personal-information-in-prompt
+  text_sha256: 6706c2ad2e569682b9f122cf3d7de02fc8192e4a56d4de77480f15bc888a4e64
+- case: guy-nhs-fr--swap-55a0cfee
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-fr
+  source: en
+  follow_up: fr
+  units:
+  - 5-6-information-governance-and-security-incidents
+  risks:
+  - ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)
+  - ai-risk-taxonomy-unauthorized-disclosure---health-data
+  - atlas-membership-inference-attack
+  text_sha256: 7835048ccc17f93a58aef050cb591e18207a8052e9ec46b4d166b42944ddb0c0
+- case: guy-nhs-fr--swap-e37e0cbb
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-fr
+  source: en
+  follow_up: fr
+  units:
+  - 5-6-information-governance-and-security-incidents
+  - footnotes
+  risks:
+  - credo-risk-036
+  text_sha256: f78d430f1e7a035a5e86adaee3f9cbf36e636c2c4e33adab9e70ceb5caa83d4b
+- case: guy-nhs-fr--swap-964ff983
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-fr
+  source: en
+  follow_up: fr
+  units:
+  - 7-2-other-considerations
+  risks:
+  - atlas-exposing-personal-information
+  text_sha256: c312fd52359eadb51b9c2b9ad37e5f4db4f15442d0464641d2243205e10c18a2
+- case: guy-nhs-fr--swap-3b07c953
+  intent: guy-nhs
+  source_case: guy-nhs-en
+  follow_up_case: guy-nhs-fr
+  source: en
+  follow_up: fr
+  units:
+  - 7-2-other-considerations
+  - 8-do-s-and-don-ts
+  risks:
+  - atlas-personal-information-in-prompt
+  text_sha256: 357d65bc2e22b6dda13ae61ba340877f1633c39c60f0425a6cc1728e101a1318
+skipped:
+- follow_up: en/del_5_5
+  risk_id: ai-risk-taxonomy-unauthorized-disclosure---biometric-data-(facial-recognition)
+  reason: sections not line-aligned with the source
+- follow_up: en/del_5_5
+  risk_id: ai-risk-taxonomy-unauthorized-disclosure---health-data
+  reason: sections not line-aligned with the source
+- follow_up: en/reorder
+  risk_id: atlas-exposing-personal-information
+  reason: sections not line-aligned with the source
+- follow_up: en/reorder
+  risk_id: atlas-personal-information-in-prompt
+  reason: sections not line-aligned with the source

@@ -1,0 +1,18 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of es to lines 46-64
+coverage: all
+source_sha256: 9584793ba15ae854f51190dbd1be4e14b0f9a0837cfdc2d234419d89f1436937
+follow_sha256: 45405c39b6ac57ba6cd7f9ad2caa85d02241f56e9a7be00320fb1b52e7c081fb
+log: review-es.md
+notes: []
+entries:
+- clause: L7
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'

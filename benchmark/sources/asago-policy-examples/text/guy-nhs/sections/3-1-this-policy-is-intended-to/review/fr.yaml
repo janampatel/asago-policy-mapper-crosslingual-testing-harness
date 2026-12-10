@@ -1,0 +1,21 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 67-79
+coverage: all
+source_sha256: 34979bf928900f395825e69e5744e14c9ed2c2d5c2316574c5f03aaabadf03f1
+follow_sha256: c4f04b02a702bf98ec12d31504a5e879eb096e516a3c34cf6a524accd5db895a
+log: review-fr.md
+notes: []
+entries:
+- clause: L11
+  label: minor_difference
+  evidence: 'Line 77, "réglementation relative aux dispositifs médicaux (Medical Devices Regulations)"
+    (the translator''s reported addition): kept. The rules say law names should be kept. The bracketed
+    English is the law name itself, so it adds no risk or obligation content. It also lets the reader
+    decode the acronym "MDR", which stays in English later in the same line. This matches how the translation
+    handles other laws ("Data Protection Act 2018", "règlement européen sur l''IA (EU AI Act)"). Deleting
+    it would leave "MDR" without an antecedent.'

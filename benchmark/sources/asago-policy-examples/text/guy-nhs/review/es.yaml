@@ -1,0 +1,62 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: 'imported from review-es.md: the reviewer compared every line pair; concerns left unchanged (judged
+  meaning-preserving) are minor differences, every other clause equivalent'
+coverage: all
+source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+follow_sha256: 1c32b9c275c7678812c5ab958b9398a3aa043b93f2092767e44a368aef6951c2
+log: review-es.md
+notes: []
+entries:
+- clause: L52
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L125
+  label: minor_difference
+  evidence: 'Line 125: the list "Generative AI ..., Open Source systems, and API traffic" is recast as
+    "desde ... hasta los sistemas de código abierto y el tráfico de API". The content is the same and
+    only the sentence structure differs.'
+- clause: L181
+  label: minor_difference
+  evidence: 'Line 181: "Misinformation spread" -> "Propagación de desinformación". In Spanish "desinformación"
+    can suggest deliberate disinformation. It is the usual equivalent and matches how the risk is commonly
+    named, so I kept it.'
+- clause: L229
+  label: minor_difference
+  evidence: 'Line 229: "safety requirements" -> "requisitos de seguridad". Spanish uses one word for both
+    safety and security. This is unavoidable and does not affect the meaning here.'
+- clause: L234
+  label: minor_difference
+  evidence: 'Line 234: "Sí, asegúrese" has a comma, unlike "SÍ asegúrese" on line 227. This is a style
+    inconsistency only and does not change the meaning.'
+- clause: L254
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L255
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L256
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L257
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L258
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'

@@ -1,0 +1,27 @@
+# guy-nhs section 5-6-information-governance-and-security-incidents (fr)
+case: guy-nhs-fr--5-6-information-governance-and-security-incidents
+intent: guy-nhs#5-6-information-governance-and-security-incidents
+context:
+  language: fr
+  extra:
+    document: guy-nhs
+    section: 5-6-information-governance-and-security-incidents
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-6-information-governance-and-security-incidents/fr.md
+text_sha256: 3e78b38a7df275f9d94bfbeb12faab8df6c26915fa848689f6b7e47e465339d3
+siblings:
+  guy-nhs-en--5-6-information-governance-and-security-incidents:
+    kind: invariant
+  guy-nhs-de--5-6-information-governance-and-security-incidents:
+    kind: invariant
+  guy-nhs-es--5-6-information-governance-and-security-incidents:
+    kind: invariant
+  guy-nhs-en-para-light--5-6-information-governance-and-security-incidents:
+    kind: invariant
+  guy-nhs-en-para-heavy--5-6-information-governance-and-security-incidents:
+    kind: invariant
+provenance:
+  method: section extract
+  source: fr.md
+  lines: 183-189
+  heading: 5.6 Information Governance and Security Incidents

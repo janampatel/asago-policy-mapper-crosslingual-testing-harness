@@ -1,0 +1,12 @@
+# Semantic-equivalence review of en/del_5_5 against en.
+version: en/del_5_5
+source_version: en
+reviewer: asago_mt.transformations.clause_delete v1
+reviewer_kind: construction
+method: 'generated: every aligned clause keeps its source clause''s words; 17 clauses deleted and 0 added
+  on purpose'
+coverage: all
+source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+follow_sha256: b02e298216620d7b31fd373caf1587bd209c06690c124df8c4befa84c3609c00
+notes: []
+entries: []

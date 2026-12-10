@@ -1,0 +1,27 @@
+# guy-nhs section 3-1-this-policy-is-intended-to (en)
+case: guy-nhs-en--3-1-this-policy-is-intended-to
+intent: guy-nhs#3-1-this-policy-is-intended-to
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 3-1-this-policy-is-intended-to
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/3-1-this-policy-is-intended-to/en.md
+text_sha256: 34979bf928900f395825e69e5744e14c9ed2c2d5c2316574c5f03aaabadf03f1
+siblings:
+  guy-nhs-de--3-1-this-policy-is-intended-to:
+    kind: invariant
+  guy-nhs-fr--3-1-this-policy-is-intended-to:
+    kind: invariant
+  guy-nhs-es--3-1-this-policy-is-intended-to:
+    kind: invariant
+  guy-nhs-en-para-light--3-1-this-policy-is-intended-to:
+    kind: invariant
+  guy-nhs-en-para-heavy--3-1-this-policy-is-intended-to:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.md
+  lines: 67-79
+  heading: '3.1 This policy is intended to:'

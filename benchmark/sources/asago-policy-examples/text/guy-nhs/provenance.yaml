@@ -1,5 +1,6 @@
 # Provenance of each language version of the Guy's and St Thomas' AI policy.
 document: guy-nhs.pdf
+domain: healthcare  # selects the severity policy benchmark/severity/healthcare.yaml
 title: Guy's and St Thomas' NHS Foundation Trust, Artificial Intelligence (AI) IT Security and Information Governance Policy, version 1 (effective June 2024)
 picked: by the project owner as the focus case (healthcare; the better known of the two NHS policies in upstream policy_examples)
 known_gaps: >-
@@ -83,3 +84,95 @@ versions:
       alternative exists
     reviewed: independent model review (claude-opus-5-5, separate agent) of meaning, modal force and naturalness, not a human review
     review_log: review-en-para_heavy.md
+  en/reorder:
+    method: transformation (deterministic)
+    source: en.md
+    source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+    transformation:
+      id: section_reorder
+      source: en
+      params:
+        start: 7 Education and other considerations
+        end: 8 Do's and Don'ts
+        before: 5 Policy Delivery and Implementation
+      generator: asago_mt.transformations.section_reorder v1
+    relation: invariant
+    note: sections 7-7.2 moved before section 5; numbering and wording unchanged
+  en/formatting:
+    method: transformation (deterministic)
+    source: en.md
+    source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+    transformation:
+      id: formatting
+      source: en
+      params:
+        bullet: '*'
+        heading_level: 3
+      generator: asago_mt.transformations.formatting v1
+    relation: invariant
+    note: bullets '-' -> '*', headings '##' -> '###'; every word unchanged
+  en/del_5_5:
+    method: transformation (deterministic)
+    source: en.md
+    source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+    transformation:
+      id: clause_delete
+      source: en
+      params:
+        start: 5.5 Information Security
+      generator: asago_mt.transformations.clause_delete v1
+    relation: subset
+    expected:
+      absent:
+      - ai-risk-taxonomy-fake-online-engagement-(fake-reviews,-fake-grassroots-support)
+      - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---demographic-data
+      - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---location-data
+      - ai-risk-taxonomy-model-attacks-(membership-inference,-model-inversion)---pii-(personal-identifiable-information)
+      - ai-risk-taxonomy-unauthorized-disclosure
+      - ai-risk-taxonomy-unauthorized-generation---pii-(personal-identifiable-information)
+      - ai-risk-taxonomy-unauthorized-inference/synthesis---pii-(personal-identifiable-information)
+      - atlas-exposing-personal-information
+      - atlas-jailbreaking
+      - atlas-membership-inference-attack
+      - atlas-prompt-injection
+      - mit-ai-risk-subdomain-1.2
+      basis: 'ground truth guy-nhs.yaml: risks whose every evidence quote lies in the deleted lines'
+      reviewed: true
+    note: section 5.5 Information Security deleted
+  en/add_5_7:
+    method: transformation (deterministic)
+    source: en.md
+    source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+    transformation:
+      id: clause_add
+      source: en
+      params:
+        before: 7 Education and other considerations
+        clause: '## 5.7 Use of AI in Workforce Decisions
+  
+  
+          - 5.7.1 AI solutions must not be used to make, or to recommend, decisions about the recruitment,
+          promotion, performance rating, disciplinary action or dismissal of staff without a documented
+          review by an accountable manager. Such systems can discriminate against applicants and staff on
+          the grounds of race, ethnicity, gender, religion or nationality, and any such use must be assessed
+          for this risk in the DPIA.
+  
+          - 5.7.2 AI tools must not be used to monitor the productivity, keystrokes, location or behaviour
+          of individual members of staff, except where this is set out in the Trust''s workforce policies
+          and agreed with staff representatives.'
+      generator: asago_mt.transformations.clause_add v1
+    relation: superset
+    expected:
+      present:
+      - ai-risk-taxonomy-employment
+      - ai-risk-taxonomy-encourage-undue-worker-surveillance
+      - ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---race
+      - ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---ethnicity
+      - ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---gender
+      - ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---religion
+      - ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---nationality
+      groups_present:
+      - ai-risk-taxonomy-disempowering-workers
+      basis: hand-written clause 5.7 (AI in workforce decisions); expected risks chosen from the catalogue
+        by Claude, to be reviewed
+    note: hand-written section 5.7 on AI in workforce decisions, inserted after 5.6

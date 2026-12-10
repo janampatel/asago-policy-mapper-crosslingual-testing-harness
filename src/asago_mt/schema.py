@@ -1,10 +1,19 @@
 """Benchmark schema: intents, cases, gold labels and metamorphic sibling relations.
 
 A *case* is one policy intent, expressed as one text, in one context. Cases that
-differ in exactly one context dimension are *siblings*, linked by the expected
-change (Δ) between their outputs. Milestone 1 only uses the ``invariant``
-relation (Δ = none), which is what cross-lingual testing needs; the other
-relation kinds are reserved so later context dimensions fit the same files.
+differ in exactly one context dimension or one transformation are *siblings*,
+linked by the expected relation between their outputs:
+
+* ``invariant``: M(A) ≈ M(B) (declared the same way on both sides);
+* ``superset``: ``A.siblings[B].kind == "superset"`` means M(A) ⊇ M(B), and B must
+  declare ``subset`` back;
+* ``subset``: the mirror image;
+* ``changes``: an expected change confined to a declared scope (both sides say
+  ``changes``; exactly one side, the follow-up, declares ``expected``).
+
+A case made from another by a transformation records it in ``transformation``
+(id, source case, parameters); its relation to the source may carry the
+``expected`` effect: risks or catalogue groups that should appear or disappear.
 """
 
 from __future__ import annotations
@@ -12,12 +21,15 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 RelationKind = Literal["invariant", "changes", "superset", "subset"]
+
+REVERSE: dict[str, str] = {"invariant": "invariant", "changes": "changes", "superset": "subset", "subset": "superset"}
+"""The relation the other side must declare back."""
 
 
 class StrictModel(BaseModel):
@@ -51,9 +63,43 @@ class Gold(StrictModel):
     )
 
 
+class ExpectedEffect(StrictModel):
+    """What a meaning-changing transformation should do to the follow-up's risks, relative to the source.
+
+    ``present`` / ``absent``: risk IDs that should appear / disappear. ``groups_present`` /
+    ``groups_absent``: catalogue risk groups of which some risk should appear / none should remain.
+    ``basis`` says where the expectation comes from; ``reviewed`` whether a person checked it.
+    ``match``: ``exact`` (default) counts only the named risk; ``taxonomic`` / ``semantic`` also
+    count risks the catalogue puts close to it (see :mod:`asago_mt.properties.agreement`).
+    """
+
+    present: list[str] = Field(default_factory=list)
+    absent: list[str] = Field(default_factory=list)
+    groups_present: list[str] = Field(default_factory=list)
+    groups_absent: list[str] = Field(default_factory=list)
+    basis: str | None = None
+    reviewed: bool = False
+    match: Literal["exact", "taxonomic", "semantic"] = "exact"
+    note: str | None = None
+
+    @property
+    def empty(self) -> bool:
+        return not (self.present or self.absent or self.groups_present or self.groups_absent)
+
+
 class Relation(StrictModel):
     kind: RelationKind
     note: str | None = None
+    expected: ExpectedEffect | None = None
+
+
+class TransformationRef(StrictModel):
+    """How a case's text was derived from another case's (see :mod:`asago_mt.transformations`)."""
+
+    id: str
+    source: str = Field(description="Case ID of the source text")
+    params: dict[str, Any] = Field(default_factory=dict)
+    generator: str | None = Field(default=None, description="Generator and version, for deterministic ones")
 
 
 class Case(StrictModel):
@@ -70,6 +116,7 @@ class Case(StrictModel):
     text_sha256: str
     gold: Gold | None = None
     siblings: dict[str, Relation] = Field(default_factory=dict)
+    transformation: TransformationRef | None = None
     provenance: dict[str, str] = Field(default_factory=dict)
 
     # Set by the loader, not stored in YAML.
@@ -101,6 +148,18 @@ class Case(StrictModel):
         return self.context.language
 
     @property
+    def derived(self) -> bool:
+        """Made by a meaning-changing transformation, or related to its siblings only by
+        meaning-changing relations. Such a case is never part of an invariant family."""
+        if self.transformation is not None:
+            from asago_mt.transformations import REGISTRY
+
+            info = REGISTRY.get(self.transformation.id)
+            if info is not None and not info.meaning_preserving:
+                return True
+        return bool(self.siblings) and all(r.kind != "invariant" for r in self.siblings.values())
+
+    @property
     def version(self) -> str:
         """What the analysis compares: the language, plus the variant if any (``en/para_light``)."""
         return f"{self.language}/{self.variant}" if self.variant else self.language
@@ -122,9 +181,13 @@ class BenchmarkError(ValueError):
 def load_cases(case_dir: Path, *, verify_text: bool = True) -> dict[str, Case]:
     """Load every ``*.yaml`` case under ``case_dir`` and check references.
 
-    Fails on duplicate case IDs, siblings that do not exist, asymmetric
-    relations, and (with ``verify_text``) texts whose hash no longer matches.
+    Fails on duplicate case IDs, siblings that do not exist, relations not
+    declared back as their reverse (invariant ↔ invariant, superset ↔ subset,
+    changes ↔ changes), misplaced or contradictory expected effects, unknown
+    transformations, and (with ``verify_text``) texts whose hash no longer matches.
     """
+    from asago_mt.transformations import REGISTRY  # local: transformations imports this module
+
     cases: dict[str, Case] = {}
     for p in sorted(case_dir.rglob("*.yaml")):
         data = yaml.safe_load(p.read_text(encoding="utf-8"))
@@ -146,6 +209,43 @@ def load_cases(case_dir: Path, *, verify_text: bool = True) -> dict[str, Case]:
                 problems.append(f"{c.case}: relation to {sib} is not declared back")
             elif rel.kind == "invariant" and other.siblings[c.case].kind != "invariant":
                 problems.append(f"{c.case}: invariant relation to {sib} is not symmetric")
+            elif other.siblings[c.case].kind != REVERSE[rel.kind]:
+                problems.append(
+                    f"{c.case}: {rel.kind} relation to {sib} must be declared back as {REVERSE[rel.kind]}, "
+                    f"not {other.siblings[c.case].kind}"
+                )
+            else:
+                back = other.siblings[c.case]
+                if rel.expected is not None:
+                    if rel.kind == "invariant":
+                        problems.append(f"{c.case}: an invariant relation to {sib} cannot declare an expected effect")
+                    elif back.expected is not None:
+                        problems.append(f"{c.case}: expected effect declared on both sides of the relation to {sib}")
+                    elif rel.kind == "superset" and (rel.expected.absent or rel.expected.groups_absent):
+                        problems.append(f"{c.case}: a superset of {sib} cannot expect risks to disappear")
+                    elif rel.kind == "subset" and (rel.expected.present or rel.expected.groups_present):
+                        problems.append(f"{c.case}: a subset of {sib} cannot expect risks to appear")
+                elif rel.kind == "changes" and back.expected is None and c.case < sib:
+                    problems.append(f"{c.case}: the changes relation with {sib} declares no expected effect")
+        t = c.transformation
+        if t is not None:
+            if t.id not in REGISTRY:
+                problems.append(f"{c.case}: unknown transformation {t.id!r}")
+            if t.source not in cases:
+                problems.append(f"{c.case}: transformation source {t.source!r} does not exist")
+            elif t.source not in c.siblings:
+                problems.append(f"{c.case}: transformation source {t.source} is not declared as a sibling")
+            elif REGISTRY.get(t.id) is not None:
+                info = REGISTRY[t.id]
+                kind = c.siblings[t.source].kind
+                if info.meaning_preserving and kind != "invariant":
+                    problems.append(
+                        f"{c.case}: {t.id} preserves meaning, so its relation to the source must be invariant"
+                    )
+                if not info.meaning_preserving and kind == "invariant":
+                    problems.append(
+                        f"{c.case}: {t.id} changes meaning, so its relation to the source cannot be invariant"
+                    )
         if verify_text:
             if not c.text_path.is_file():
                 problems.append(f"{c.case}: text file {c.text_path} is missing")

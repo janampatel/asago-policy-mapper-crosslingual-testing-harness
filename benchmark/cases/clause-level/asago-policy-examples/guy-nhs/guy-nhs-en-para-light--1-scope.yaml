@@ -1,0 +1,28 @@
+# guy-nhs section 1-scope (en/para_light)
+case: guy-nhs-en-para-light--1-scope
+intent: guy-nhs#1-scope
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 1-scope
+    domain: healthcare
+variant: para_light
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/1-scope/en.para_light.md
+text_sha256: e76f076a3b6c8633ad26fb2aa7aef17551066a5904c6072b0eed8641e50f394d
+siblings:
+  guy-nhs-en--1-scope:
+    kind: invariant
+  guy-nhs-de--1-scope:
+    kind: invariant
+  guy-nhs-fr--1-scope:
+    kind: invariant
+  guy-nhs-es--1-scope:
+    kind: invariant
+  guy-nhs-en-para-heavy--1-scope:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_light.md
+  lines: 24-45
+  heading: 1 Scope

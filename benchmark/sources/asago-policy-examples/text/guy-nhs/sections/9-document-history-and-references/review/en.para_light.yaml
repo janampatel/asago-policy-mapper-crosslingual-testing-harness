@@ -1,0 +1,17 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 246-262
+coverage: all
+source_sha256: 9284aa4ac9c009786096b58e1ee1c437d0e5feb8ee9d0145c10c09ff554614a0
+follow_sha256: fc8b195a44295ad954a25c3c2afc526137ef383cc74d04e37f07a962f3172276
+log: review-en-para_light.md
+notes: []
+entries:
+- clause: L12
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'

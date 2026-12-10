@@ -1,0 +1,13 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of de to lines 183-189
+coverage: all
+source_sha256: 7908176766a949e1cd72b895d64dce02cf908724cc742b5a00678d81aa12edfe
+follow_sha256: 9cf1f20bd749d310b292046d464d87267ffabe9fb5cf774b69130ed97fa750b4
+log: review-de.md
+notes: []
+entries: []

@@ -1,0 +1,27 @@
+# guy-nhs section 2-rationale (fr)
+case: guy-nhs-fr--2-rationale
+intent: guy-nhs#2-rationale
+context:
+  language: fr
+  extra:
+    document: guy-nhs
+    section: 2-rationale
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/2-rationale/fr.md
+text_sha256: 782248a92fc1c5d8116f6d822b243353973866524c79dfefc0ee8da1527cce21
+siblings:
+  guy-nhs-en--2-rationale:
+    kind: invariant
+  guy-nhs-de--2-rationale:
+    kind: invariant
+  guy-nhs-es--2-rationale:
+    kind: invariant
+  guy-nhs-en-para-light--2-rationale:
+    kind: invariant
+  guy-nhs-en-para-heavy--2-rationale:
+    kind: invariant
+provenance:
+  method: section extract
+  source: fr.md
+  lines: 46-64
+  heading: 2 Rationale

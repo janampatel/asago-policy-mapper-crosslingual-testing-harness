@@ -1,0 +1,84 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: 'imported from review-en-para_light.md: the reviewer compared every line pair; concerns left unchanged
+  (judged meaning-preserving) are minor differences, every other clause equivalent'
+coverage: all
+source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+follow_sha256: 1c51bdf86c9b2d34b43923816bd17aac295cf307a8db92eda5017451245cfaa4
+log: review-en-para_light.md
+notes:
+- Source oddities (line 87 "responsibility to for", line 44 "are not generally considered", line 77 "Trustdeveloped",
+  line 221 "proofof-concept") were reworded by meaning or corrected in spelling. This adds no content.
+entries:
+- clause: L5
+  label: minor_difference
+  evidence: 'Line 5, "must protect" for "must ensure": kept. Protecting confidentiality, integrity and
+    availability is the same duty, and the modal is unchanged.'
+- clause: L48
+  label: minor_difference
+  evidence: 'Line 48, "Safeguards" for "Measures": kept. In this context it is a natural synonym and adds
+    no new obligation.'
+- clause: L86
+  label: minor_difference
+  evidence: 'Line 86, "Line Managers must make sure that staff can access, know about and understand ...
+    and enforce their contents": kept. The source has the same ambiguity: it can be read as managers enforcing
+    the contents, or as staff enforcing them. Resolving it either way would add an interpretation. The
+    paraphrase keeps "must" and the same attachment.'
+- clause: L88
+  label: minor_difference
+  evidence: 'Line 88, "Third Parties with access to the Trust''s information systems comply with this
+    policy": kept as a plain statement. The source has no modal verb ("comply"), so upgrading it to "must
+    comply" would change the modal force. Adding "with access to" fixes the source''s broken grammar ("Third
+    Parties access ... comply") without changing who the line covers.'
+- clause: L154
+  label: minor_difference
+  evidence: 'Line 154/216, "give/provide their work email address" for "use": kept. When registering,
+    the only way to use an email address is to provide it.'
+- clause: L161
+  label: minor_difference
+  evidence: 'Line 161/213, "commercially sensitive" for "business sensitive": kept. It is the standard
+    British equivalent, and the protected category is the same.'
+- clause: L213
+  label: minor_difference
+  evidence: 'Line 161/213, "commercially sensitive" for "business sensitive": kept. It is the standard
+    British equivalent, and the protected category is the same.'
+- clause: L214
+  label: minor_difference
+  evidence: 'Line 214, "tightly restricted" for "locked down": kept. It is equivalent and reads better
+    in formal prose.'
+- clause: L216
+  label: minor_difference
+  evidence: 'Line 154/216, "give/provide their work email address" for "use": kept. When registering,
+    the only way to use an email address is to provide it.'
+- clause: L239
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L240
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L241
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L242
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L243
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L244
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L257
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'

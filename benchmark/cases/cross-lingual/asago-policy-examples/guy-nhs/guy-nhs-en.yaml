@@ -6,6 +6,7 @@ context:
   language: en
   extra:
     document: guy-nhs.pdf
+    domain: healthcare
 text: ../../../../sources/asago-policy-examples/text/guy-nhs/en.md
 text_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
 gold:
@@ -148,6 +149,14 @@ siblings:
     kind: invariant
   guy-nhs-en-para-heavy:
     kind: invariant
+  guy-nhs-en-reorder:
+    kind: invariant
+  guy-nhs-en-formatting:
+    kind: invariant
+  guy-nhs-en-del-5-5:
+    kind: superset
+  guy-nhs-en-add-5-7:
+    kind: subset
 provenance:
   method: conversion
   source: ../../originals/guy-nhs.pdf

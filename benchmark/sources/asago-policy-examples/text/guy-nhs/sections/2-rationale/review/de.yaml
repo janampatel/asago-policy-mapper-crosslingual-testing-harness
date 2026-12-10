@@ -1,0 +1,25 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of de to lines 46-64
+coverage: all
+source_sha256: 9584793ba15ae854f51190dbd1be4e14b0f9a0837cfdc2d234419d89f1436937
+follow_sha256: d2e2ccaa75f5e3e814f0d1fd58f1fa532ad415386c157dd2ff38d15f5690ca3a
+log: review-de.md
+notes: []
+entries:
+- clause: L14
+  label: minor_difference
+  evidence: Line 59, "General Data Protection Regulations (UK-GDPR)" → "Datenschutz-Grundverordnung (UK-GDPR)".
+    This translates a law name, which strictly departs from the keep-law-names rule. The acronym UK-GDPR
+    is kept and the German name is the established equivalent, so meaning is preserved. Line 61 ("Vorschriften
+    zu Netz- und Informationssystemen (NIS)") is similar.
+- clause: L16
+  label: minor_difference
+  evidence: Line 59, "General Data Protection Regulations (UK-GDPR)" → "Datenschutz-Grundverordnung (UK-GDPR)".
+    This translates a law name, which strictly departs from the keep-law-names rule. The acronym UK-GDPR
+    is kept and the German name is the established equivalent, so meaning is preserved. Line 61 ("Vorschriften
+    zu Netz- und Informationssystemen (NIS)") is similar.

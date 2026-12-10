@@ -1,0 +1,37 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 237-245
+coverage: all
+source_sha256: 80274a7f7534d4192d11bc847ed8cccfc288c1181efe07d78e60d3e283425a9c
+follow_sha256: 957f3921c2eb9fd8b77aedfd53b5dc6b64f566b4bd4c71daa7bc51ae37b43e6c
+log: review-en-para_light.md
+notes: []
+entries:
+- clause: L3
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L4
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L5
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L6
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L7
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'
+- clause: L8
+  label: minor_difference
+  evidence: 'Lines 239-244 and 257: some table rows are now one or more characters wider than the header
+    row''s padding. This is cosmetic only: the pipe counts match and the alignment check passes.'

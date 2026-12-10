@@ -1,0 +1,23 @@
+## 5.4 Gobernanza de la Información y Resiliencia
+
+- 5.4.1 Deben completarse Acuerdos de Tratamiento o Intercambio de Datos (DPA) y Evaluaciones de Impacto relativas a la Privacidad de los Datos (DPIA) con respecto a la evaluación de riesgos y al intercambio de datos, respectivamente. Esto incluye, entre otros aspectos, documentar cómo obtiene, trata y almacena los datos la herramienta de terceros, quién accede a ellos, cuándo y por qué. Las DPIA requieren la aprobación de Gobernanza de la Información.
+- 5.4.2 Cumplimiento normativo: todo desarrollo y adquisición debe tener en cuenta la privacidad de los datos; el consentimiento (y la exclusión voluntaria), las cuestiones de vigilancia [p. ej., RIPA], el intercambio de datos, la propiedad intelectual; la igualdad de uso; la legislación sobre derechos de autor; FOI; etc.
+- Capacidades de rendición de cuentas / auditoría, incluidas las pruebas forenses
+- Destrucción de datos/Solicitud de acceso del interesado
+- Resiliencia
+- Herramientas para notificar datos inexactos
+- Debe determinarse la clasificación de los datos de IA junto con su sensibilidad (p. ej., datos identificables; anónimos; sintéticos)
+- Debe evaluarse el riesgo de agregación de datos, ya que una herramienta de IA puede permitir que esta táctica se lleve a cabo con mucha más facilidad que con los métodos tradicionales.
+- 5.4.3 Los datos marcados como Sensibles/Altamente sensibles o restringidos no deben utilizarse en soluciones de IA a menos que sean propiedad exclusiva del Trust y estén respaldados por cláusulas contractuales adecuadas. La trazabilidad de los datos debe estar disponible. Las excepciones deben ser aprobadas por IG, IS y el IAO.
+- 5.4.4 Garantizar la transparencia en cuanto a la recogida y el tratamiento de los datos, incluidos la anotación, el etiquetado, la limpieza, el enriquecimiento y la agregación.
+- 5.4.5 En el caso de conjuntos de datos existentes para entrenar el sistema de IA, los colegas deben evaluar la cantidad y la idoneidad de los datos disponibles que necesitará el sistema.
+- 5.4.6 En relación con los grandes modelos de lenguaje (LLM)
+- Al registrarse para utilizar un LLM para uso personal, el personal no debe utilizar su dirección de correo electrónico del trabajo (@gstt.nhs.uk o @nhs.net). Cualquier excepción a esto solo podrá hacerse tras la aprobación de la DPIA y para un caso de uso definido, según lo acordado y documentado en la DPIA
+- Los LLM se entrenan con enormes conjuntos de datos de texto y código, y todavía están en desarrollo. En ocasiones pueden generar información incorrecta o engañosa que puede parecer correcta.
+- Los LLM solo deberían utilizarse para tareas adecuadas a sus capacidades.
+- Los LLM no deberían utilizarse para realizar diagnósticos médicos ni para prestar asesoramiento médico si no están aprobados para su uso como producto sanitario.
+- Los LLM deberían utilizarse junto con otras fuentes de información, como libros de texto de medicina y guías clínicas.
+- Los LLM deberían utilizarse con precaución, y sus resultados deberían verificarse siempre mediante intervención humana.
+- El propio LLM puede almacenar y utilizar la información introducida en él de forma no segura o en un país cuya legislación de protección de datos no esté en consonancia con el UK GDPR, lo que podría conllevar el riesgo de que GSTT no cumpla la legislación de protección de datos o los marcos de intercambio de valor del NHS. Debe aplicarse un escrutinio a este respecto.
+- En ninguna circunstancia debería introducirse en el LLM información personal identificable o información empresarial sensible. Solo debería utilizarse información que ya esté disponible en el dominio público. Salvo que el acceso a los datos y su intercambio puedan restringirse adecuadamente.
+- 5.4.7 Consulte las Políticas de Gobernanza de la Información para obtener más información sobre todos los conceptos más amplios de Gobernanza de la Información.

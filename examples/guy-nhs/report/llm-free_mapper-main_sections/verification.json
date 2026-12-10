@@ -1,0 +1,3442 @@
+{
+  "verification_version": 1,
+  "title": "Cross-lingual evaluation: Guy's and St Thomas' AI policy, section by section, LLM-free retrieval, mapper main",
+  "generated": "2026-12-10T04:06:37+00:00",
+  "harness": {
+    "version": "0.1.0",
+    "commit": "25968b4e7ed8f5bbf090b212b6202b7f8a2aa53a",
+    "dirty": false
+  },
+  "evaluated": {
+    "mapper_commits": [
+      "a2c94dacb684d4118c3a350a74542ddf1b2f6c85"
+    ],
+    "catalogues": [
+      "0b9880752d7c"
+    ],
+    "cases": [
+      "guy-nhs-de--1-scope",
+      "guy-nhs-de--2-rationale",
+      "guy-nhs-de--3-1-this-policy-is-intended-to",
+      "guy-nhs-de--4-duties",
+      "guy-nhs-de--5-1-documentation-of-use",
+      "guy-nhs-de--5-2-development",
+      "guy-nhs-de--5-3-operation-and-monitoring",
+      "guy-nhs-de--5-4-information-governance-and-resilience",
+      "guy-nhs-de--5-5-information-security",
+      "guy-nhs-de--5-6-information-governance-and-security-incidents",
+      "guy-nhs-de--7-1-education",
+      "guy-nhs-de--7-2-other-considerations",
+      "guy-nhs-de--7-education-and-other-considerations",
+      "guy-nhs-de--8-do-s-and-don-ts",
+      "guy-nhs-de--8-monitoring-and-assurance",
+      "guy-nhs-de--9-document-history-and-references",
+      "guy-nhs-de--footnotes",
+      "guy-nhs-de--it-security-and-information-governance-policy",
+      "guy-nhs-en--1-scope",
+      "guy-nhs-en--2-rationale",
+      "guy-nhs-en--3-1-this-policy-is-intended-to",
+      "guy-nhs-en--4-duties",
+      "guy-nhs-en--5-1-documentation-of-use",
+      "guy-nhs-en--5-2-development",
+      "guy-nhs-en--5-3-operation-and-monitoring",
+      "guy-nhs-en--5-4-information-governance-and-resilience",
+      "guy-nhs-en--5-5-information-security",
+      "guy-nhs-en--5-6-information-governance-and-security-incidents",
+      "guy-nhs-en--7-1-education",
+      "guy-nhs-en--7-2-other-considerations",
+      "guy-nhs-en--7-education-and-other-considerations",
+      "guy-nhs-en--8-do-s-and-don-ts",
+      "guy-nhs-en--8-monitoring-and-assurance",
+      "guy-nhs-en--9-document-history-and-references",
+      "guy-nhs-en--footnotes",
+      "guy-nhs-en--it-security-and-information-governance-policy",
+      "guy-nhs-en-para-heavy--1-scope",
+      "guy-nhs-en-para-heavy--2-rationale",
+      "guy-nhs-en-para-heavy--3-1-this-policy-is-intended-to",
+      "guy-nhs-en-para-heavy--4-duties",
+      "guy-nhs-en-para-heavy--5-1-documentation-of-use",
+      "guy-nhs-en-para-heavy--5-2-development",
+      "guy-nhs-en-para-heavy--5-3-operation-and-monitoring",
+      "guy-nhs-en-para-heavy--5-4-information-governance-and-resilience",
+      "guy-nhs-en-para-heavy--5-5-information-security",
+      "guy-nhs-en-para-heavy--5-6-information-governance-and-security-incidents",
+      "guy-nhs-en-para-heavy--7-1-education",
+      "guy-nhs-en-para-heavy--7-2-other-considerations",
+      "guy-nhs-en-para-heavy--7-education-and-other-considerations",
+      "guy-nhs-en-para-heavy--8-do-s-and-don-ts",
+      "guy-nhs-en-para-heavy--8-monitoring-and-assurance",
+      "guy-nhs-en-para-heavy--9-document-history-and-references",
+      "guy-nhs-en-para-heavy--footnotes",
+      "guy-nhs-en-para-heavy--it-security-and-information-governance-policy",
+      "guy-nhs-en-para-light--1-scope",
+      "guy-nhs-en-para-light--2-rationale",
+      "guy-nhs-en-para-light--3-1-this-policy-is-intended-to",
+      "guy-nhs-en-para-light--4-duties",
+      "guy-nhs-en-para-light--5-1-documentation-of-use",
+      "guy-nhs-en-para-light--5-2-development",
+      "guy-nhs-en-para-light--5-3-operation-and-monitoring",
+      "guy-nhs-en-para-light--5-4-information-governance-and-resilience",
+      "guy-nhs-en-para-light--5-5-information-security",
+      "guy-nhs-en-para-light--5-6-information-governance-and-security-incidents",
+      "guy-nhs-en-para-light--7-1-education",
+      "guy-nhs-en-para-light--7-2-other-considerations",
+      "guy-nhs-en-para-light--7-education-and-other-considerations",
+      "guy-nhs-en-para-light--8-do-s-and-don-ts",
+      "guy-nhs-en-para-light--8-monitoring-and-assurance",
+      "guy-nhs-en-para-light--9-document-history-and-references",
+      "guy-nhs-en-para-light--footnotes",
+      "guy-nhs-en-para-light--it-security-and-information-governance-policy",
+      "guy-nhs-es--1-scope",
+      "guy-nhs-es--2-rationale",
+      "guy-nhs-es--3-1-this-policy-is-intended-to",
+      "guy-nhs-es--4-duties",
+      "guy-nhs-es--5-1-documentation-of-use",
+      "guy-nhs-es--5-2-development",
+      "guy-nhs-es--5-3-operation-and-monitoring",
+      "guy-nhs-es--5-4-information-governance-and-resilience",
+      "guy-nhs-es--5-5-information-security",
+      "guy-nhs-es--5-6-information-governance-and-security-incidents",
+      "guy-nhs-es--7-1-education",
+      "guy-nhs-es--7-2-other-considerations",
+      "guy-nhs-es--7-education-and-other-considerations",
+      "guy-nhs-es--8-do-s-and-don-ts",
+      "guy-nhs-es--8-monitoring-and-assurance",
+      "guy-nhs-es--9-document-history-and-references",
+      "guy-nhs-es--footnotes",
+      "guy-nhs-es--it-security-and-information-governance-policy",
+      "guy-nhs-fr--1-scope",
+      "guy-nhs-fr--2-rationale",
+      "guy-nhs-fr--3-1-this-policy-is-intended-to",
+      "guy-nhs-fr--4-duties",
+      "guy-nhs-fr--5-1-documentation-of-use",
+      "guy-nhs-fr--5-2-development",
+      "guy-nhs-fr--5-3-operation-and-monitoring",
+      "guy-nhs-fr--5-4-information-governance-and-resilience",
+      "guy-nhs-fr--5-5-information-security",
+      "guy-nhs-fr--5-6-information-governance-and-security-incidents",
+      "guy-nhs-fr--7-1-education",
+      "guy-nhs-fr--7-2-other-considerations",
+      "guy-nhs-fr--7-education-and-other-considerations",
+      "guy-nhs-fr--8-do-s-and-don-ts",
+      "guy-nhs-fr--8-monitoring-and-assurance",
+      "guy-nhs-fr--9-document-history-and-references",
+      "guy-nhs-fr--footnotes",
+      "guy-nhs-fr--it-security-and-information-governance-policy"
+    ],
+    "derived_cases": [],
+    "runs": 216,
+    "configuration": {
+      "bi_encoder_model": "all-mpnet-base-v2",
+      "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+      "cross_encoder_type": "score",
+      "cross_encoder_model_name": null,
+      "use_cross_encoder": true,
+      "colbert_model": null,
+      "chunk_max_tokens": 512,
+      "top_n_accept": 10,
+      "top_n_judge": 10,
+      "min_score_floor": 0.7,
+      "threshold_high": null,
+      "threshold_low": null,
+      "bm25_rescue_rank": 0,
+      "rrf_min_score": 0.015,
+      "judge_prompt": "judge_risk",
+      "no_judge": true,
+      "no_grounding": true,
+      "judge_context_tokens": 0,
+      "expand_siblings": false,
+      "grounding_passes": 3,
+      "expansion_passes": 3,
+      "no_causal_synthesis": true,
+      "grounding_batch_size": 15,
+      "query_gen": false,
+      "model": "unused"
+    }
+  },
+  "summary": {
+    "PASS": 2,
+    "FAIL": 88,
+    "INCONCLUSIVE": 0
+  },
+  "provisional": 90,
+  "properties": [
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#1-scope",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3636,
+          "lower": 0.3636,
+          "upper": 0.3636,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#1-scope",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4167,
+          "lower": 0.4167,
+          "upper": 0.4167,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#1-scope",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6875,
+          "lower": 0.6875,
+          "upper": 0.6875,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#1-scope",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8571,
+          "lower": 0.8571,
+          "upper": 0.8571,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#1-scope",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.65,
+          "lower": 0.65,
+          "upper": 0.65,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#2-rationale",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4444,
+          "lower": 0.4444,
+          "upper": 0.4444,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#2-rationale",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.375,
+          "lower": 0.375,
+          "upper": 0.375,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#2-rationale",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8158,
+          "lower": 0.8158,
+          "upper": 0.8158,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#2-rationale",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7143,
+          "lower": 0.7143,
+          "upper": 0.7143,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#2-rationale",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7368,
+          "lower": 0.7368,
+          "upper": 0.7368,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#3-1-this-policy-is-intended-to",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4167,
+          "lower": 0.4167,
+          "upper": 0.4167,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#3-1-this-policy-is-intended-to",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2727,
+          "lower": 0.2727,
+          "upper": 0.2727,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#3-1-this-policy-is-intended-to",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6818,
+          "lower": 0.6818,
+          "upper": 0.6818,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#3-1-this-policy-is-intended-to",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.5909,
+          "lower": 0.5909,
+          "upper": 0.5909,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#3-1-this-policy-is-intended-to",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.75,
+          "lower": 0.75,
+          "upper": 0.75,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#4-duties",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2222,
+          "lower": 0.2222,
+          "upper": 0.2222,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#4-duties",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.25,
+          "lower": 0.25,
+          "upper": 0.25,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#4-duties",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6923,
+          "lower": 0.6923,
+          "upper": 0.6923,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#4-duties",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.5455,
+          "lower": 0.5455,
+          "upper": 0.5455,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#4-duties",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.75,
+          "lower": 0.75,
+          "upper": 0.75,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-1-documentation-of-use",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.25,
+          "lower": 0.25,
+          "upper": 0.25,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-1-documentation-of-use",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.1,
+          "lower": 0.1,
+          "upper": 0.1,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-1-documentation-of-use",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7692,
+          "lower": 0.7692,
+          "upper": 0.7692,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-1-documentation-of-use",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8696,
+          "lower": 0.8696,
+          "upper": 0.8696,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-1-documentation-of-use",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8462,
+          "lower": 0.8462,
+          "upper": 0.8462,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-2-development",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3333,
+          "lower": 0.3333,
+          "upper": 0.3333,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-2-development",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6364,
+          "lower": 0.6364,
+          "upper": 0.6364,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-2-development",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.5455,
+          "lower": 0.5455,
+          "upper": 0.5455,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-2-development",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7,
+          "lower": 0.7,
+          "upper": 0.7,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-2-development",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8636,
+          "lower": 0.8636,
+          "upper": 0.8636,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-3-operation-and-monitoring",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2857,
+          "lower": 0.2857,
+          "upper": 0.2857,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-3-operation-and-monitoring",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2105,
+          "lower": 0.2105,
+          "upper": 0.2105,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-3-operation-and-monitoring",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7746,
+          "lower": 0.7746,
+          "upper": 0.7746,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-3-operation-and-monitoring",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7021,
+          "lower": 0.7021,
+          "upper": 0.7021,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-3-operation-and-monitoring",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6957,
+          "lower": 0.6957,
+          "upper": 0.6957,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-4-information-governance-and-resilience",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2857,
+          "lower": 0.2857,
+          "upper": 0.2857,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-4-information-governance-and-resilience",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3571,
+          "lower": 0.3571,
+          "upper": 0.3571,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-4-information-governance-and-resilience",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8077,
+          "lower": 0.8077,
+          "upper": 0.8077,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-4-information-governance-and-resilience",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8889,
+          "lower": 0.8889,
+          "upper": 0.8889,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-4-information-governance-and-resilience",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.9474,
+          "lower": 0.9474,
+          "upper": 0.9474,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-5-information-security",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.375,
+          "lower": 0.375,
+          "upper": 0.375,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-5-information-security",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3125,
+          "lower": 0.3125,
+          "upper": 0.3125,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-5-information-security",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.898,
+          "lower": 0.898,
+          "upper": 0.898,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-5-information-security",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.9167,
+          "lower": 0.9167,
+          "upper": 0.9167,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-5-information-security",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8919,
+          "lower": 0.8919,
+          "upper": 0.8919,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-6-information-governance-and-security-incidents",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.1842,
+          "lower": 0.1842,
+          "upper": 0.1842,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#5-6-information-governance-and-security-incidents",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.0882,
+          "lower": 0.0882,
+          "upper": 0.0882,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8,
+          "lower": 0.8,
+          "upper": 0.8,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-6-information-governance-and-security-incidents",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6,
+          "lower": 0.6,
+          "upper": 0.6,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.4,
+          "lower": 0.4,
+          "upper": 0.4,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-6-information-governance-and-security-incidents",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4792,
+          "lower": 0.4792,
+          "upper": 0.4792,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8,
+          "lower": 0.8,
+          "upper": 0.8,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#5-6-information-governance-and-security-incidents",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4444,
+          "lower": 0.4444,
+          "upper": 0.4444,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8,
+          "lower": 0.8,
+          "upper": 0.8,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#7-1-education",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.25,
+          "lower": 0.25,
+          "upper": 0.25,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#7-1-education",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.1818,
+          "lower": 0.1818,
+          "upper": 0.1818,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-1-education",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7857,
+          "lower": 0.7857,
+          "upper": 0.7857,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-1-education",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8462,
+          "lower": 0.8462,
+          "upper": 0.8462,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-1-education",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7273,
+          "lower": 0.7273,
+          "upper": 0.7273,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#7-2-other-considerations",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.0667,
+          "lower": 0.0667,
+          "upper": 0.0667,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#7-2-other-considerations",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "PASS",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "PASS",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": null
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-2-other-considerations",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8545,
+          "lower": 0.8545,
+          "upper": 0.8545,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-2-other-considerations",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8333,
+          "lower": 0.8333,
+          "upper": 0.8333,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-2-other-considerations",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8333,
+          "lower": 0.8333,
+          "upper": 0.8333,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": null,
+          "lower": null,
+          "upper": null,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#7-education-and-other-considerations",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4375,
+          "lower": 0.4375,
+          "upper": 0.4375,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#7-education-and-other-considerations",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3333,
+          "lower": 0.3333,
+          "upper": 0.3333,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-education-and-other-considerations",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7742,
+          "lower": 0.7742,
+          "upper": 0.7742,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-education-and-other-considerations",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8571,
+          "lower": 0.8571,
+          "upper": 0.8571,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#7-education-and-other-considerations",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8776,
+          "lower": 0.8776,
+          "upper": 0.8776,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#8-do-s-and-don-ts",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2692,
+          "lower": 0.2692,
+          "upper": 0.2692,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.75,
+          "lower": 0.75,
+          "upper": 0.75,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#8-do-s-and-don-ts",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.16,
+          "lower": 0.16,
+          "upper": 0.16,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.75,
+          "lower": 0.75,
+          "upper": 0.75,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#8-do-s-and-don-ts",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8,
+          "lower": 0.8,
+          "upper": 0.8,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#8-do-s-and-don-ts",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8864,
+          "lower": 0.8864,
+          "upper": 0.8864,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#8-do-s-and-don-ts",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8667,
+          "lower": 0.8667,
+          "upper": 0.8667,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#8-monitoring-and-assurance",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8182,
+          "lower": 0.8182,
+          "upper": 0.8182,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#8-monitoring-and-assurance",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.4839,
+          "lower": 0.4839,
+          "upper": 0.4839,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.5,
+          "lower": 0.5,
+          "upper": 0.5,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#8-monitoring-and-assurance",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.9091,
+          "lower": 0.9091,
+          "upper": 0.9091,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#8-monitoring-and-assurance",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7209,
+          "lower": 0.7209,
+          "upper": 0.7209,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.5,
+          "lower": 0.5,
+          "upper": 0.5,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#8-monitoring-and-assurance",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6829,
+          "lower": 0.6829,
+          "upper": 0.6829,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.5,
+          "lower": 0.5,
+          "upper": 0.5,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#9-document-history-and-references",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3077,
+          "lower": 0.3077,
+          "upper": 0.3077,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#9-document-history-and-references",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3077,
+          "lower": 0.3077,
+          "upper": 0.3077,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#9-document-history-and-references",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.6774,
+          "lower": 0.6774,
+          "upper": 0.6774,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#9-document-history-and-references",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7647,
+          "lower": 0.7647,
+          "upper": 0.7647,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#9-document-history-and-references",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.5385,
+          "lower": 0.5385,
+          "upper": 0.5385,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#footnotes",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3784,
+          "lower": 0.3784,
+          "upper": 0.3784,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.5,
+          "lower": 0.5,
+          "upper": 0.5,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#footnotes",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "PASS",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "PASS",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": null
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#footnotes",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.3429,
+          "lower": 0.3429,
+          "upper": 0.3429,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.5,
+          "lower": 0.5,
+          "upper": 0.5,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#footnotes",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.0588,
+          "lower": 0.0588,
+          "upper": 0.0588,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#footnotes",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.0588,
+          "lower": 0.0588,
+          "upper": 0.0588,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#it-security-and-information-governance-policy",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.2222,
+          "lower": 0.2222,
+          "upper": 0.2222,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs#it-security-and-information-governance-policy",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.1111,
+          "lower": 0.1111,
+          "upper": 0.1111,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "retrieval"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#it-security-and-information-governance-policy",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8409,
+          "lower": 0.8409,
+          "upper": 0.8409,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "PASS",
+          "estimate": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#it-security-and-information-governance-policy",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.7812,
+          "lower": 0.7812,
+          "upper": 0.7812,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs#it-security-and-information-governance-policy",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        2,
+        2
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "FAIL",
+          "estimate": 0.8438,
+          "lower": 0.8438,
+          "upper": 0.8438,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    }
+  ],
+  "errors": [],
+  "coverage": {
+    "guy-nhs#1-scope": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#2-rationale": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#3-1-this-policy-is-intended-to": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#4-duties": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#5-1-documentation-of-use": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#5-2-development": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#5-3-operation-and-monitoring": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#5-4-information-governance-and-resilience": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#5-5-information-security": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#5-6-information-governance-and-security-incidents": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#7-1-education": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#7-2-other-considerations": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#7-education-and-other-considerations": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#8-do-s-and-don-ts": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#8-monitoring-and-assurance": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#9-document-history-and-references": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#footnotes": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    },
+    "guy-nhs#it-security-and-information-governance-policy": {
+      "invariance_results": 5,
+      "sensitivity_results": 0,
+      "warning": "invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass"
+    }
+  },
+  "across_policies": {},
+  "semantic_validity": {
+    "de": "model_reviewed",
+    "en/para_heavy": "model_reviewed",
+    "en/para_light": "model_reviewed",
+    "es": "model_reviewed",
+    "fr": "model_reviewed"
+  },
+  "severity_policies": {
+    "healthcare": {
+      "id": "healthcare",
+      "domain": "healthcare",
+      "reviewed": false,
+      "author": "Claude (claude-opus-5-5), drafted for the guy-nhs case study",
+      "basis": "catalogue group and risk names in the bundled AI Atlas Nexus snapshot, read against the duties of an NHS trust (UK GDPR special-category health data, patient safety, Equality Act, NHS DSPT); covers the 85 catalogue groups that guy-nhs outputs or ground truth touch",
+      "weights": {
+        "critical": 4.0,
+        "high": 3.0,
+        "medium": 2.0,
+        "low": 1.0,
+        "unrated": 1.0
+      },
+      "requirements": {
+        "critical_recall": 1.0
+      },
+      "rated_groups": 85,
+      "rated_variants": 7,
+      "rated_risks": 12,
+      "uniform": false
+    }
+  },
+  "critical_failures": 59,
+  "counterfactual": null,
+  "statement": "Behavioural properties of the observed pipeline, verified under the stated statistical and semantic assumptions (see docs/verification-spec.md). This is not a formal verification of the mapper or of any language model in it."
+}

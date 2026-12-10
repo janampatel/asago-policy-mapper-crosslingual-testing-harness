@@ -1,0 +1,69 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_heavy to lines 246-262
+coverage: all
+source_sha256: 9284aa4ac9c009786096b58e1ee1c437d0e5feb8ee9d0145c10c09ff554614a0
+follow_sha256: 7848d99e8f29aa084b4d70e890ceb31007b67d1e787215bcbd5ac285c234f7d6
+log: review-en-para_heavy.md
+notes: []
+entries:
+- clause: L1
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L3
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L4
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L5
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L7
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L8
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L9
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L10
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L11
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L12
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L13
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L14
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L15
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L16
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'

@@ -1,0 +1,18 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of es to lines 121-139
+coverage: all
+source_sha256: 620514ee0547365fac1ea5ba6558f93cb97fba22b1e76ed154aa795f84f8608d
+follow_sha256: 1a4f72ebbd6b9fb6ae0ed34784502d408558fc55835d66e3c18d7976523d14be
+log: review-es.md
+notes: []
+entries:
+- clause: L5
+  label: minor_difference
+  evidence: 'Line 125: the list "Generative AI ..., Open Source systems, and API traffic" is recast as
+    "desde ... hasta los sistemas de código abierto y el tráfico de API". The content is the same and
+    only the sentence structure differs.'

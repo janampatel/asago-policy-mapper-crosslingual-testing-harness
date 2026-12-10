@@ -1,7 +1,7 @@
 ---
 title: "Cross-lingual evaluation: Guy's and St Thomas' AI policy, LLM-free retrieval, mapper ca4309a without the cross-encoder"
 subtitle: "Guy's and St Thomas' NHS Foundation Trust, Artificial Intelligence (AI) IT Security and Information Governance Policy, version 1 (effective June 2024)"
-date: "2026-12-07"
+date: "2026-12-10"
 ---
 
 ## Summary
@@ -26,6 +26,39 @@ Each follow-up version should yield the same risks as the source version. A *vio
 | MR1 translation invariance | `en` → `es` | 147 (35 / 112) | 55% | 0.31 | 10 | failed: violated beyond rerun noise (permutation p = 0.0079) |
 | MR1 translation invariance | `en` → `fr` | 131 (36 / 95) | 52% | 0.35 | 9 | failed: violated beyond rerun noise (permutation p = 0.0079) |
 
+### Property verification
+
+Each property is decided against its declared tolerance, not by a significance test. For invariance, ΔJ = J_rerun − J_cross is how much less the follow-up agrees with the source than reruns agree with themselves; the property requires ΔJ ≤ ε. For a superset or subset, ΔR is how much less the contained version's risks are retained by the other version than by its own reruns. **PASS**: the whole confidence interval lies at or below the tolerance. **FAIL**: it lies above. **INCONCLUSIVE**: it contains the tolerance, or there are too few runs to decide. Identical reruns are treated as deterministic and decided exactly. *Effect* is the sensitivity check of a meaning-changing relation: did the expected risks appear or disappear? *Critical recall* is the share of the source's critical risks the follow-up keeps, decided on its own against the severity policy's requirement. The *Result* column of the metamorphic relations table is, for MR1–MR5, the earlier rerun-noise test, kept for comparison; a non-significant test is not evidence that the versions agree.
+
+Severity: policy `healthcare` for domain *healthcare* (Claude (claude-opus-5-5), drafted for the guy-nhs case study); **not reviewed by a person**, so every verdict that uses it is provisional.
+
+| Property | Relation | Source → follow-up | Runs | ΔJ or ΔR [CI] | Tolerance | Effect | Critical recall | Verdict | Reason |
+|:---|:---|:---|---:|---:|---:|:---|:---|:---|:---|
+| language_invariance | invariant | `en` → `de` | 5 / 5 (identical reruns) | 0.536 [0.536, 0.536] at 95% | 0.05 | – | FAIL (0.88) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.536 > ε = 0.05; critical_recall: identical reruns: critical recall 0.882 < 1.0; 2 critical risks lost: ai-risk-taxonomy-life-support, ai-risk-taxonomy-medical/pharmaceutical |
+| language_invariance | invariant | `en` → `es` | 5 / 5 (identical reruns) | 0.546 [0.546, 0.546] at 95% | 0.05 | – | FAIL (0.76) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.546 > ε = 0.05; critical_recall: identical reruns: critical recall 0.765 < 1.0; 4 critical risks lost: ai-risk-taxonomy-life-support, ai-risk-taxonomy-unauthorized-generation---biometric-data-(facial-recognition), ai-risk-taxonomy-unauthorized-generation---health-data, eticas-re-identification |
+| language_invariance | invariant | `en` → `fr` | 5 / 5 (identical reruns) | 0.520 [0.520, 0.520] at 95% | 0.05 | – | FAIL (0.82) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.520 > ε = 0.05; critical_recall: identical reruns: critical recall 0.824 < 1.0; 3 critical risks lost: ai-risk-taxonomy-life-support, atlas-personal-information-in-prompt, atlas-reidentification |
+
+**Semantic validity.** A relation can only be tested if the follow-up text really stands in it: a translation must mean the same, a deletion must change only the deleted lines. Each version's clause-by-clause review gives its status: *validated* (by a person, or by construction for generated versions), *model_reviewed* (by a model only: verdicts provisional), *unreviewed*, *partial*, *uncertain*, or *invalid* (an open major difference: verdicts INCONCLUSIVE).
+
+| Version | against | status | review by | clauses aligned / added / deleted | labels | open |
+|:---|:---|:---|:---|---:|:---|:---|
+| `de` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `es` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `fr` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 202, minor difference 8 | 0 |
+
+**Stage-level properties.** The invariance property checked on each pipeline stage's output (judge and grounding: given the candidates both runs had). The first failing stage is where the property is first observed to break; *n/a*: the stage did not run.
+
+| Pair | chunking | retrieval | judge | grounding | final | first failing stage |
+|:---|:---|:---|:---|:---|:---|:---|
+| `en` → `de` | FAIL (0.39) | FAIL (0.39) | n/a | n/a | FAIL (0.54) | chunking |
+| `en` → `es` | FAIL (0.39) | FAIL (0.35) | n/a | n/a | FAIL (0.55) | chunking |
+| `en` → `fr` | FAIL (0.35) | FAIL (0.45) | n/a | n/a | FAIL (0.52) | chunking |
+
+**Sensitivity not tested.** Invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass.
+
+- No runs yet for the superset relation `en` → `en/add_5_7`.
+- No runs yet for the subset relation `en` → `en/del_5_5`.
+
 ### Key findings
 
 - **Cross-lingual agreement (CLA).** The other language versions agree with `en` at Jaccard 0.47 (0.32 chance-corrected); rerun agreement (RA), the same text run again, is 1.00. The gap is what translation costs beyond run-to-run noise.
@@ -39,7 +72,7 @@ Each follow-up version should yield the same risks as the source version. A *vio
 
 ### Read with care
 
-- 2 case(s) have no runs and are left out: guy-nhs-en-para-heavy, guy-nhs-en-para-light
+- 6 case(s) have no runs and are left out: guy-nhs-en-add-5-7, guy-nhs-en-del-5-5, guy-nhs-en-formatting, guy-nhs-en-para-heavy, guy-nhs-en-para-light, guy-nhs-en-reorder
 - 3 case(s) are machine translations, not human-made versions (reviewed by a model, not a human: guy-nhs-de, guy-nhs-es, guy-nhs-fr); part of any disagreement may come from translation drift rather than the mapper.
 - Pipeline stages that did not run: query_gen, judge, grounding. Losses can only be attributed to stages that ran — with no grounding, every loss shows as retrieval.
 - Language versions were cut into different numbers of chunks (`en` 20, `de` 33, `es` 33, `fr` 31), so retrieval saw different passages; chunk-level differences are part of what is measured.
@@ -114,7 +147,7 @@ The full pipeline configuration is in Appendix B.
 | **Statistics** | exact permutation test per language pair (up to 20,000 relabellings, seed 0); Fisher's exact test per risk, Benjamini–Hochberg corrected; α = 0.05 |
 | **Ground-truth scoring** | strict: exact risk IDs, as upstream `asago-policy-mapper eval`; a run passes at recall ≥ 0.8 and precision ≥ 0.6 |
 | **Loose scoring** | close risks count: mapped, hierarchy, related, semantic; hierarchy distance ≤ 2; cosine ≥ 0.7; one-to-one matching; catalogue snapshot `0b9880752d7c`, similarities from `sentence-transformers/all-MiniLM-L6-v2` |
-| **Harness** | asago-mt 0.1.0 @ `4b0ab4083156` |
+| **Harness** | asago-mt 0.1.0 @ `25968b4e7ed8` |
 
 ## 2. Cross-lingual agreement (CLA): do all language versions yield the same risks?
 

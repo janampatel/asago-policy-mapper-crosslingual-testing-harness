@@ -1,0 +1,21 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_heavy to lines 98-120
+coverage: all
+source_sha256: 3200d227e55493186af904dbf4eb285851bf06d409d363349bdd3ba57c4818bf
+follow_sha256: bfd78453b8d7fb3999f0c23a414448c702e702f35f2979df126a790a327911fe
+log: review-en-para_heavy.md
+notes: []
+entries:
+- clause: L13
+  label: minor_difference
+  evidence: 'Line 110 etc.: list items reordered within a line ("Robustness and Safety", "Redress and
+    Contestability"). No item is lost.'
+- clause: L21
+  label: minor_difference
+  evidence: 'Line 118: "Evaluation and AI Lifecycle" -> "The AI Lifecycle and its evaluation". The source
+    is ambiguous and the paraphrase picks one reading, but the risk content is the same.'

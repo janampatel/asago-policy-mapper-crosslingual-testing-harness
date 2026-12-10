@@ -1,0 +1,13 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 237-245
+coverage: all
+source_sha256: 80274a7f7534d4192d11bc847ed8cccfc288c1181efe07d78e60d3e283425a9c
+follow_sha256: 12ef74b0259f799ca7ce36a3b2ed9ea3c57b7011e30294ca4d121c577743800a
+log: review-fr.md
+notes: []
+entries: []

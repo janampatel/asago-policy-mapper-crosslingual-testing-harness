@@ -237,6 +237,16 @@ class CatalogueGraph:
     def load(cls, path: Path = DEFAULT_SNAPSHOT) -> CatalogueGraph:
         return _load_cached(path.resolve())
 
+    def group_of(self, rid: str) -> str | None:
+        """The risk group a risk (or variant) belongs to, if the catalogue says."""
+        self._add_path(rid)
+        head = self._paths[rid][0]
+        return head.removeprefix("group:") if head.startswith("group:") else None
+
+    def group_members(self, group: str) -> frozenset[str]:
+        """Every risk and variant in a risk group (empty for an unknown group)."""
+        return frozenset(self._by_group.get(f"group:{group}", ()))
+
     @property
     def universe(self) -> frozenset[str]:
         """Risks the mapper can output: its taxonomies, with variants instead of their parents."""

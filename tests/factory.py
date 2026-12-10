@@ -25,8 +25,8 @@ BASE_METADATA: dict[str, Any] = {
 }
 
 
-def _risk(rid: str, accepted_by: str = "rrf") -> dict[str, Any]:
-    return {
+def _risk(rid: str, accepted_by: str = "rrf", mitigations: list[str] | None = None) -> dict[str, Any]:
+    out = {
         "risk_id": rid,
         "risk_name": f"Name of {rid}",
         "risk_description": f"Description of {rid}",
@@ -37,6 +37,9 @@ def _risk(rid: str, accepted_by: str = "rrf") -> dict[str, Any]:
         "evidence": [{"text": f"evidence for {rid}", "document": "policy.txt", "chunk_index": 0}],
         "scores": {"bm25_rank": 1, "embedding_distance": 0.2, "cross_encoder_score": 0.0, "rrf_score": 0.03},
     }
+    if mitigations:
+        out["mitigations"] = [{"action_id": a, "source": "test"} for a in mitigations]
+    return out
 
 
 def _call(stage: str, call_id: str, ids: list[str], response: Any, summary: str, chunk: int = 0) -> dict[str, Any]:
@@ -66,6 +69,8 @@ def make_trace(
     expansion: list[str] | None = None,
     n_chunks: int = 1,
     metadata: dict[str, Any] | None = None,
+    mitigations: dict[str, list[str]] | None = None,
+    chunks: list[tuple[str, list[str]]] | None = None,
 ) -> dict[str, Any]:
     """Trace whose stages are consistent with ``final``.
 
@@ -155,7 +160,7 @@ def make_trace(
     ]
     return {
         "version": "0.3",
-        "risks": [_risk(r, "expansion" if r in expansion else "rrf") for r in final],
+        "risks": [_risk(r, "expansion" if r in expansion else "rrf", (mitigations or {}).get(r)) for r in final],
         "source_documents": ["policy.txt"],
         "token_usage": {},
         "retrieval_stats": {
@@ -184,6 +189,21 @@ def make_trace(
                 "discarded": 0,
             }
             for i in range(n_chunks)
+        ]
+        if chunks is None
+        else [
+            {
+                "index": i,
+                "source": "policy.txt",
+                "section": section,
+                "text_preview": "...",
+                "candidates_retrieved": len(accepted),
+                "auto_accepted": len(accepted),
+                "borderline": 0,
+                "discarded": 0,
+                "accepted_risk_ids": accepted,
+            }
+            for i, (section, accepted) in enumerate(chunks)
         ],
         "llm_calls": calls,
         "grounding_filtered_candidates": filtered,

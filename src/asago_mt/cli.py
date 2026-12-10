@@ -7,9 +7,20 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+import yaml
 
 from asago_mt.analysis import Analysis, Options
-from asago_mt.benchmark import build_policy_family, check_family_alignment, version_file, write_examples_manifest
+from asago_mt.benchmark import (
+    MutateError,
+    build_policy_family,
+    check_family_alignment,
+    check_reviews,
+    check_transformed_versions,
+    make_review,
+    mutate_policy,
+    version_file,
+    write_examples_manifest,
+)
 from asago_mt.catalogue_graph import (
     DEFAULT_MAX_DISTANCE,
     DEFAULT_SEMANTIC_THRESHOLD,
@@ -19,6 +30,7 @@ from asago_mt.catalogue_graph import (
     make_snapshot,
 )
 from asago_mt.gate import Tolerances, compare, load_json, make_baseline, render
+from asago_mt.properties import load_properties
 from asago_mt.report import render_markdown
 from asago_mt.runner import RunConfig, RunnerError, execute, plan
 from asago_mt.runs import load_runs
@@ -27,9 +39,12 @@ from asago_mt.schema import BenchmarkError, invariant_families, load_cases
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 bench = typer.Typer(no_args_is_help=True, help="Build and check benchmark cases.")
 app.add_typer(bench, name="benchmark")
+diag = typer.Typer(no_args_is_help=True, help="Counterfactual diagnosis of lost risks.")
+app.add_typer(diag, name="diagnose")
 
 EXAMPLES_ROOT = Path("benchmark/sources/asago-policy-examples")
 DEFAULT_CASES = Path("benchmark/cases/cross-lingual/asago-policy-examples")
+DEFAULT_SEVERITY = Path("benchmark/severity")
 
 
 @bench.command("examples-manifest")
@@ -57,6 +72,116 @@ def bench_build_policy_family(
     typer.echo(f"wrote {len(written)} cases to {out}: {', '.join(c.case for c in written)}")
 
 
+def _param(item: str) -> tuple[str, object]:
+    key, sep, value = item.partition("=")
+    if not sep or not key:
+        raise typer.BadParameter(f"--param {item!r}: use KEY=VALUE")
+    return key, int(value) if value.lstrip("-").isdigit() else value
+
+
+@bench.command("mutate")
+def bench_mutate(
+    name: Annotated[str, typer.Argument(help="Policy name, e.g. guy-nhs")],
+    transformation: Annotated[str, typer.Option(help="Transformation ID (see docs/verification-spec.md)")],
+    variant: Annotated[str, typer.Option(help="Name of the new version, e.g. del_5_5 → en/del_5_5")],
+    source: Annotated[str, typer.Option(help="Version to transform")] = "en",
+    param: Annotated[
+        list[str] | None, typer.Option(help="Generator parameter KEY=VALUE (repeatable), e.g. start='5.5 Title'")
+    ] = None,
+    clause_file: Annotated[Path | None, typer.Option(help="clause_add: the clause to insert (Markdown)")] = None,
+    edited_file: Annotated[
+        Path | None, typer.Option(help="Transformations made by a person or model: the edited text")
+    ] = None,
+    expected_file: Annotated[
+        Path | None, typer.Option(help="YAML expected effect: present, absent, groups_present, groups_absent, basis")
+    ] = None,
+    note: Annotated[str | None, typer.Option(help="Free-text note for the provenance entry")] = None,
+    root: Annotated[Path, typer.Option(help="Policy examples root")] = EXAMPLES_ROOT,
+    cases: Annotated[Path, typer.Option(help="Family directories go here: <cases>/<name>/")] = DEFAULT_CASES,
+) -> None:
+    """Make a transformed version of a policy, record its provenance and expected effect, rebuild the family."""
+    from asago_mt.schema import ExpectedEffect
+
+    expected = None
+    if expected_file is not None:
+        try:
+            expected = ExpectedEffect.model_validate(yaml.safe_load(expected_file.read_text(encoding="utf-8")))
+        except (OSError, ValueError) as e:
+            raise typer.BadParameter(f"--expected-file: {e}") from e
+    try:
+        out, info = mutate_policy(
+            root,
+            name,
+            source=source,
+            transformation=transformation,
+            variant=variant,
+            params=dict(_param(p) for p in param or []),
+            clause=clause_file.read_text(encoding="utf-8") if clause_file else None,
+            edited_text=edited_file.read_text(encoding="utf-8") if edited_file else None,
+            expected=expected,
+            note=note,
+        )
+    except (MutateError, ValueError, TypeError) as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1) from e
+    written = build_policy_family(root, name, cases / name)
+    typer.echo(f"wrote {out}; version {info['version']}; rebuilt {len(written)} cases")
+    if info.get("breakdown"):
+        b = info["breakdown"]
+        typer.echo(
+            f"expected effect from ground truth: {len(b['absent'])} risks should disappear, {len(b['kept'])} stay, "
+            f"{len(b['unlocated'])} have a quote not found in the text (not expected to change)"
+        )
+
+
+@bench.command("review-equivalence")
+def bench_review_equivalence(
+    name: Annotated[str, typer.Argument(help="Policy name, e.g. guy-nhs")],
+    version: Annotated[str, typer.Argument(help="Version to review, e.g. de or en/para_light")],
+    mode: Annotated[
+        str,
+        typer.Option(
+            help="status: show the version's semantic validity | template: write a review for a person to fill "
+            "in | import: structure the version's review_log | construct: review a deterministic transformation"
+        ),
+    ] = "status",
+    root: Annotated[Path, typer.Option(help="Policy examples root")] = EXAMPLES_ROOT,
+) -> None:
+    """Semantic-equivalence review of one version against its source, clause by clause."""
+    from asago_mt.benchmark import version_alignment
+    from asago_mt.review import load_review, review_path, validity
+
+    if mode not in ("status", "template", "import", "construct"):
+        raise typer.BadParameter("mode must be status, template, import or construct")
+    text_dir = root / "text" / name
+    try:
+        if mode != "status":
+            out = make_review(root, name, version, mode)
+            typer.echo(f"wrote {out}")
+            if mode == "template":
+                return
+        found = version_alignment(root, name, version)
+    except (MutateError, KeyError, OSError, ValueError) as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1) from e
+    if found is None:
+        typer.echo(f"{version} is an original: nothing to review")
+        return
+    source_key, source, follow, pairs = found
+    review = load_review(review_path(text_dir / version_file(version)))
+    v = validity(review, source, follow, pairs)
+    typer.echo(
+        f"{name} {version} against {source_key}: {v['status']}"
+        + (f" (review by {v['reviewer_kind']}: {v['reviewer']})" if v.get("reviewer") else "")
+        + (" [stale]" if v["stale"] else "")
+    )
+    typer.echo(f"  clauses: {v['aligned']} aligned, {v['added']} added, {v['deleted']} deleted")
+    if v.get("counts"):
+        typer.echo("  labels: " + ", ".join(f"{k} {n}" for k, n in v["counts"].items()))
+    for issue in v.get("open") or []:
+        typer.echo(f"  open {issue['label']} at {issue['clause']}: {issue.get('evidence') or ''}"[:200])
+
+
 @bench.command("verify")
 def bench_verify(
     cases: Annotated[Path, typer.Option(help="Case directory")] = DEFAULT_CASES,
@@ -74,10 +199,21 @@ def bench_verify(
         if (root / "text" / intent / "provenance.yaml").is_file():
             for key, probs in check_family_alignment(root, intent).items():
                 problems += [f"{intent}/{version_file(key)}: {p}" for p in probs]
+            for key, probs in check_transformed_versions(root, intent).items():
+                problems += [f"{intent}/{version_file(key)}: {p}" for p in probs]
+            for key, probs in check_reviews(root, intent).items():
+                problems += [f"{intent}/{version_file(key)} review: {p}" for p in probs]
     if problems:
-        typer.echo("translations or paraphrases fail their checks:\n  " + "\n  ".join(problems[:40]), err=True)
+        typer.echo("versions fail their checks:\n  " + "\n  ".join(problems[:40]), err=True)
         raise typer.Exit(1)
-    typer.echo(f"ok: {len(loaded)} cases in {len(fams)} invariant families; translations and paraphrases line-aligned")
+    derived = [c for c in loaded.values() if c.derived]
+    n_fams = sum(1 for f in fams if not all(loaded[cid].derived for cid in f))
+    typer.echo(
+        f"ok: {len(loaded)} cases: {n_fams} invariant {'family' if n_fams == 1 else 'families'}"
+        + (f", {len(derived)} meaning-changing" if derived else "")
+        + "; translations and paraphrases line-aligned"
+        + ("; transformed versions reproducible" if derived or any(c.transformation for c in loaded.values()) else "")
+    )
 
 
 @app.command(context_settings={"allow_extra_args": True, "ignore_unknown_options": True})
@@ -230,6 +366,25 @@ def replay(
         Path | None, typer.Option(help="Loose mode: catalogue snapshot (default: the bundled one)")
     ] = None,
     title: Annotated[str, typer.Option(help="Report title")] = "Cross-lingual consistency report",
+    properties: Annotated[
+        Path | None,
+        typer.Option(help="YAML file of property specs to verify (default: the built-in invariance properties)"),
+    ] = None,
+    severity_dir: Annotated[
+        Path | None,
+        typer.Option(help="Severity policies, one <domain>.yaml each, chosen by a case's context domain"),
+    ] = DEFAULT_SEVERITY,
+    severity_fallback: Annotated[
+        str,
+        typer.Option(
+            help="For a case whose domain has no severity policy: 'none' (no severity evidence) or 'uniform' "
+            "(every risk weighs the same; no critical-recall check)"
+        ),
+    ] = "none",
+    counterfactual: Annotated[
+        Path | None,
+        typer.Option(help="counterfactual.json from `asago-mt diagnose report`, to add to the critical failures"),
+    ] = None,
 ) -> None:
     """Analyse recorded runs: report.md, detailed_results.md, report.json and exports. No LLM calls."""
     if eval_mode not in ("strict", "loose"):
@@ -250,12 +405,21 @@ def replay(
         raise typer.BadParameter("pairing must be 'all' or 'index'")
     if empty not in ("one", "zero", "skip"):
         raise typer.BadParameter("empty must be 'one', 'zero' or 'skip'")
+    if severity_fallback not in ("none", "uniform"):
+        raise typer.BadParameter("severity-fallback must be 'none' or 'uniform'")
+    specs = None
+    if properties is not None:
+        try:
+            specs = tuple(load_properties(properties))
+        except (OSError, ValueError) as e:
+            raise typer.BadParameter(f"--properties: {e}") from e
     loaded = load_cases(cases)
     runset = load_runs(runs, sorted(loaded), index=index)
     if not runset.runs:
         typer.echo(f"no runs found for any case (looked in {index or runs})", err=True)
         raise typer.Exit(1)
-    with_runs = {cid: c for cid, c in loaded.items() if cid in runset.runs}
+    # Meaning-changing cases come along even without runs, so the report can list them as awaiting runs.
+    with_runs = {cid: c for cid, c in loaded.items() if cid in runset.runs or c.derived}
     opts = Options(
         reference=reference,
         languages=tuple(languages.split(",")) if languages else (),
@@ -270,9 +434,20 @@ def replay(
         gold_min_precision=gold_min_precision,
         loose=loose,
         catalogue_graph=catalogue_graph,
+        properties=specs,
+        severity_dir=severity_dir,
+        severity_fallback=severity_fallback,  # type: ignore[arg-type]
     )
     result = Analysis(with_runs, runset.runs, opts).run()
     result["inventory"]["missing_cases"] = runset.missing_cases
+    if counterfactual is not None:
+        cf = json.loads(counterfactual.read_text(encoding="utf-8"))
+        found = {(r["follow_up"], r["risk_id"]): r for r in cf.get("results") or []}
+        for f in result["properties"].get("critical_failures") or []:
+            r = found.get((f["follow_up"], f["risk_id"]))
+            if r is not None:
+                f["counterfactual"] = {k: r[k] for k in ("verdict", "reason", "units", "runs", "restored_runs")}
+        result["properties"]["counterfactual"] = {"file": counterfactual.name, "summary": cf.get("summary")}
     result["inventory"]["unknown_run_dirs"] = runset.unknown_dirs
     result["options"]["title"] = title
     result["options"]["max_examples"] = max_examples
@@ -388,3 +563,93 @@ def gate(
 
 if __name__ == "__main__":
     app()
+
+
+@diag.command("plan")
+def diag_plan(
+    report: Annotated[Path, typer.Option(help="report.json of the runs whose lost risks to diagnose")],
+    runs: Annotated[Path, typer.Option(help="Runs directory of that report")],
+    out: Annotated[Path, typer.Option(help="Where to write the section-swap texts, cases and plan.yaml")],
+    cases: Annotated[Path, typer.Option(help="Case directory of that report")] = DEFAULT_CASES,
+    risks: Annotated[str, typer.Option(help="critical: the critical failures | all: every lost risk")] = "critical",
+) -> None:
+    """Write section-swap counterfactual documents for lost risks; run them with `asago-mt run --cases <out>/cases`."""
+    from asago_mt.diagnosis import plan
+
+    if risks not in ("critical", "all"):
+        raise typer.BadParameter("risks must be critical or all")
+    loaded = load_cases(cases)
+    runset = load_runs(runs, sorted(loaded))
+    ivs = plan(json.loads(report.read_text(encoding="utf-8")), loaded, runset.runs, out, risks=risks)
+    typer.echo(f"{len(ivs)} interventions → {out / 'plan.yaml'}; cases in {out / 'cases'}")
+
+
+@diag.command("report")
+def diag_report(
+    plan_file: Annotated[Path, typer.Option("--plan", help="plan.yaml from `asago-mt diagnose plan`")],
+    runs: Annotated[Path, typer.Option(help="Runs of the section-swap cases")],
+    follow_runs: Annotated[Path, typer.Option(help="Runs of the original versions (for side effects)")],
+    out: Annotated[Path, typer.Option(help="Directory for counterfactual.json and counterfactual.md")],
+    cases: Annotated[Path, typer.Option(help="Case directory of the original versions")] = DEFAULT_CASES,
+) -> None:
+    """Did swapping in the source sections restore the lost risks?"""
+    import yaml as _yaml
+
+    from asago_mt.diagnosis import evaluate
+
+    plan_data = _yaml.safe_load(plan_file.read_text(encoding="utf-8"))
+    cf_cases = load_cases(plan_file.parent / "cases")
+    cf_runs = load_runs(runs, sorted(cf_cases)).runs
+    originals = load_cases(cases)
+    orig_runs = load_runs(follow_runs, sorted(originals)).runs
+    result = evaluate(plan_data, cf_runs, orig_runs)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "counterfactual.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), "utf-8")
+    from asago_mt.report import counterfactual_markdown
+
+    (out / "counterfactual.md").write_text(counterfactual_markdown(result), "utf-8")
+    typer.echo(", ".join(f"{n} {k}" for k, n in sorted(result["summary"].items())) + f" → {out / 'counterfactual.md'}")
+
+
+# The regression gate under its explicit name, beside the property gate.
+app.command(
+    "gate-regression", help="The regression gate (same as `gate`): did the mapper get worse than the stored baseline?"
+)(gate)
+
+
+@app.command("gate-property")
+def gate_property(
+    report: Annotated[Path, typer.Argument(help="report.json to check")],
+    require: Annotated[Path, typer.Option(help="Gate file: required verdicts per property, provisional policy")],
+    baseline: Annotated[
+        Path | None, typer.Option(help="Verdict baseline for the ratchet (default: the gate file's `baseline`)")
+    ] = None,
+    write_baseline: Annotated[
+        Path | None, typer.Option(help="Write the report's verdicts as a new baseline here and stop")
+    ] = None,
+    note: Annotated[str, typer.Option(help="Note stored in a new baseline")] = "",
+    summary: Annotated[Path | None, typer.Option(help="Also append the Markdown summary to this file")] = None,
+    junit: Annotated[Path | None, typer.Option(help="Write JUnit XML here")] = None,
+) -> None:
+    """The property gate: does the mapper satisfy the declared behavioural properties? Exit 1 if not."""
+    from asago_mt.property_gate import check, load_baseline, load_spec, make_baseline, render
+    from asago_mt.property_gate import junit as gate_junit
+
+    data = json.loads(report.read_text(encoding="utf-8"))
+    if write_baseline is not None:
+        write_baseline.parent.mkdir(parents=True, exist_ok=True)
+        write_baseline.write_text(json.dumps(make_baseline(data, note=note), indent=2) + "\n", "utf-8")
+        typer.echo(f"wrote {write_baseline}")
+        return
+    spec = load_spec(require)
+    base_path = baseline or ((require.parent / spec.baseline) if spec.baseline else None)
+    result = check(data, spec, load_baseline(base_path) if base_path is not None else None)
+    md = render(result)
+    typer.echo(md)
+    if summary is not None:
+        with summary.open("a", encoding="utf-8") as f:
+            f.write(md + "\n")
+    if junit is not None:
+        junit.write_text(gate_junit(result), "utf-8")
+    if not result.passed:
+        raise typer.Exit(1)

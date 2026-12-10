@@ -1,0 +1,17 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 46-64
+coverage: all
+source_sha256: 9584793ba15ae854f51190dbd1be4e14b0f9a0837cfdc2d234419d89f1436937
+follow_sha256: 782248a92fc1c5d8116f6d822b243353973866524c79dfefc0ee8da1527cce21
+log: review-fr.md
+notes: []
+entries:
+- clause: L3
+  label: minor_difference
+  evidence: 'Line 48, "sécurité des patients": kept. This is the standard French healthcare term for patient
+    safety, and the context makes the meaning clear.'

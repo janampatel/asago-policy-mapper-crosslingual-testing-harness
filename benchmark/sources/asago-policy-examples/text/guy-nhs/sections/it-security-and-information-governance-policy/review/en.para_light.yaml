@@ -1,0 +1,17 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 3-23
+coverage: all
+source_sha256: 282926c654e07decb83c36a237488df29bfd228227d1b081f0944337c55c80e1
+follow_sha256: fde96a44f1df3918117c7237827118c0e151cec010fada6ef01d42e9fc789ce5
+log: review-en-para_light.md
+notes: []
+entries:
+- clause: L3
+  label: minor_difference
+  evidence: 'Line 5, "must protect" for "must ensure": kept. Protecting confidentiality, integrity and
+    availability is the same duty, and the modal is unchanged.'

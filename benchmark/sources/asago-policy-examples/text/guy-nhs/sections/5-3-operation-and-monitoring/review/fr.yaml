@@ -1,0 +1,17 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 121-139
+coverage: all
+source_sha256: 620514ee0547365fac1ea5ba6558f93cb97fba22b1e76ed154aa795f84f8608d
+follow_sha256: ab986f31533e57eadf7a391ec45fbe38c9d4cf3bf18898757234f62641b6f92a
+log: review-fr.md
+notes: []
+entries:
+- clause: L9
+  label: minor_difference
+  evidence: 'Line 129, "gestion des archives" for "records management": acceptable. "gestion des documents
+    d''activité" would be more precise, but the meaning has no bearing on risk.'

@@ -1,0 +1,71 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: 'imported from review-de.md: the reviewer compared every line pair; concerns left unchanged (judged
+  meaning-preserving) are minor differences, every other clause equivalent'
+coverage: all
+source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+follow_sha256: 02e1d947cd6d9a9aa5894faf2a2cc413bc21806b4774fbe695b6ab1cdf0882a7
+log: review-de.md
+notes: []
+entries:
+- clause: L59
+  label: minor_difference
+  evidence: Line 59, "General Data Protection Regulations (UK-GDPR)" → "Datenschutz-Grundverordnung (UK-GDPR)".
+    This translates a law name, which strictly departs from the keep-law-names rule. The acronym UK-GDPR
+    is kept and the German name is the established equivalent, so meaning is preserved. Line 61 ("Vorschriften
+    zu Netz- und Informationssystemen (NIS)") is similar.
+- clause: L61
+  label: minor_difference
+  evidence: Line 59, "General Data Protection Regulations (UK-GDPR)" → "Datenschutz-Grundverordnung (UK-GDPR)".
+    This translates a law name, which strictly departs from the keep-law-names rule. The acronym UK-GDPR
+    is kept and the German name is the established equivalent, so meaning is preserved. Line 61 ("Vorschriften
+    zu Netz- und Informationssystemen (NIS)") is similar.
+- clause: L110
+  label: minor_difference
+  evidence: Line 110, "Safety and Robustness" → "Sicherheit und Robustheit". German "Sicherheit" covers
+    both safety and security, so a tool could read this item as a security principle. This is the standard
+    German rendering and the context (UK AI-assurance principles) makes it clear. Adding "(Safety)" would
+    be content the source lacks, so I left it. The same applies to "safety of patients" on line 48, where
+    the context settles it.
+- clause: L135
+  label: minor_difference
+  evidence: Line 135, "Robot accounts" → "Roboterkonten". A literal rendering ("Bot-Konten" would be more
+    idiomatic). It is not meaning-changing.
+- clause: L160
+  label: minor_difference
+  evidence: Line 160, "NHS value sharing frameworks" → "Value-Sharing-Rahmenwerke des NHS". English is
+    partly kept inside a German compound. It is understandable and not a meaning error.
+- clause: L220
+  label: minor_difference
+  evidence: Line 220, "correct due diligence" → "erforderliche Sorgfaltsprüfung". A slight nuance shift
+    (correct vs required). The prohibition itself is intact.
+- clause: L221
+  label: minor_difference
+  evidence: 'Lines 221, 227, 234, "DO …" → "UNBEDINGT". The English capitalised "DO" is an emphatic imperative,
+    and the German "Denken Sie UNBEDINGT daran" / "Stellen Sie UNBEDINGT sicher" matches that emphasis
+    without turning a recommendation into a new legal obligation. The bare English imperatives are directive
+    already. One small mismatch: line 234 has a lowercase "Do ensure" in English but uppercase "UNBEDINGT"
+    in German. That adds a little typographic emphasis. The meaning is unchanged, so I left it.'
+- clause: L227
+  label: minor_difference
+  evidence: 'Lines 221, 227, 234, "DO …" → "UNBEDINGT". The English capitalised "DO" is an emphatic imperative,
+    and the German "Denken Sie UNBEDINGT daran" / "Stellen Sie UNBEDINGT sicher" matches that emphasis
+    without turning a recommendation into a new legal obligation. The bare English imperatives are directive
+    already. One small mismatch: line 234 has a lowercase "Do ensure" in English but uppercase "UNBEDINGT"
+    in German. That adds a little typographic emphasis. The meaning is unchanged, so I left it.'
+- clause: L229
+  label: minor_difference
+  evidence: Line 229, "information you post" → "veröffentlichten Informationen". This echoes the "public
+    website" analogy on line 228. "Eingegebenen" would be more neutral, but the risk meaning (data exposure
+    to the provider's staff) is unchanged.
+- clause: L234
+  label: minor_difference
+  evidence: 'Lines 221, 227, 234, "DO …" → "UNBEDINGT". The English capitalised "DO" is an emphatic imperative,
+    and the German "Denken Sie UNBEDINGT daran" / "Stellen Sie UNBEDINGT sicher" matches that emphasis
+    without turning a recommendation into a new legal obligation. The bare English imperatives are directive
+    already. One small mismatch: line 234 has a lowercase "Do ensure" in English but uppercase "UNBEDINGT"
+    in German. That adds a little typographic emphasis. The meaning is unchanged, so I left it.'

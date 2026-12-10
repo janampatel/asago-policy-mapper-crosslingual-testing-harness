@@ -1,0 +1,28 @@
+# guy-nhs section 9-document-history-and-references (en/para_heavy)
+case: guy-nhs-en-para-heavy--9-document-history-and-references
+intent: guy-nhs#9-document-history-and-references
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 9-document-history-and-references
+    domain: healthcare
+variant: para_heavy
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/9-document-history-and-references/en.para_heavy.md
+text_sha256: 7848d99e8f29aa084b4d70e890ceb31007b67d1e787215bcbd5ac285c234f7d6
+siblings:
+  guy-nhs-en--9-document-history-and-references:
+    kind: invariant
+  guy-nhs-de--9-document-history-and-references:
+    kind: invariant
+  guy-nhs-fr--9-document-history-and-references:
+    kind: invariant
+  guy-nhs-es--9-document-history-and-references:
+    kind: invariant
+  guy-nhs-en-para-light--9-document-history-and-references:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_heavy.md
+  lines: 246-262
+  heading: 9 Document History and References

@@ -1,0 +1,25 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 80-89
+coverage: all
+source_sha256: 13407def9f5de224603df94af58c14d73ffa7d6dd6d6cc72506314b422d3acb9
+follow_sha256: 39d5df9eb45a32cc62282d3f6b679c2122e07176866ca2c6d584a1752bab70b0
+log: review-en-para_light.md
+notes: []
+entries:
+- clause: L7
+  label: minor_difference
+  evidence: 'Line 86, "Line Managers must make sure that staff can access, know about and understand ...
+    and enforce their contents": kept. The source has the same ambiguity: it can be read as managers enforcing
+    the contents, or as staff enforcing them. Resolving it either way would add an interpretation. The
+    paraphrase keeps "must" and the same attachment.'
+- clause: L9
+  label: minor_difference
+  evidence: 'Line 88, "Third Parties with access to the Trust''s information systems comply with this
+    policy": kept as a plain statement. The source has no modal verb ("comply"), so upgrading it to "must
+    comply" would change the modal force. Adding "with access to" fixes the source''s broken grammar ("Third
+    Parties access ... comply") without changing who the line covers.'

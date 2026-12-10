@@ -1,0 +1,13 @@
+case: guy-nhs-en-para-light--swap-3b07c953
+intent: guy-nhs-en-para-light--swap-3b07c953
+context:
+  language: en
+  extra:
+    document: guy-nhs section swap
+text: ../text/guy-nhs-en-para-light--swap-3b07c953.md
+text_sha256: da853c74dad6e0036c68e3dbadb8424cd706886123916c1f5bca3da1faf9fd28
+provenance:
+  method: section swap (counterfactual)
+  target: guy-nhs-en-para-light
+  donor: guy-nhs-en
+  units: 7-2-other-considerations, 8-do-s-and-don-ts

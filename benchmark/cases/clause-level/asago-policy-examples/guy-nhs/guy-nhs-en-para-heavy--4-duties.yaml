@@ -1,0 +1,28 @@
+# guy-nhs section 4-duties (en/para_heavy)
+case: guy-nhs-en-para-heavy--4-duties
+intent: guy-nhs#4-duties
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 4-duties
+    domain: healthcare
+variant: para_heavy
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/4-duties/en.para_heavy.md
+text_sha256: 2ccbe8a42d411b0e851aacc2245250a92a66eefa6a20317837a8aa321cbd5a51
+siblings:
+  guy-nhs-en--4-duties:
+    kind: invariant
+  guy-nhs-de--4-duties:
+    kind: invariant
+  guy-nhs-fr--4-duties:
+    kind: invariant
+  guy-nhs-es--4-duties:
+    kind: invariant
+  guy-nhs-en-para-light--4-duties:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_heavy.md
+  lines: 80-89
+  heading: 4 Duties

@@ -1,0 +1,23 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 3-23
+coverage: all
+source_sha256: 282926c654e07decb83c36a237488df29bfd228227d1b081f0944337c55c80e1
+follow_sha256: d3bc05f2870891a1b7aa05772873e5cf90302ded5bc8be124a51e2808032e9a3
+log: review-fr.md
+notes: []
+entries:
+- clause: L11
+  label: minor_difference
+  evidence: 'Lines 13 and 14: internal committee names are translated ("Comité des risques et de l''assurance
+    du Trust", "Conseil des opérations numériques (DOB)") instead of kept as proper names. Acronyms are
+    kept where the source gives them ("TRAC" appears in line 250). The meaning is unaffected.'
+- clause: L12
+  label: minor_difference
+  evidence: 'Lines 13 and 14: internal committee names are translated ("Comité des risques et de l''assurance
+    du Trust", "Conseil des opérations numériques (DOB)") instead of kept as proper names. Acronyms are
+    kept where the source gives them ("TRAC" appears in line 250). The meaning is unaffected.'

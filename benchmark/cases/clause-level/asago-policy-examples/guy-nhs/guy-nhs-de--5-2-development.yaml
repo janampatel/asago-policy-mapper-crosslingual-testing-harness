@@ -1,0 +1,27 @@
+# guy-nhs section 5-2-development (de)
+case: guy-nhs-de--5-2-development
+intent: guy-nhs#5-2-development
+context:
+  language: de
+  extra:
+    document: guy-nhs
+    section: 5-2-development
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-2-development/de.md
+text_sha256: 90600fde836337c3ff0196a31e0d232a29cf1df05185afe56ebe235f02a68931
+siblings:
+  guy-nhs-en--5-2-development:
+    kind: invariant
+  guy-nhs-fr--5-2-development:
+    kind: invariant
+  guy-nhs-es--5-2-development:
+    kind: invariant
+  guy-nhs-en-para-light--5-2-development:
+    kind: invariant
+  guy-nhs-en-para-heavy--5-2-development:
+    kind: invariant
+provenance:
+  method: section extract
+  source: de.md
+  lines: 98-120
+  heading: 5.2 Development

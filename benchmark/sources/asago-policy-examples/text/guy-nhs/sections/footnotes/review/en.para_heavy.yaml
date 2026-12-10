@@ -1,0 +1,13 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_heavy to lines 263-267
+coverage: all
+source_sha256: 87a0764fa8c821f8ac8b92c09e14ea64cb0a9577faef692ef1f7e664a41ec200
+follow_sha256: 719ccbcd391157f6945b1ac3c21548dcf18a02c36b47f2657c3d39bc6d2fe5d2
+log: review-en-para_heavy.md
+notes: []
+entries: []

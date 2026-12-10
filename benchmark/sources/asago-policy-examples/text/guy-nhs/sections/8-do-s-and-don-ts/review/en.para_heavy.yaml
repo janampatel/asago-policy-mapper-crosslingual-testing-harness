@@ -1,0 +1,17 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_heavy to lines 211-236
+coverage: all
+source_sha256: b2c8513951e965d79448f681189fdc64fce335d8c5ce5bf8b176c206dfafc09b
+follow_sha256: 04e90b0ffc6abc3016451ec65c0f7d9f98dddd1cfc108e980c3b055a76b91a26
+log: review-en-para_heavy.md
+notes: []
+entries:
+- clause: L21
+  label: minor_difference
+  evidence: 'Line 231: "It is advisable to document and standardise" for "should be documented and standardised":
+    an equivalent recommendation.'

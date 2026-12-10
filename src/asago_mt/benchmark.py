@@ -1,4 +1,10 @@
-"""Build cross-lingual case families from the upstream asago policy examples."""
+"""Build case families from the upstream asago policy examples.
+
+A family holds every version of one policy listed in ``text/<name>/provenance.yaml``:
+language versions, meaning-preserving variants (all invariant to each other) and
+meaning-changing versions made by a transformation (related only to their source,
+by the transformation's relation, with an expected effect).
+"""
 
 from __future__ import annotations
 
@@ -6,10 +12,25 @@ import difflib
 import os
 import re
 from pathlib import Path
+from typing import Any
 
 import yaml
 
-from asago_mt.schema import Case, Context, Gold, Relation, sha256_file
+from asago_mt.clauses import AlignedPair, align
+from asago_mt.review import construct, import_log, load_review, review_path, save_review, template, validity
+from asago_mt.schema import (
+    REVERSE,
+    Case,
+    Context,
+    ExpectedEffect,
+    Gold,
+    Relation,
+    TransformationRef,
+    sha256_file,
+    sha256_text,
+)
+from asago_mt.transformations import REGISTRY
+from asago_mt.transformations import generators as gen
 
 
 def _rel(target: Path, start: Path) -> str:
@@ -83,6 +104,12 @@ def build_policy_family(root: Path, name: str, cases_dir: Path) -> list[Case]:
     text_dir = root / "text" / name
     prov = yaml.safe_load((text_dir / "provenance.yaml").read_text(encoding="utf-8"))
     langs = list(prov["versions"])
+
+    def changing(key: str) -> bool:
+        t = (prov["versions"][key] or {}).get("transformation")
+        return t is not None and not REGISTRY[t["id"]].meaning_preserving
+
+    invariant_keys = [k for k in langs if not changing(k)]
     gt_path = root / "ground_truth" / f"{name}.yaml"
     gold = (
         Gold(
@@ -96,6 +123,13 @@ def build_policy_family(root: Path, name: str, cases_dir: Path) -> list[Case]:
     cases_dir.mkdir(parents=True, exist_ok=True)
     ids = {key: version_case_id(name, key) for key in langs}
     written = []
+    # Back edges from a source version to the meaning-changing versions made from it.
+    back: dict[str, dict[str, Relation]] = {}
+    for key in langs:
+        if changing(key):
+            v = prov["versions"][key]
+            rel = v.get("relation") or REGISTRY[v["transformation"]["id"]].relation
+            back.setdefault(v["transformation"]["source"], {})[ids[key]] = Relation(kind=REVERSE[rel])  # type: ignore[arg-type]
     for key in langs:
         v = prov["versions"][key]
         lang, _, variant = key.partition("/")
@@ -104,20 +138,59 @@ def build_policy_family(root: Path, name: str, cases_dir: Path) -> list[Case]:
         extra = {"translation": "machine" if method == "machine-translation" else "none"}
         if method in PARAPHRASE_METHODS:
             extra["paraphrase"] = "machine" if method == "machine-paraphrase" else "human"
+        t = v.get("transformation")
+        transformation = (
+            TransformationRef(
+                id=t["id"], source=ids[t["source"]], params=t.get("params") or {}, generator=t.get("generator")
+            )
+            if t
+            else None
+        )
+        case_gold = gold
+        if changing(key):
+            rel_kind = v.get("relation") or REGISTRY[t["id"]].relation
+            expected = ExpectedEffect.model_validate(v["expected"]) if v.get("expected") else None
+            siblings = {ids[t["source"]]: Relation(kind=rel_kind, expected=expected)}
+            if gold is not None:
+                required = set(gold.required)
+                if expected is not None:
+                    required = (required - set(expected.absent)) | set(expected.present)
+                case_gold = Gold(
+                    required=sorted(required),
+                    placeholder=expected is None or not expected.reviewed,
+                    note=f"derived from the {t['source']} ground truth by the expected effect of {t['id']}",
+                )
+        else:
+            siblings = {
+                ids[o]: Relation(kind="invariant", note="same policy, other version")
+                for o in invariant_keys
+                if o != key
+            }
+        siblings.update(back.get(key, {}))
         case = Case(
             case=ids[key],
             intent=name,
-            context=Context(language=lang, extra={"document": prov.get("document", name)}),
+            context=Context(
+                language=lang,
+                extra={"document": prov.get("document", name)}
+                | ({"domain": prov["domain"]} if prov.get("domain") else {}),
+            ),
             variant=variant or None,
             text=_rel(text_path, cases_dir),
             text_sha256=sha256_file(text_path),
-            gold=gold,
-            siblings={ids[o]: Relation(kind="invariant", note="same policy, other version") for o in langs if o != key},
-            provenance={k: str(val) for k, val in v.items()} | extra,
+            gold=case_gold,
+            siblings=siblings,
+            transformation=transformation,
+            provenance={k: str(val) for k, val in v.items() if k not in ("transformation", "expected", "relation")}
+            | extra,
         )
         data = case.model_dump(mode="json", exclude_none=True, exclude={"path"})
         for rel in data["siblings"].values():
             rel.pop("note", None)
+            if "expected" in rel:  # keep only what is declared
+                rel["expected"] = {
+                    k: v for k, v in rel["expected"].items() if v not in ([], None) and (k, v) != ("match", "exact")
+                }
         header = f"# {name} ({key}) · {prov.get('title', name)}\n"
         (cases_dir / f"{case.case}.yaml").write_text(
             header + yaml.safe_dump(data, sort_keys=False, allow_unicode=True), "utf-8"
@@ -211,4 +284,226 @@ def check_family_alignment(root: Path, name: str) -> dict[str, list[str]]:
             f"the heavy paraphrase changes {shares['heavy']:.0%} of words, "
             f"not at least {MIN_HEAVY_MARGIN:.0%} more than the light one ({shares['light']:.0%})"
         )
+    return out
+
+
+# ---- transformed versions ----------------------------------------------------------------------
+
+
+class MutateError(ValueError):
+    pass
+
+
+def mutate_policy(
+    root: Path,
+    name: str,
+    *,
+    source: str,
+    transformation: str,
+    variant: str,
+    params: dict[str, Any],
+    clause: str | None = None,
+    edited_text: str | None = None,
+    expected: ExpectedEffect | None = None,
+    note: str | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Make a new version ``<lang>/<variant>`` of policy ``name`` from version ``source`` and record it.
+
+    Deterministic transformations are generated here; ``human`` / ``model`` ones take the edited
+    text as given. The text goes to ``text/<name>/<lang>.<variant>.md`` and a version entry with the
+    transformation, parameters, source hash and expected effect is appended to ``provenance.yaml``
+    (nothing above it is rewritten). For a clause deletion the expected effect is derived from the
+    ground truth unless one is given; a meaning-changing transformation needs one either way.
+    Rebuild the family with :func:`build_policy_family` afterwards.
+    """
+    info = REGISTRY.get(transformation)
+    if info is None:
+        raise MutateError(f"unknown transformation {transformation!r}; known: {', '.join(REGISTRY)}")
+    text_dir = root / "text" / name
+    prov_path = text_dir / "provenance.yaml"
+    prov = yaml.safe_load(prov_path.read_text(encoding="utf-8"))
+    if source not in prov["versions"]:
+        raise MutateError(f"no version {source!r} of {name}")
+    lang = source.split("/")[0]
+    key = f"{lang}/{variant}"
+    if key in prov["versions"]:
+        raise MutateError(f"version {key!r} already exists")
+    if not re.fullmatch(r"[a-z0-9_]+", variant):
+        raise MutateError("variant must match [a-z0-9_]+")
+    src_text = (text_dir / version_file(source)).read_text(encoding="utf-8")
+    breakdown: dict[str, list[str]] | None = None
+    if info.method == "deterministic":
+        if transformation == "section_reorder":
+            res = gen.section_reorder(src_text, **params)
+        elif transformation == "formatting":
+            res = gen.formatting(src_text, **params)
+        elif transformation == "clause_delete":
+            res = gen.clause_delete(src_text, **params)
+        elif transformation == "clause_add":
+            if not clause:
+                raise MutateError("clause_add needs the clause text")
+            res = gen.clause_add(src_text, clause=clause, **params)
+        else:  # pragma: no cover - every deterministic registry entry is handled above
+            raise MutateError(f"no generator for {transformation}")
+        new_text, rec_params, generator = res.text, res.params, res.generator
+        if transformation == "clause_delete" and expected is None:
+            gt = root / "ground_truth" / f"{name}.yaml"
+            if gt.is_file():
+                lo, hi = res.notes["deleted_lines"]
+                expected, breakdown = gen.expected_absent_from_ground_truth(gt, src_text, (lo, hi))
+    else:
+        if edited_text is None:
+            raise MutateError(f"{transformation} is made by a {info.method}: give the edited text")
+        new_text, rec_params, generator = edited_text, dict(params), None
+    if not info.meaning_preserving and (expected is None or expected.empty):
+        raise MutateError(f"{transformation} changes meaning: declare the expected effect")
+    if new_text == src_text:
+        raise MutateError("the transformation did not change the text")
+    out = text_dir / version_file(key)
+    out.write_text(new_text, encoding="utf-8")
+    entry: dict[str, Any] = {
+        "method": f"transformation ({info.method})",
+        "source": version_file(source),
+        "source_sha256": sha256_text(src_text),
+        "transformation": {
+            "id": transformation,
+            "source": source,
+            "params": {k: v for k, v in rec_params.items() if v is not None},
+            **({"generator": generator} if generator else {}),
+        },
+        "relation": info.relation,
+    }
+    if expected is not None:
+        entry["expected"] = expected.model_dump(mode="json", exclude_defaults=True)
+    if note:
+        entry["note"] = note
+    block = yaml.safe_dump({key: entry}, sort_keys=False, allow_unicode=True, width=100)
+    with prov_path.open("a", encoding="utf-8") as f:
+        f.write("".join("  " + line + "\n" for line in block.splitlines()))
+    if info.method == "deterministic":
+        make_review(root, name, key, "construct")
+    return out, {"version": key, "expected": entry.get("expected"), "breakdown": breakdown}
+
+
+def regenerate(root: Path, name: str, key: str) -> str | None:
+    """The text of a deterministic transformed version, regenerated from its provenance (None otherwise)."""
+    text_dir = root / "text" / name
+    prov = yaml.safe_load((text_dir / "provenance.yaml").read_text(encoding="utf-8"))
+    t = (prov["versions"].get(key) or {}).get("transformation")
+    if not t or REGISTRY[t["id"]].method != "deterministic":
+        return None
+    src = (text_dir / version_file(t["source"])).read_text(encoding="utf-8")
+    return gen.apply(t["id"], src, dict(t.get("params") or {})).text
+
+
+def check_transformed_versions(root: Path, name: str) -> dict[str, list[str]]:
+    """Problems with each transformed version: source changed since, or text not reproducible."""
+    text_dir = root / "text" / name
+    prov = yaml.safe_load((text_dir / "provenance.yaml").read_text(encoding="utf-8"))
+    out: dict[str, list[str]] = {}
+    for key, v in prov["versions"].items():
+        t = (v or {}).get("transformation")
+        if not t:
+            continue
+        probs = []
+        src_text = (text_dir / version_file(t["source"])).read_text(encoding="utf-8")
+        if v.get("source_sha256") and sha256_text(src_text) != v["source_sha256"]:
+            probs.append(f"source {t['source']} changed since this version was made")
+        else:
+            try:
+                regen = regenerate(root, name, key)
+            except (gen.TransformError, TypeError) as e:
+                probs.append(f"cannot regenerate: {e}")
+                regen = None
+            if regen is not None and regen != (text_dir / version_file(key)).read_text(encoding="utf-8"):
+                probs.append("text differs from what its recorded transformation generates")
+        if probs:
+            out[key] = probs
+    return out
+
+
+# ---- semantic-equivalence reviews --------------------------------------------------------------
+
+
+def version_alignment(root: Path, name: str, key: str) -> tuple[str, str, str, list[AlignedPair]] | None:
+    """(source version, source text, follow-up text, aligned clause pairs) for a version made from
+    another; None for an original (a conversion of the source document)."""
+    text_dir = root / "text" / name
+    prov = yaml.safe_load((text_dir / "provenance.yaml").read_text(encoding="utf-8"))
+    v = prov["versions"][key] or {}
+    t = v.get("transformation")
+    if t:
+        source_key = t["source"]
+    elif v.get("method") in TRANSLATION_METHODS | PARAPHRASE_METHODS and v.get("source"):
+        source_key = str(v["source"]).removesuffix(".md").replace(".", "/")
+    else:
+        return None
+    source = (text_dir / version_file(source_key)).read_text(encoding="utf-8")
+    follow = (text_dir / version_file(key)).read_text(encoding="utf-8")
+    line_map = None
+    if t and REGISTRY[t["id"]].method == "deterministic":
+        line_map = gen.apply(t["id"], source, dict(t.get("params") or {})).notes["line_map"]
+    return source_key, source, follow, align(source, follow, line_map)
+
+
+def make_review(root: Path, name: str, key: str, mode: str) -> Path:
+    """Write ``text/<name>/review/<version>.yaml``: ``construct`` (deterministic transformations),
+    ``import`` (from the version's ``review_log``) or ``template`` (for a person to fill in)."""
+    text_dir = root / "text" / name
+    found = version_alignment(root, name, key)
+    if found is None:
+        raise MutateError(f"{key} is an original, not made from another version: nothing to review")
+    source_key, source, follow, pairs = found
+    prov = yaml.safe_load((text_dir / "provenance.yaml").read_text(encoding="utf-8"))
+    v = prov["versions"][key] or {}
+    t = v.get("transformation")
+    if mode == "construct":
+        if not t or REGISTRY[t["id"]].method != "deterministic":
+            raise MutateError(f"{key} was not made by a deterministic generator")
+        review = construct(key, source_key, source, follow, pairs, t.get("generator") or t["id"])
+    elif mode == "import":
+        if not v.get("review_log"):
+            raise MutateError(f"{key} has no review_log in provenance.yaml")
+        review = import_log(key, source_key, source, follow, text_dir / v["review_log"])
+    elif mode == "template":
+        review = template(key, source_key, source, follow, pairs)
+    else:
+        raise MutateError(f"unknown review mode {mode!r}")
+    out = review_path(text_dir / version_file(key))
+    if mode == "template":
+        out = out.with_suffix(".template.yaml")
+    return save_review(review, out)
+
+
+def check_reviews(root: Path, name: str) -> dict[str, list[str]]:
+    """Problems with each version's review: unreadable, about other texts (stale), unknown clauses."""
+    text_dir = root / "text" / name
+    prov = yaml.safe_load((text_dir / "provenance.yaml").read_text(encoding="utf-8"))
+    out: dict[str, list[str]] = {}
+    for key in prov["versions"]:
+        path = review_path(text_dir / version_file(key))
+        if not path.is_file():
+            continue
+        probs: list[str] = []
+        try:
+            review = load_review(path)
+        except (ValueError, TypeError) as e:
+            out[key] = [f"review {path.name} is invalid: {e}"]
+            continue
+        found = version_alignment(root, name, key)
+        if review is None or found is None:
+            out[key] = [f"review {path.name} exists but {key} is not made from another version"]
+            continue
+        source_key, source, follow, pairs = found
+        if review.version != key or review.source_version != source_key:
+            probs.append(
+                f"review is of {review.version} against {review.source_version}, not {key} against {source_key}"
+            )
+        v = validity(review, source, follow, pairs)
+        if v["stale"]:
+            probs.append("review is stale: a text changed since it was reviewed")
+        elif v.get("unknown_clauses"):
+            probs.append(f"review names clauses that are not aligned: {', '.join(v['unknown_clauses'][:5])}")
+        if probs:
+            out[key] = probs
     return out

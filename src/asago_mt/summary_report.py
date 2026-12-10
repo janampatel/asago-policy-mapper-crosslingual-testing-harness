@@ -277,6 +277,223 @@ def relations_table(r: dict[str, Any], heading: str = "###") -> list[str]:
     return md
 
 
+def _ci(e: dict[str, Any] | None) -> str:
+    """``estimate [lower, upper]`` of an interval dict from ``report.json``."""
+    if not e or e.get("estimate") is None:
+        return "–"
+    if e.get("lower") is None:
+        return _f(e["estimate"], 3)
+    return f"{_f(e['estimate'], 3)} [{_f(e['lower'], 3)}, {_f(e['upper'], 3)}]"
+
+
+def _main_check(x: dict[str, Any]) -> dict[str, Any] | None:
+    """The check whose interval the table shows: agreement drop, else containment drop, else outside scope."""
+    for name in ("jaccard_drop", "containment_drop", "outside_scope_invariance"):
+        found: dict[str, Any] | None = next((c for c in x["checks"] if c["check"] == name), None)
+        if found is not None:
+            return found
+    return None
+
+
+def _stage_cell(stages: list[dict[str, Any]], name: str) -> str:
+    st: dict[str, Any] = next((s for s in stages if s["stage"] == name), {})
+    if not st:
+        return "–"
+    if st.get("applicable") and st.get("verdict"):
+        return f"{st['verdict']} ({_f(st.get('estimate'), 2)})"
+    return "n/a"
+
+
+def properties_table(r: dict[str, Any], heading: str = "###") -> list[str]:
+    """The declared properties and their verdicts: one row per (property, source → follow-up)."""
+    props = r.get("properties") or {}
+    results = props.get("results") or []
+    if not results and not props.get("errors"):
+        return []
+    multi = len({x["intent"] for x in results}) > 1
+    rows = []
+    for x in results:
+        main = _main_check(x)
+        level = (main or {}).get("confidence_level")
+        effect = next((c for c in x["checks"] if c["check"] == "expected_effect"), None)
+        crit = next((c for c in x["checks"] if c["check"] == "critical_recall"), None)
+        crit_cell = "–"
+        if (((x.get("evidence") or {}).get("severity") or {}).get("policy") or {}).get("uniform"):
+            crit_cell = "n/a (uniform)"
+        if crit is not None:
+            crit_cell = (crit.get("verdict") or "not evaluated") + (
+                f" ({_f(crit.get('estimate'), 2)})" if crit.get("estimate") is not None else ""
+            )
+        rows.append(
+            [
+                x["property_id"],
+                x.get("relation", "invariant"),
+                (f"{x['intent']}: " if multi else "") + f"`{x['source']}` → `{x['follow_up']}`",
+                f"{x['runs'][0]} / {x['runs'][1]}" + (" (identical reruns)" if x["deterministic"] else ""),
+                (_ci(main) + (f" at {level:.0%}" if level and main and main.get("lower") is not None else ""))
+                if main
+                else "–",
+                _f((main or {}).get("tolerance")),
+                (effect or {}).get("verdict")
+                or ("not checked" if x.get("relation", "invariant") != "invariant" else "–"),
+                crit_cell,
+                f"**{x['verdict']}**" + (" (provisional)" if x.get("provisional") else ""),
+                x["reason"],
+            ]
+        )
+    md = [
+        f"{heading} Property verification",
+        "",
+        "Each property is decided against its declared tolerance, not by a significance test. For invariance, "
+        "ΔJ = J_rerun − J_cross is how much less the follow-up agrees with the source than reruns agree with "
+        "themselves; the property requires ΔJ ≤ ε. For a superset or subset, ΔR is how much less the contained "
+        "version's risks are retained by the other version than by its own reruns. **PASS**: the whole "
+        "confidence interval lies at or below the tolerance. **FAIL**: it lies above. **INCONCLUSIVE**: it "
+        "contains the tolerance, or there are too few runs to decide. Identical reruns are treated as "
+        "deterministic and decided exactly. *Effect* is the sensitivity check of a meaning-changing relation: did "
+        "the expected risks appear or disappear? *Critical recall* is the share of the source's critical risks "
+        "the follow-up keeps, decided on its own against the severity policy's requirement. The *Result* column "
+        "of the metamorphic relations table is, for MR1–MR5, the earlier rerun-noise test, kept for comparison; "
+        "a non-significant test is not evidence that the versions agree.",
+        "",
+    ]
+    for domain, pol in (props.get("severity_policies") or {}).items():
+        if pol.get("uniform"):
+            md += [
+                f"Severity: no policy for {', '.join(f'*{d}*' for d in pol.get('applies_to') or [])}; every risk "
+                "is treated equally (uniform fallback), so critical recall is not checked there and risk "
+                "preservation rests on ΔJ / ΔR alone.",
+                "",
+            ]
+            continue
+        md += [
+            f"Severity: policy `{pol['id']}` for domain *{domain}* ({pol['author']})"
+            + (
+                "."
+                if pol["reviewed"]
+                else "; **not reviewed by a person**, so every verdict that uses it is provisional."
+            ),
+            "",
+        ]
+    if rows:
+        md += _table(
+            [
+                "Property",
+                "Relation",
+                "Source → follow-up",
+                "Runs",
+                "ΔJ or ΔR [CI]",
+                "Tolerance",
+                "Effect",
+                "Critical recall",
+                "Verdict",
+                "Reason",
+            ],
+            rows,
+            "lllrrrllll",
+        )
+    sv = props.get("semantic_validity") or {}
+    if sv:
+        md += [
+            "**Semantic validity.** A relation can only be tested if the follow-up text really stands in it: a "
+            "translation must mean the same, a deletion must change only the deleted lines. Each version's "
+            "clause-by-clause review gives its status: *validated* (by a person, or by construction for generated "
+            "versions), *model_reviewed* (by a model only: verdicts provisional), *unreviewed*, *partial*, "
+            "*uncertain*, or *invalid* (an open major difference: verdicts INCONCLUSIVE).",
+            "",
+        ]
+        md += _table(
+            ["Version", "against", "status", "review by", "clauses aligned / added / deleted", "labels", "open"],
+            [
+                [
+                    f"`{ver}`",
+                    f"`{v.get('source')}`",
+                    f"**{v['status']}**" + (" (stale)" if v.get("stale") else ""),
+                    v.get("reviewer_kind") or "–",
+                    f"{v.get('aligned', '–')} / {v.get('added', '–')} / {v.get('deleted', '–')}",
+                    ", ".join(f"{k.replace('_', ' ')} {n}" for k, n in (v.get("counts") or {}).items()) or "–",
+                    len(v.get("open") or []),
+                ]
+                for ver, v in sv.items()
+            ],
+            "llllrll",
+        )
+    across = props.get("across_policies") or {}
+    if across:
+        n_pol = max(a["policies"] for a in across.values())
+        md += [
+            f"**Across policies.** {n_pol} policies; each property is summarised per policy first (a policy "
+            "FAILs if any of its comparisons does; its statistic is the mean over them), then across policies. "
+            "The interval resamples policies, not runs or versions.",
+            "",
+        ]
+        md += _table(
+            ["Property", "Relation", "Policies", "PASS / FAIL / INCONCLUSIVE", "mean ΔJ or ΔR [CI]", "sd", "range"],
+            [
+                [
+                    prop,
+                    a["relation"],
+                    a["policies"],
+                    f"{a['verdicts']['PASS']} / {a['verdicts']['FAIL']} / {a['verdicts']['INCONCLUSIVE']}",
+                    _ci(a["mean"]),
+                    _f(a["sd"], 3),
+                    f"{_f(a['min'], 3)} – {_f(a['max'], 3)}",
+                ]
+                for prop, a in across.items()
+            ],
+            "llrlrrl",
+        )
+        policies = sorted({p["policy"] for a in across.values() for p in a["per_policy"]})
+        cell = {(prop, p["policy"]): p for prop, a in across.items() for p in a["per_policy"]}
+        md += _table(
+            ["Property", *policies],
+            [
+                [prop]
+                + [
+                    f"{c['verdict']} ({_f(c['statistic'], 2)})" if (c := cell.get((prop, pol))) else "–"
+                    for pol in policies
+                ]
+                for prop in across
+            ],
+            "l" * (len(policies) + 1),
+        )
+    staged = [x for x in results if x.get("stages")]
+    if staged:
+        names = ("chunking", "retrieval", "judge", "grounding", "final")
+        md += [
+            "**Stage-level properties.** The invariance property checked on each pipeline stage's output (judge and "
+            "grounding: given the candidates both runs had). The first failing stage is where the property is first "
+            "observed to break; *n/a*: the stage did not run.",
+            "",
+        ]
+        md += _table(
+            ["Pair", *names, "first failing stage"],
+            [
+                [f"`{x['source']}` → `{x['follow_up']}`"]
+                + [_stage_cell(x["stages"], n) for n in names]
+                + [x.get("first_failing_stage") or "–"]
+                for x in staged
+            ],
+            "l" + "l" * (len(names) + 1),
+        )
+    for cov in (props.get("coverage") or {}).values():
+        if cov.get("warning"):
+            md += [f"**Sensitivity not tested.** {cov['warning'][0].upper()}{cov['warning'][1:]}.", ""]
+    for x in results:
+        for n in x.get("notes") or []:
+            md += [f"- `{x['property_id']}` `{x['source']}` → `{x['follow_up']}`: {n}."]
+    for e in props.get("errors") or []:
+        md += [
+            f"- Not evaluated, configuration error: {e.get('property_id') or e['follow_up_case']} "
+            f"(`{e['source']}` → `{e['follow_up']}`): {e['reason']}."
+        ]
+    for e in props.get("missing_runs") or []:
+        md += [f"- No runs yet for the {e['relation']} relation `{e['source']}` → `{e['follow_up']}`."]
+    if md[-1] != "":
+        md += [""]
+    return md
+
+
 def _summary(r: dict[str, Any]) -> list[str]:
     exp = r.get("experiment") or {}
     inv = r["inventory"]
@@ -320,6 +537,7 @@ def _summary(r: dict[str, Any]) -> list[str]:
     ]
     md += _table(["Headline", "Value"], rows)
     md += relations_table(r)
+    md += properties_table(r)
     md += ["### Key findings", ""]
     md += [f"- {x}" for x in key_findings(r)] + [""]
     warns = _warnings_plain(r)

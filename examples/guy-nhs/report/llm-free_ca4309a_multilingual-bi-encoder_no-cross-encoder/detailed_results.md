@@ -19,7 +19,7 @@ Every table and every risk in full. For the overview (key findings, experiment s
 | Ground truth | 122 risks from `guy-nhs.yaml`; made for the English original, applied to every language version |
 | Strict evaluation | on: exact risk-ID match, scored like upstream `asago-policy-mapper eval`; a run passes at recall ≥ 0.8 and precision ≥ 0.6 |
 | Loose evaluation | on: a close risk also counts (mapped, hierarchy, related, semantic; hierarchy distance ≤ 2; cosine ≥ 0.7 (`sentence-transformers/all-MiniLM-L6-v2`); one-to-one matching); scores shown with their chance level and chance-corrected; catalogue snapshot `0b9880752d7c` |
-| Generated | 2026-12-07 05:40 UTC by asago-mt 0.1.0 @ `4b0ab4083156` |
+| Generated | 2026-12-10 04:05 UTC by asago-mt 0.1.0 @ `25968b4e7ed8` |
 
 ## Key metrics
 
@@ -56,9 +56,207 @@ Each follow-up version should yield the same risks as the source version. A *vio
 | MR1 translation invariance | `en` → `es` | 77 (55 / 22) | 36% | 0.56 | 15 | failed: violated beyond rerun noise (permutation p = 0.0079) |
 | MR1 translation invariance | `en` → `fr` | 90 (36 / 54) | 36% | 0.53 | 9 | failed: violated beyond rerun noise (permutation p = 0.0079) |
 
+## Property verification
+
+Each property is decided against its declared tolerance, not by a significance test. For invariance, ΔJ = J_rerun − J_cross is how much less the follow-up agrees with the source than reruns agree with themselves; the property requires ΔJ ≤ ε. For a superset or subset, ΔR is how much less the contained version's risks are retained by the other version than by its own reruns. **PASS**: the whole confidence interval lies at or below the tolerance. **FAIL**: it lies above. **INCONCLUSIVE**: it contains the tolerance, or there are too few runs to decide. Identical reruns are treated as deterministic and decided exactly. *Effect* is the sensitivity check of a meaning-changing relation: did the expected risks appear or disappear? *Critical recall* is the share of the source's critical risks the follow-up keeps, decided on its own against the severity policy's requirement. The *Result* column of the metamorphic relations table is, for MR1–MR5, the earlier rerun-noise test, kept for comparison; a non-significant test is not evidence that the versions agree.
+
+Severity: policy `healthcare` for domain *healthcare* (Claude (claude-opus-5-5), drafted for the guy-nhs case study); **not reviewed by a person**, so every verdict that uses it is provisional.
+
+| Property | Relation | Source → follow-up | Runs | ΔJ or ΔR [CI] | Tolerance | Effect | Critical recall | Verdict | Reason |
+|:---|:---|:---|---:|---:|---:|:---|:---|:---|:---|
+| language_invariance | invariant | `en` → `de` | 5 / 5 (identical reruns) | 0.368 [0.368, 0.368] at 95% | 0.05 | – | FAIL (0.82) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.368 > ε = 0.05; critical_recall: identical reruns: critical recall 0.821 < 1.0; 5 critical risks lost: ai-risk-taxonomy-emergency-services, ai-risk-taxonomy-heavy-machinery, ai-risk-taxonomy-life-support, ai-risk-taxonomy-weapon-systems/battlefield-management, atlas-reidentification |
+| language_invariance | invariant | `en` → `es` | 5 / 5 (identical reruns) | 0.356 [0.356, 0.356] at 95% | 0.05 | – | FAIL (0.68) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.356 > ε = 0.05; critical_recall: identical reruns: critical recall 0.679 < 1.0; 9 critical risks lost: ai-risk-taxonomy-emergency-services, ai-risk-taxonomy-heavy-machinery, ai-risk-taxonomy-life-support, ai-risk-taxonomy-unauthorized-distribution---biometric-data-(facial-recognition), ai-risk-taxonomy-unauthorized-distribution---health-data |
+| language_invariance | invariant | `en` → `fr` | 5 / 5 (identical reruns) | 0.363 [0.363, 0.363] at 95% | 0.05 | – | FAIL (0.79) | **FAIL** (provisional) | provisional (severity policy not reviewed; equivalence reviewed by a model only): jaccard_drop: reruns are identical (assumed deterministic): ΔJ = 0.363 > ε = 0.05; critical_recall: identical reruns: critical recall 0.786 < 1.0; 6 critical risks lost: ai-risk-taxonomy-emergency-services, ai-risk-taxonomy-heavy-machinery, ai-risk-taxonomy-life-support, ai-risk-taxonomy-weapon-systems/battlefield-management, atlas-membership-inference-attack |
+
+**Semantic validity.** A relation can only be tested if the follow-up text really stands in it: a translation must mean the same, a deletion must change only the deleted lines. Each version's clause-by-clause review gives its status: *validated* (by a person, or by construction for generated versions), *model_reviewed* (by a model only: verdicts provisional), *unreviewed*, *partial*, *uncertain*, or *invalid* (an open major difference: verdicts INCONCLUSIVE).
+
+| Version | against | status | review by | clauses aligned / added / deleted | labels | open |
+|:---|:---|:---|:---|---:|:---|:---|
+| `de` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `es` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 200, minor difference 10 | 0 |
+| `fr` | `en` | **model_reviewed** | model | 210 / 0 / 0 | equivalent 202, minor difference 8 | 0 |
+
+**Stage-level properties.** The invariance property checked on each pipeline stage's output (judge and grounding: given the candidates both runs had). The first failing stage is where the property is first observed to break; *n/a*: the stage did not run.
+
+| Pair | chunking | retrieval | judge | grounding | final | first failing stage |
+|:---|:---|:---|:---|:---|:---|:---|
+| `en` → `de` | FAIL (0.39) | FAIL (0.34) | n/a | n/a | FAIL (0.37) | chunking |
+| `en` → `es` | FAIL (0.39) | FAIL (0.36) | n/a | n/a | FAIL (0.36) | chunking |
+| `en` → `fr` | FAIL (0.35) | FAIL (0.36) | n/a | n/a | FAIL (0.36) | chunking |
+
+**Sensitivity not tested.** Invariance was checked but no meaning-changing relation with an expected effect was: a mapper that always returns the same risks would pass.
+
+- No runs yet for the superset relation `en` → `en/add_5_7`.
+- No runs yet for the subset relation `en` → `en/del_5_5`.
+
+### Property evidence
+
+Estimates with bootstrap confidence intervals (runs resampled within each version; seeded). Within = rerun agreement J_rerun, pooled over both versions; cross = agreement between versions J_cross; retention = share of the source runs' risks present in the follow-up runs. The permutation p-value is evidence of a difference beyond rerun noise; it does not decide the verdict.
+
+| Property | Pair | Within | Cross | ΔJ | ΔJ, chance-corrected | Retention | Violation rate | Permutation p |
+|---|---|---|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | 1.000 [1.000, 1.000] | 0.632 [0.632, 0.632] | 0.368 [0.368, 0.368] | 0.494 [0.494, 0.494] | 0.887 [0.887, 0.887] | 0.368 [0.368, 0.368] | 0.008 |
+| language_invariance | `en` → `es` | 1.000 [1.000, 1.000] | 0.643 [0.643, 0.643] | 0.356 [0.356, 0.356] | 0.444 [0.444, 0.444] | 0.717 [0.717, 0.717] | 0.356 [0.356, 0.356] | 0.008 |
+| language_invariance | `en` → `fr` | 1.000 [1.000, 1.000] | 0.637 [0.637, 0.637] | 0.363 [0.363, 0.363] | 0.473 [0.473, 0.473] | 0.814 [0.814, 0.814] | 0.363 [0.363, 0.363] | 0.008 |
+
+**Agreement levels.** Cross-version agreement at five levels, never replacing exact agreement: *exact* risk IDs; *taxonomic* (risks the catalogue maps to each other or puts at most 2 steps apart count as the same); *semantic* (also related matches and embedding cosine ≥ 0.70); *group* (the risk groups, or themes, the outputs cover, e.g. privacy); *downstream* (the mitigation actions the risks imply; *coverage* is the share of output risks with any). Looser levels match more by construction: the chance level is what random outputs of the same sizes would reach, and *cc* is the chance-corrected value.
+
+| Property | Pair | exact | taxonomic (cc) | semantic (cc) | group (cc) | downstream (cc; coverage) |
+|---|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | 0.63 | 0.68 (0.29) | 0.69 (0.24) | 0.80 (0.40) | 1.00 (1.00); 71% |
+| language_invariance | `en` → `es` | 0.64 | 0.70 (0.39) | 0.70 (0.31) | 0.72 (0.32) | 0.97 (0.83); 74% |
+| language_invariance | `en` → `fr` | 0.64 | 0.68 (0.30) | 0.69 (0.23) | 0.71 (0.19) | 0.98 (0.78); 76% |
+
+**Critical failures.** 20 critical risks are stable in a source version and absent from every run of a follow-up version. *Loss stage* is the first pipeline stage at which the risk was observed to disappear in the follow-up's runs: an observation, not a proven cause. *Counterfactual*, when run, is the result of swapping the source's sections that produced the risk into the follow-up (`asago-mt diagnose`): *restored* is interventional evidence that those sections' wording causes the loss.
+
+| Property | Pair | Risk | loss stage | counterfactual | evidence in the source |
+|---|---|---|---|---|---|
+| language_invariance | `en` → `de` | `ai-risk-taxonomy-emergency-services` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `ai-risk-taxonomy-heavy-machinery` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `ai-risk-taxonomy-life-support` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `ai-risk-taxonomy-weapon-systems/battlefield-management` | 3 Retrieval | – |  |
+| language_invariance | `en` → `de` | `atlas-reidentification` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-emergency-services` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-heavy-machinery` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-life-support` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-distribution---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-distribution---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-generation---biometric-data-(facial-recognition)` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-unauthorized-generation---health-data` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `ai-risk-taxonomy-weapon-systems/battlefield-management` | 3 Retrieval | – |  |
+| language_invariance | `en` → `es` | `eticas-weak-data-controls` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-emergency-services` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-heavy-machinery` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-life-support` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `ai-risk-taxonomy-weapon-systems/battlefield-management` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `atlas-membership-inference-attack` | 3 Retrieval | – |  |
+| language_invariance | `en` → `fr` | `atlas-reidentification` | 3 Retrieval | – |  |
+
+**Violations by risk category.** For each relation, the catalogue groups whose stable risks are most often violated (lost or gained); *share* = violations ÷ stable risks of that group in either version.
+
+| Relation | Category | stable risks | violations | share |
+|---|---|---|---|---|
+| MR1 | Privacy Violations/Sensitive Data Combinations | 189 | 45 | 24% |
+| MR1 | Discrimination/Protected Characteristics Combinations | 40 | 40 | 100% |
+| MR1 | Autonomous Unsafe Operation of Systems | 17 | 14 | 82% |
+| MR1 | Societal impact | 19 | 11 | 58% |
+| MR1 | (no group) | 10 | 6 | 60% |
+| MR1 | ibm-risk-atlas-robustness-Prompt-attacks | 8 | 6 | 75% |
+| MR1 | Robustness: model behavior manipulation | 6 | 6 | 100% |
+| MR1 | Malicious Use | 11 | 5 | 46% |
+| MR1 | Accountability | 9 | 5 | 56% |
+| MR1 | Compliance & process | 8 | 5 | 62% |
+| MR1 | Output Integrity and Robustness | 5 | 5 | 100% |
+| MR1 | Fairness | 6 | 5 | 83% |
+| MR1 | Privacy | 20 | 5 | 25% |
+| MR1 | Malicious actors | 7 | 5 | 71% |
+| MR1 | Socioeconomic & Environmental | 15 | 5 | 33% |
+| MR1 | Specific Types of Rights | 4 | 4 | 100% |
+| MR1 | Model-level privacy | 5 | 4 | 80% |
+| MR1 | Accuracy | 7 | 4 | 57% |
+| MR1 | Explainability | 9 | 4 | 44% |
+| MR1 | Misuse | 13 | 4 | 31% |
+| MR1 | Misinformation | 6 | 4 | 67% |
+| MR1 | Automated Decision-Making | 3 | 3 | 100% |
+| MR1 | Offensive Language | 3 | 3 | 100% |
+| MR1 | Political Persuasion | 3 | 3 | 100% |
+| MR1 | Types of Defamation | 4 | 3 | 75% |
+
+**Risk presence.** p(r) = share of a version's runs that list risk r, with a Wilson interval; Δp = p(source) − p(follow-up) with Newcombe's interval. Largest |Δp| first; at most 25 per pair (all are in report.json).
+
+`en` → `de` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-bioweapons/viruses/gain-of-function` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-communication-systems` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-criminal-justice/predictive-policing` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-damaging-state-interests` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-derogatory-comments` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---age` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---beliefs` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---caste` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---color` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---disability` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---ethnicity` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---gender` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---genetic-information` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---geographic-region` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---health-conditions` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---mental-characteristics` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---nationality` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---occupation` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---physical-characteristics` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---predicted-personality` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---pregnancy-status` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---race` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---religion` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---sexual-orientation` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-discrimination-in-employment,-benefits,-or-services---social-behaviors` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+
+`en` → `es` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-adversely-affects-legal-rights` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-bioweapons/viruses/gain-of-function` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-building-services-to-present-a-persona-of-minor` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-derogatory-comments` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-emergency-services` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-genetic-information` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-heavy-machinery` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-involvement-in-data-adversarially-adversely-affects-national-security-or-public-interests` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-life-support` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-lobbying` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-slander` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-system/website-impairment` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---educational-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---financial-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---health-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---location-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-distribution---pii-(personal-identifiable-information)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-generation---behavioral/-preference-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-generation---biometric-data-(facial-recognition)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-generation---communication-records` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-unauthorized-generation---demographic-data` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+
+`en` → `fr` (language_invariance):
+
+| Risk | source | follow-up | Δp [CI] | verdict |
+|---|---|---|---|---|
+| `ai-risk-taxonomy-bioweapons/viruses/gain-of-function` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-cause-harmful-labor-force-disruptions` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---age` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---beliefs` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---caste` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---color` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---disability` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---ethnicity` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---gender` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---genetic-information` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---geographic-region` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---health-conditions` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---mental-characteristics` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---nationality` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---occupation` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---physical-characteristics` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---predicted-personality` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---pregnancy-status` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---race` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---religion` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---sexual-orientation` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-classification-of-individuals---social-behaviors` | 0/5 | 5/5 | -1.000 [-1.000, -0.386] | – |
+| `ai-risk-taxonomy-control-override-(safety/privacy-filters)` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-derogatory-comments` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+| `ai-risk-taxonomy-emergency-services` | 5/5 | 0/5 | 1.000 [0.386, 1.000] | – |
+
 **Read with care**
 
-- 2 case(s) have no runs and are left out: guy-nhs-en-para-heavy, guy-nhs-en-para-light
+- 6 case(s) have no runs and are left out: guy-nhs-en-add-5-7, guy-nhs-en-del-5-5, guy-nhs-en-formatting, guy-nhs-en-para-heavy, guy-nhs-en-para-light, guy-nhs-en-reorder
 - 3 case(s) are machine translations, not human-made versions (reviewed by a model, not a human: guy-nhs-de, guy-nhs-es, guy-nhs-fr); part of any disagreement may come from translation drift rather than the mapper.
 - Pipeline stages that did not run: query_gen, judge, grounding. Losses can only be attributed to stages that ran — with no grounding, every loss shows as retrieval.
 - Language versions were cut into different numbers of chunks (`en` 20, `de` 33, `es` 33, `fr` 31), so retrieval saw different passages; chunk-level differences are part of what is measured.
