@@ -1,0 +1,17 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 246-262
+coverage: all
+source_sha256: 9284aa4ac9c009786096b58e1ee1c437d0e5feb8ee9d0145c10c09ff554614a0
+follow_sha256: 3ba2d8bde38e4beb39b97425a00dfc59fd577512c537a35485868674e8aa0718
+log: review-fr.md
+notes: []
+entries:
+- clause: L5
+  label: minor_difference
+  evidence: 'Line 250, "Version finale du projet" for "Final Draft": a little awkward, but the meaning
+    is preserved.'

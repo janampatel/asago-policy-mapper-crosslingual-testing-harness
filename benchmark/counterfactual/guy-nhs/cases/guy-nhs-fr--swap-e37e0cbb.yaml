@@ -1,0 +1,13 @@
+case: guy-nhs-fr--swap-e37e0cbb
+intent: guy-nhs-fr--swap-e37e0cbb
+context:
+  language: fr
+  extra:
+    document: guy-nhs section swap
+text: ../text/guy-nhs-fr--swap-e37e0cbb.md
+text_sha256: f78d430f1e7a035a5e86adaee3f9cbf36e636c2c4e33adab9e70ceb5caa83d4b
+provenance:
+  method: section swap (counterfactual)
+  target: guy-nhs-fr
+  donor: guy-nhs-en
+  units: 5-6-information-governance-and-security-incidents, footnotes

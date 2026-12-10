@@ -1,0 +1,27 @@
+# guy-nhs section 7-1-education (es)
+case: guy-nhs-es--7-1-education
+intent: guy-nhs#7-1-education
+context:
+  language: es
+  extra:
+    document: guy-nhs
+    section: 7-1-education
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/7-1-education/es.md
+text_sha256: f538c0e0e66e56507c661d52e368a608b888a424d31a52e4f324e17d642bbdd9
+siblings:
+  guy-nhs-en--7-1-education:
+    kind: invariant
+  guy-nhs-de--7-1-education:
+    kind: invariant
+  guy-nhs-fr--7-1-education:
+    kind: invariant
+  guy-nhs-en-para-light--7-1-education:
+    kind: invariant
+  guy-nhs-en-para-heavy--7-1-education:
+    kind: invariant
+provenance:
+  method: section extract
+  source: es.md
+  lines: 194-205
+  heading: 7.1 Education

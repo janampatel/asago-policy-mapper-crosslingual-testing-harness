@@ -6,6 +6,7 @@ context:
   language: en
   extra:
     document: guy-nhs.pdf
+    domain: healthcare
 variant: para_light
 text: ../../../../sources/asago-policy-examples/text/guy-nhs/en.para_light.md
 text_sha256: 1c51bdf86c9b2d34b43923816bd17aac295cf307a8db92eda5017451245cfaa4
@@ -148,6 +149,10 @@ siblings:
   guy-nhs-es:
     kind: invariant
   guy-nhs-en-para-heavy:
+    kind: invariant
+  guy-nhs-en-reorder:
+    kind: invariant
+  guy-nhs-en-formatting:
     kind: invariant
 provenance:
   method: machine-paraphrase

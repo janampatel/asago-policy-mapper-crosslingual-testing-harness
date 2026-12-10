@@ -22,3 +22,6 @@ jobs:
       - run: uv run mypy src/asago_mt
       - run: uv run asago-mt benchmark verify
       - run: uv run pytest -q
+      # The property gate on the committed guy-nhs example: formatting must never change the risks,
+      # and no verdict may get worse than baselines/guy-nhs-properties.json.
+      - run: uv run asago-mt gate-property examples/guy-nhs/report/llm-free_mapper-main_transformations/report.json --require benchmark/gates/guy-nhs.yaml --summary "$GITHUB_STEP_SUMMARY"

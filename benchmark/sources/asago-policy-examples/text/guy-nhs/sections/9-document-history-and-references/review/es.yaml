@@ -1,0 +1,38 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of es to lines 246-262
+coverage: all
+source_sha256: 9284aa4ac9c009786096b58e1ee1c437d0e5feb8ee9d0145c10c09ff554614a0
+follow_sha256: cd44fe877ba8e6986521afa0dc8189dde20d1e5d97a9d92de20eaa52b2b28f18
+log: review-es.md
+notes: []
+entries:
+- clause: L9
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L10
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L11
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L12
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'
+- clause: L13
+  label: minor_difference
+  evidence: 'Lines 52, 254-258: "UK Government" -> "Gobierno británico" and "EU Parliament" -> "Parlamento
+    Europeo" are translated, while "Ada Lovelace Institute" and "ICO" are kept. These are generic institution
+    names rather than proper names or brands, and translating them has no effect on risk content.'

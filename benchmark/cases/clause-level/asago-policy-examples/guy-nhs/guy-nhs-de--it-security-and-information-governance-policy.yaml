@@ -1,0 +1,27 @@
+# guy-nhs section it-security-and-information-governance-policy (de)
+case: guy-nhs-de--it-security-and-information-governance-policy
+intent: guy-nhs#it-security-and-information-governance-policy
+context:
+  language: de
+  extra:
+    document: guy-nhs
+    section: it-security-and-information-governance-policy
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/it-security-and-information-governance-policy/de.md
+text_sha256: 7e68e55e36f5496a8573d07a01020d63bea121b93f3fa0a7dc153b1b81edc2ea
+siblings:
+  guy-nhs-en--it-security-and-information-governance-policy:
+    kind: invariant
+  guy-nhs-fr--it-security-and-information-governance-policy:
+    kind: invariant
+  guy-nhs-es--it-security-and-information-governance-policy:
+    kind: invariant
+  guy-nhs-en-para-light--it-security-and-information-governance-policy:
+    kind: invariant
+  guy-nhs-en-para-heavy--it-security-and-information-governance-policy:
+    kind: invariant
+provenance:
+  method: section extract
+  source: de.md
+  lines: 3-23
+  heading: IT Security and Information Governance Policy

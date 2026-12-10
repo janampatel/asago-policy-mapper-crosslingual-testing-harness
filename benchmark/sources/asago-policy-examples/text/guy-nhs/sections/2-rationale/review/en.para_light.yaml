@@ -1,0 +1,17 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 46-64
+coverage: all
+source_sha256: 9584793ba15ae854f51190dbd1be4e14b0f9a0837cfdc2d234419d89f1436937
+follow_sha256: 8169a2189e656a43451cbb1502e6f77c6237f0bc0315c91eadd4f1d23d65d0bf
+log: review-en-para_light.md
+notes: []
+entries:
+- clause: L3
+  label: minor_difference
+  evidence: 'Line 48, "Safeguards" for "Measures": kept. In this context it is a natural synonym and adds
+    no new obligation.'

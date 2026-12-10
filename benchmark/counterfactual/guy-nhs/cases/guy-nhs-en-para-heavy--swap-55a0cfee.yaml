@@ -1,0 +1,13 @@
+case: guy-nhs-en-para-heavy--swap-55a0cfee
+intent: guy-nhs-en-para-heavy--swap-55a0cfee
+context:
+  language: en
+  extra:
+    document: guy-nhs section swap
+text: ../text/guy-nhs-en-para-heavy--swap-55a0cfee.md
+text_sha256: 0bc986bfb15c8cd1afdcf90da3487d3657a32df2ffbadc874e83973adeb2ab6a
+provenance:
+  method: section swap (counterfactual)
+  target: guy-nhs-en-para-heavy
+  donor: guy-nhs-en
+  units: 5-6-information-governance-and-security-incidents

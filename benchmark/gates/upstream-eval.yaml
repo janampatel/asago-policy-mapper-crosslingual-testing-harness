@@ -1,0 +1,5 @@
+# Property gate for the scheduled upstream evaluation (informational: one run per language, so most
+# verdicts are INCONCLUSIVE; see docs/ci.md). Lists every comparison and flags those that FAIL.
+require:
+  "*": not-FAIL
+provisional: allow

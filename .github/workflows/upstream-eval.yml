@@ -137,6 +137,15 @@ jobs:
           uv run asago-mt gate reports/ci/report.json --baseline "$BASELINE" \
             --summary "$GITHUB_STEP_SUMMARY" --junit gate-results.xml > gate.md
 
+      # Informational: with one run per language most property verdicts are INCONCLUSIVE, so this
+      # step never fails the job or opens an issue; it records the verdicts next to the report.
+      - name: Property gate (informational)
+        if: always() && steps.go.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          uv run asago-mt gate-property reports/ci/report.json --require benchmark/gates/upstream-eval.yaml \
+            --summary "$GITHUB_STEP_SUMMARY" --junit property-gate.xml > property-gate.md
+
       - name: Upload report and runs
         if: always() && steps.go.outputs.run == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -147,6 +156,8 @@ jobs:
             runs/ci
             gate.md
             gate-results.xml
+            property-gate.md
+            property-gate.xml
           retention-days: 30
 
       # A commit counts as evaluated once the gate has run, whether it passed or failed (a failure

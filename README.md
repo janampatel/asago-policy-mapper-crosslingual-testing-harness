@@ -30,7 +30,7 @@ Results so far: [docs/findings-guy-nhs.md](docs/findings-guy-nhs.md).
 - [1. Choose what to run](#1-choose-what-to-run)
 - [2. Run the mapper: `asago-mt run`](#2-run-the-mapper-asago-mt-run)
 - [3. Make the report: `asago-mt replay`](#3-make-the-report-asago-mt-replay)
-- [4. Compare with a baseline: `asago-mt gate`](#4-compare-with-a-baseline-asago-mt-gate)
+- [4. Gates: `asago-mt gate-regression` and `asago-mt gate-property`](#4-gates-asago-mt-gate-regression-and-asago-mt-gate-property)
 - [Other commands](#other-commands)
 - [How the evaluation works](#how-the-evaluation-works)
 - [Adding a policy](#adding-a-policy)
@@ -184,6 +184,8 @@ Replay makes no LLM calls and takes seconds, so it can be rerun with other optio
 | `results.xml` | CI systems | JUnit XML: one test suite per metamorphic relation, one test case per source → follow-up version, passed, failed or skipped |
 | `violations.jsonl` | analysis in pandas or similar | one JSON object per violation: relation, source and follow-up case, risk, lost or gained, the stage where it was lost, whether it is in the ground truth |
 | `metrics.csv` | spreadsheets, papers | every headline number in long form: `scope, intent, a, b, metric, value` |
+| `properties.xml` | CI systems | JUnit XML of the property verdicts: one test case per property comparison; FAIL is a failure, INCONCLUSIVE skipped |
+| `verification.json` | scripts, dashboards | the verification report in compact, versioned form: what was evaluated, every property verdict with its main evidence, semantic validity, severity policy, counterfactual summary |
 
 Both Markdown reports open with a **Metamorphic relations** table in standard testing terms: MR1
 *translation invariance* and MR2 *paraphrase invariance*, one row per source → follow-up version,
@@ -192,6 +194,59 @@ other), the violation rate, chance-corrected agreement, ground-truth risks lost,
 A relation **fails** when the permutation test finds an effect, or when both versions rerun
 identically and any violation exists; it **passes** when the versions are consistent within noise
 or deterministic runs show no violation; otherwise it is **skipped** (too few runs to decide).
+That result is kept for comparison and still feeds the exports.
+
+Below it, a **Property verification** table decides each declared property against an explicit
+tolerance, with **PASS**, **FAIL** or **INCONCLUSIVE**. The built-in `language_invariance` and
+`paraphrase_invariance` properties require J_cross ≥ J_rerun − ε (ε = 0.05): the follow-up may
+agree with the source at most ε less than reruns agree with themselves. A property passes only
+when the whole bootstrap confidence interval for the drop lies within ε and each version has at
+least 5 runs. A non-significant permutation test is **not** a pass. `detailed_results.md` adds
+every interval (agreement, retention, violation rate) and per-risk presence rates. Pass
+`--properties FILE` to use your own specs.
+
+Besides translations and paraphrases, a policy family can hold **transformed versions** made with
+`asago-mt benchmark mutate` (see [Other commands](#other-commands)): meaning-preserving ones
+(section reordering, formatting) join the invariance tests; meaning-changing ones (clause
+deletion → *subset*, clause addition → *superset*, negation and restriction changes →
+*changes*) are checked for their declared relation **and** for an expected effect: the risks that
+should appear or disappear. A mapper that returns the same risks for every input passes every
+invariance test but fails these sensitivity tests, and the report warns when invariance was
+tested without any.
+
+**Semantic validity.** Each translation, paraphrase and transformed version has a clause-by-clause
+equivalence review (`text/<policy>/review/`). Verdicts on a version reviewed only by a model, or not
+at all, are marked provisional; a version with an open major difference makes its verdicts
+INCONCLUSIVE, because the relation cannot be tested on it. The guy-nhs translations and
+paraphrases are model-reviewed; the generated versions are validated by construction.
+
+**Several policies.** A benchmark can hold any number of policy families (this repository
+includes only guy-nhs; other policies are added once their authors' terms allow republishing
+them). `asago-mt benchmark mutate` generates a section reordering, a formatting change, a section
+deletion or a section addition from a policy's English text deterministically, so each generated
+version is valid by construction and can be tested for both invariance and sensitivity. A report
+over several policies summarises each property per policy and then across policies, with the
+policy, not the run, as the statistical unit.
+
+**Diagnosis.** Each invariance comparison is also checked stage by stage (chunking, retrieval,
+judge, grounding, final), giving the first stage where it breaks; violations are grouped by risk
+category; policies can be cut into sections and tested section by section
+(`benchmark/cases/clause-level/`); and `asago-mt diagnose` runs section-swap counterfactuals to
+show which section's wording causes a lost risk.
+
+**Safety-aware checks.** When a policy family names its domain (guy-nhs: `healthcare`), a
+severity policy in `benchmark/severity/` rates each risk critical, high, medium or low, and every
+property also requires that the follow-up keep the source's critical risks (`critical_recall`,
+default 1.0), decided on its own rather than through overall agreement; lost critical risks are
+listed with the stage where they were first seen to drop. The healthcare policy is an unreviewed
+draft, so these verdicts are marked provisional. For a domain without a severity policy,
+`replay --severity-fallback uniform` treats every risk equally: the severity-weighted metrics
+become plain recall and Jaccard, no critical-recall check is added, and verdicts rest on the
+property's own tolerance. Agreement is also reported at looser levels
+beside the exact one: taxonomic and semantic (close catalogue risks count), group (the same
+risk groups, or themes, covered) and downstream (same mitigation actions), each with a
+chance-corrected value. The definitions and assumptions are in
+[docs/verification-spec.md](docs/verification-spec.md).
 
 **Options:**
 
@@ -216,11 +271,22 @@ or deterministic runs show no violation; otherwise it is **skipped** (too few ru
 | | `--semantic-threshold` | 0.70 | smallest embedding cosine that counts as close |
 | | `--matching` | `one-to-one` | or `many-to-many` (one output may stand for several ground-truth risks) |
 | | `--catalogue-graph` | bundled | catalogue snapshot (see `catalogue-snapshot` below) |
+| Properties | `--properties` | built-in | YAML file of property specs (see `docs/verification-spec.md`) |
+| | `--severity-dir` | `benchmark/severity` | severity policies, one `<domain>.yaml` each |
+| | `--severity-fallback` | `none` | for a domain without a policy: `none` (no severity evidence) or `uniform` (every risk equal) |
 | Output | `--out` | `reports/latest` | output directory |
 | | `--title` | generic | report title |
 | | `--max-examples` | 25 | rows in the per-risk tables |
 
-## 4. Compare with a baseline: `asago-mt gate`
+## 4. Gates: `asago-mt gate-regression` and `asago-mt gate-property`
+
+Two separate questions. The **regression gate** (`gate-regression`, also `gate`) compares a report
+with a stored baseline of metrics: did the mapper get worse? The **property gate**
+(`gate-property report.json --require benchmark/gates/<name>.yaml`) checks the declared
+behavioural properties: required verdicts per property, and a ratchet that fails when any verdict
+gets worse than a stored verdict baseline. See [docs/ci.md](docs/ci.md#the-property-gate).
+
+### The regression gate: `asago-mt gate`
 
 ```bash
 # make a baseline from a trusted report
@@ -248,8 +314,12 @@ This repository's CI runs it on every new upstream mapper commit:
 |---|---|
 | `asago-mt render report.json [--out DIR] [--title …]` | write `report.md` and `detailed_results.md` again from an existing `report.json` (e.g. after a harness update), with replay's title unless given |
 | `asago-mt catalogue-snapshot --mapper $MAPPER --out graph.json` | snapshot the risk catalogue (groups, variant hierarchy, mappings, embedding similarities) for loose scoring; needed only when the catalogue differs from the bundled snapshot of upstream `main`. Options: `--model`, `--top-k`, `--min-cosine` |
-| `asago-mt benchmark verify` | check every case: loads, siblings exist, text hash matches, translations stay line-aligned |
+| `asago-mt benchmark verify` | check every case: loads, relations are declared back correctly, text hash matches, translations stay line-aligned, transformed versions regenerate from their provenance |
 | `asago-mt benchmark build-policy-family <name>` | write the cases of a policy family from `text/<name>/` |
+| `asago-mt benchmark review-equivalence <name> <version> [--mode status\|template\|import\|construct]` | clause-by-clause semantic-equivalence review of a version against its source: show its status, write a template for a person, import a free-text review log, or review a generated version by construction |
+| `asago-mt diagnose plan --report report.json --runs DIR --out DIR` | write section-swap counterfactual documents for the lost (critical) risks of a report; run them with `asago-mt run --cases DIR/cases` |
+| `asago-mt diagnose report --plan DIR/plan.yaml --runs DIR --follow-runs DIR --out DIR` | did swapping in the source sections restore the lost risks? `counterfactual.json` / `.md`; pass the JSON to `replay --counterfactual` to add it to the critical failures |
+| `asago-mt benchmark mutate <name> --transformation T --variant V [--param K=V …]` | make a transformed version of a policy (e.g. `clause_delete --param "start=5.5 Information Security"`), record its provenance and expected effect, rebuild the family. `--clause-file` for `clause_add`, `--edited-file` for hand-made transformations, `--expected-file` to declare the expected effect |
 | `asago-mt benchmark examples-manifest` | hash the copied upstream policies and ground truth into a manifest |
 
 Every command has `--help`.
@@ -328,6 +398,7 @@ benchmark/
   cases/cross-lingual/asago-policy-examples/<policy>/   one directory per policy family
 configs/frozen-openai.yaml           the frozen mapper configuration (OpenAI setup)
 configs/local-ollama-llama3.3.yaml   full pipeline on a local model, for runs without an API key
+benchmark/severity/healthcare.yaml   severity policy for healthcare (draft, unreviewed)
 baselines/guy-nhs-ir.json            what the gate compares with (upstream main, LLM-free)
 .github/workflows/upstream-eval.yml  evaluates new upstream commits (see docs/ci.md)
 src/asago_mt/
@@ -341,7 +412,12 @@ src/asago_mt/
   summary_report.py                  report.md (the overview) and the metamorphic relations table
   exports.py                         results.xml (JUnit), violations.jsonl, metrics.csv
   report.py                          detailed_results.md (the full analysis)
-  stats.py                           permutation and Fisher tests, BH correction (no SciPy needed)
+  stats.py                           permutation and Fisher tests, BH correction, bootstrap /
+                                     Wilson / Newcombe intervals (no SciPy needed)
+  properties/                        property specs, evidence, risk presence, PASS/FAIL/INCONCLUSIVE oracle
+                                     for every relation (invariant, superset, subset, changes)
+  transformations/                   transformation registry and deterministic generators
+  severity.py                        severity policies per domain (benchmark/severity/<domain>.yaml)
   gold_eval.py                       strict ground-truth scoring, identical to upstream `eval`
   catalogue_graph.py                 loose scoring: catalogue closeness, matching, chance level
   gate.py                            regression gate against a stored baseline (for CI)

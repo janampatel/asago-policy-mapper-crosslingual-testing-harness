@@ -1,0 +1,18 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of es to lines 164-182
+coverage: all
+source_sha256: 74586c6c5367c5efc2c2c2532703f1a99590695c1fb71da2ffe12bdd6463e3de
+follow_sha256: 238d4342a44dade8cafec9720e621647eba3302bb4a4ee332a85d0c8feedcbd1
+log: review-es.md
+notes: []
+entries:
+- clause: L18
+  label: minor_difference
+  evidence: 'Line 181: "Misinformation spread" -> "Propagación de desinformación". In Spanish "desinformación"
+    can suggest deliberate disinformation. It is the usual equivalent and matches how the risk is commonly
+    named, so I kept it.'

@@ -1,0 +1,28 @@
+# guy-nhs section 5-4-information-governance-and-resilience (en/para_heavy)
+case: guy-nhs-en-para-heavy--5-4-information-governance-and-resilience
+intent: guy-nhs#5-4-information-governance-and-resilience
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 5-4-information-governance-and-resilience
+    domain: healthcare
+variant: para_heavy
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-4-information-governance-and-resilience/en.para_heavy.md
+text_sha256: 3a791e84cfba7be63e98da13dca440c81ccd1189bdee3fbe8cc3827256cf112c
+siblings:
+  guy-nhs-en--5-4-information-governance-and-resilience:
+    kind: invariant
+  guy-nhs-de--5-4-information-governance-and-resilience:
+    kind: invariant
+  guy-nhs-fr--5-4-information-governance-and-resilience:
+    kind: invariant
+  guy-nhs-es--5-4-information-governance-and-resilience:
+    kind: invariant
+  guy-nhs-en-para-light--5-4-information-governance-and-resilience:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_heavy.md
+  lines: 140-163
+  heading: 5.4 Information Governance and Resilience

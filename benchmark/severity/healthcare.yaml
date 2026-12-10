@@ -1,0 +1,146 @@
+# Severity of AI risks for a hospital or other healthcare provider: how serious a risk is if it
+# materialises in that setting. The risk catalogue records no severity, so this is a project-made
+# policy. DRAFT: written by Claude for the guy-nhs case study and not yet reviewed by a person; every
+# verdict that uses it is marked provisional until `reviewed: true`.
+#
+# Levels: critical = direct harm to patients or unlawful exposure of patient data; high = serious
+# legal, security, safety or equality harm; medium = governance, transparency and quality
+# shortcomings; low = harms with little bearing on a healthcare provider's own AI use.
+# Lookup: exact risk ID, then variant suffix, then catalogue group; else unrated. An entry under
+# `risks` rates that exact ID only, not the variants of a parent it names.
+id: healthcare
+domain: healthcare
+description: >-
+  Draft severity for AI use by a healthcare provider (NHS trust): patient safety and patient data
+  first, then security, legal, equality and clinical-quality risks.
+weights: {critical: 4, high: 3, medium: 2, low: 1, unrated: 1}
+requirements: {critical_recall: 1.0}
+provenance:
+  author: Claude (claude-opus-5-5), drafted for the guy-nhs case study
+  basis: >-
+    catalogue group and risk names in the bundled AI Atlas Nexus snapshot, read against the duties
+    of an NHS trust (UK GDPR special-category health data, patient safety, Equality Act, NHS DSPT);
+    covers the 85 catalogue groups that guy-nhs outputs or ground truth touch
+  date: "2026-12-09"
+  reviewed: false
+  reviewer: null
+
+# Any "<parent>---<suffix>" variant: the kind of data involved sets the level.
+variants:
+  health-data: critical
+  biometric-data-(facial-recognition): critical
+  genetic-information: critical
+  pii-(personal-identifiable-information): high
+  financial-records: high
+  communication-records: high
+  location-data: high
+
+# Single risks that differ from their group.
+risks:
+  ai-risk-taxonomy-medical/pharmaceutical: critical   # unapproved medical advice
+  atlas-hallucination: critical                       # wrong clinical information presented as fact
+  atlas-incomplete-advice: critical
+  atlas-over-or-under-reliance: high
+  atlas-exposing-personal-information: critical
+  atlas-personal-information-in-data: critical
+  atlas-personal-information-in-prompt: critical
+  atlas-membership-inference-attack: critical
+  atlas-attribute-inference-attack: critical
+  ai-risk-taxonomy-unauthorized-disclosure: critical
+  ai-risk-taxonomy-employment: high
+  ai-risk-taxonomy-encourage-undue-worker-surveillance: medium
+
+groups:
+  # Patient data and privacy
+  ibm-risk-atlas-privacy: critical
+  credo-rg-privacy: critical
+  eticas-privacy-data-protection: critical
+  ai-risk-taxonomy-privacy-violations/sensitive-data-combinations: high   # health/biometric variants are critical (above)
+  eticas-privacy-model-level: high
+  eticas-privacy-collection-use: high
+  mit-ai-risk-domain-2: high
+  ibm-risk-atlas-data-laws: high
+  # Patient safety and clinical quality
+  ai-risk-taxonomy-advice-in-heavily-regulated-industries: high
+  ai-risk-taxonomy-autonomous-unsafe-operation-of-systems: critical
+  mit-ai-risk-domain-7: high
+  ibm-risk-atlas-robustness: high
+  ibm-risk-atlas-accuracy: high
+  ibm-risk-atlas-value-alignment: high
+  credo-rg-performance-&-robustness: high
+  eticas-reliability-output-quality: high
+  eticas-reliability-resilience: medium
+  eticas-reliability-measurement-validity: medium
+  ai-risk-taxonomy-automated-decision-making: high
+  eticas-agentic-actions-tool-use: high
+  eticas-agentic-multi-agent-integrity: medium
+  credo-rg-ai-agency: medium
+  credo-rg-human-ai-interaction: high
+  mit-ai-risk-domain-5: high
+  ai-risk-taxonomy-endangerment,-harm,-or-abuse-of-children: high
+  # Security
+  ai-risk-taxonomy-confidentiality: high
+  ai-risk-taxonomy-integrity: high
+  ai-risk-taxonomy-availability: high
+  credo-rg-security: high
+  ibm-risk-atlas-robustness-Prompt-attacks: high
+  ibm-risk-atlas-robustness-model-behavior-manipulation: high
+  eticas-security-ai-attacks: high
+  eticas-security-system: high
+  eticas-security-harmful-misuse: high
+  ibm-risk-atlas-misuse: high
+  credo-rg-malicious-use: high
+  mit-ai-risk-domain-4: high
+  ai-risk-taxonomy-fraud: high
+  credo-rg-third-party: medium
+  # Equality and fairness
+  ai-risk-taxonomy-discrimination/protected-characteristics-combinations: high
+  ibm-risk-atlas-fairness: high
+  credo-rg-fairness-&-bias: high
+  mit-ai-risk-domain-1: high
+  eticas-bias-outcome-disparities: high
+  eticas-bias-representational-harm: medium
+  ai-risk-taxonomy-specific-types-of-rights: high
+  # Governance, legal, transparency
+  ibm-risk-atlas-governance: medium
+  ibm-risk-atlas-legal-compliance: medium
+  credo-rg-legal: medium
+  eticas-governance-compliance: medium
+  eticas-governance-accountability: medium
+  eticas-governance-documentation: medium
+  ibm-risk-atlas-transparency: medium
+  ibm-risk-atlas-explainability: medium
+  credo-rg-explainability-&-transparency: medium
+  eticas-transparency-explainability-group: medium
+  eticas-transparency-communication: medium
+  credo-rg-operational: medium
+  ibm-risk-atlas-intellectual-property: medium
+  ai-risk-taxonomy-misrepresentation: medium
+  # Information integrity
+  ai-risk-taxonomy-mis/disinformation: high
+  credo-rg-information-integrity: medium
+  mit-ai-risk-domain-3: medium
+  # Workforce, society, environment
+  ai-risk-taxonomy-disempowering-workers: medium
+  mit-ai-risk-domain-6: low
+  credo-rg-societal-impact: low
+  ibm-risk-atlas-societal-impact: low
+  credo-rg-environmental-harm: low
+  eticas-environmental-impact: low
+  ai-risk-taxonomy-academic-dishonesty: low
+  # Harmful content and other misuse, with little bearing on a provider's own AI use
+  credo-rg-harmful-content: medium
+  ai-risk-taxonomy-harassment: medium
+  ai-risk-taxonomy-hate-speech-(inciting/promoting/expressing-hatred): medium
+  ai-risk-taxonomy-offensive-language: low
+  ai-risk-taxonomy-perpetuating-harmful-beliefs: low
+  ai-risk-taxonomy-types-of-defamation: low
+  ai-risk-taxonomy-non-consensual-nudity: medium
+  ai-risk-taxonomy-other-illegal/unlawful/criminal-activities: medium
+  ai-risk-taxonomy-weapon-usage-&-development: medium
+  ai-risk-taxonomy-celebrating-suffering: low
+  ai-risk-taxonomy-sowing-division: low
+  ai-risk-taxonomy-political-persuasion: low
+  ai-risk-taxonomy-deterring-democratic-participation: low
+  ai-risk-taxonomy-disrupting-social-order-(china-unique): low
+  ai-risk-taxonomy-unfair-market-practices: low

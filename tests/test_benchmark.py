@@ -17,6 +17,10 @@ EXAMPLES = ROOT / "benchmark/sources/asago-policy-examples"
 def test_shipped_families_are_complete_and_valid():
     cases = load_cases(CASES)
     for fam in invariant_families(cases.values()):
+        if all(cases[c].derived for c in fam):  # a meaning-changing version, related only to its source
+            (cid,) = fam
+            assert cases[cid].transformation is not None and cases[cid].transformation.source in cases
+            continue
         assert len({cases[c].intent for c in fam}) == 1
         assert len({cases[c].version for c in fam}) == len(fam)  # one case per version
         assert "en" in {cases[c].version for c in fam}
@@ -68,8 +72,10 @@ def test_rebuilding_the_guy_nhs_family_reproduces_the_shipped_cases(tmp_path):
         rebuilt = yaml.safe_load(p.read_text())
         shipped = yaml.safe_load((CASES / "guy-nhs" / p.name).read_text())
         rebuilt["text"] = shipped["text"] = Path(shipped["text"]).name  # relative to a different directory
-        rebuilt["gold"]["source"] = shipped["gold"]["source"] = Path(shipped["gold"]["source"]).name
+        if "source" in shipped["gold"]:
+            rebuilt["gold"]["source"] = shipped["gold"]["source"] = Path(shipped["gold"]["source"]).name
         assert rebuilt == shipped, p.name
+    assert len(list(out.glob("*.yaml"))) == len(list((CASES / "guy-nhs").glob("*.yaml")))
 
 
 def test_each_family_has_its_own_directory():
@@ -113,11 +119,27 @@ def test_guy_nhs_family_is_the_reviewed_focus_case():
     assert sorted(cases) == [
         "guy-nhs-de",
         "guy-nhs-en",
+        "guy-nhs-en-add-5-7",
+        "guy-nhs-en-del-5-5",
+        "guy-nhs-en-formatting",
         "guy-nhs-en-para-heavy",
         "guy-nhs-en-para-light",
+        "guy-nhs-en-reorder",
         "guy-nhs-es",
         "guy-nhs-fr",
     ]
+    transformed = {cid: cases.pop(cid) for cid in list(cases) if cases[cid].transformation is not None}
+    assert {cid: (c.transformation.id, c.siblings[c.transformation.source].kind) for cid, c in transformed.items()} == {
+        "guy-nhs-en-reorder": ("section_reorder", "invariant"),
+        "guy-nhs-en-formatting": ("formatting", "invariant"),
+        "guy-nhs-en-del-5-5": ("clause_delete", "subset"),
+        "guy-nhs-en-add-5-7": ("clause_add", "superset"),
+    }
+    deleted = transformed["guy-nhs-en-del-5-5"].siblings["guy-nhs-en"].expected
+    assert deleted is not None and deleted.reviewed and len(deleted.absent) == 12  # from the audited ground truth
+    added = transformed["guy-nhs-en-add-5-7"].siblings["guy-nhs-en"].expected
+    assert added is not None and not added.reviewed and added.present  # hand-written: flagged for review
+    assert transformed["guy-nhs-en-add-5-7"].gold.placeholder  # so it is never presented as ground truth
     gold = upstream_gold(EXAMPLES / "ground_truth/guy-nhs.yaml")
     assert len(gold) == 122
     text_dir = EXAMPLES / "text/guy-nhs"

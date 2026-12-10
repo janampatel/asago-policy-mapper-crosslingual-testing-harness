@@ -1,0 +1,5 @@
+## 5.1 Dokumentation der Nutzung
+
+- 5.1.1 Für die Rechenschaftspflicht muss ein Systemeigentümer (zugleich der benannte Informationswert-Eigentümer (IAO)) bestimmt werden, wie in der Richtlinie zu Information Governance und Asset-Management des Trusts festgelegt.
+- 5.1.2 Entscheidungen über Einführung und Einsatz müssen mit angemessenen Aufzeichnungen über die Informationsverarbeitung, getroffene Entscheidungen sowie bewertete und gemäß den Richtlinien des Trusts geminderte Risiken dokumentiert werden. Dieser Prozess muss [regelmäßig sowie] in dem Fall wiederholt werden, dass sich die KI über die dokumentierten Toleranzen der aktuell dokumentierten Nutzung und/oder des aktuellen Designs hinaus entwickelt. Dies schließt Proof-of-Concept-Designs (POC) ein.
+- 5.1.3 Die Datenanforderungen für alle KI-Projekte - im Hinblick auf die vorgesehenen Verwendungszwecke des Systems, die Stakeholder und die geografischen Gebiete, in denen das System eingesetzt wird - müssen definiert und dokumentiert werden.

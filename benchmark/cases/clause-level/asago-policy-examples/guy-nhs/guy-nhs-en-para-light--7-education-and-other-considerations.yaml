@@ -1,0 +1,28 @@
+# guy-nhs section 7-education-and-other-considerations (en/para_light)
+case: guy-nhs-en-para-light--7-education-and-other-considerations
+intent: guy-nhs#7-education-and-other-considerations
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 7-education-and-other-considerations
+    domain: healthcare
+variant: para_light
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/7-education-and-other-considerations/en.para_light.md
+text_sha256: f79f65bcd7b865f35661f057f6fe14588046ffd5c6a443c3748eb10353e30a2b
+siblings:
+  guy-nhs-en--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-de--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-fr--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-es--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-en-para-heavy--7-education-and-other-considerations:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_light.md
+  lines: 190-193
+  heading: 7 Education and other considerations

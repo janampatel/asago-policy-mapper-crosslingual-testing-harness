@@ -1,0 +1,27 @@
+# guy-nhs section 8-monitoring-and-assurance (de)
+case: guy-nhs-de--8-monitoring-and-assurance
+intent: guy-nhs#8-monitoring-and-assurance
+context:
+  language: de
+  extra:
+    document: guy-nhs
+    section: 8-monitoring-and-assurance
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/8-monitoring-and-assurance/de.md
+text_sha256: a51d0dc47d595b2bac6eea1b07defa14b726042a1dc175d4c3700bb80a2c63c9
+siblings:
+  guy-nhs-en--8-monitoring-and-assurance:
+    kind: invariant
+  guy-nhs-fr--8-monitoring-and-assurance:
+    kind: invariant
+  guy-nhs-es--8-monitoring-and-assurance:
+    kind: invariant
+  guy-nhs-en-para-light--8-monitoring-and-assurance:
+    kind: invariant
+  guy-nhs-en-para-heavy--8-monitoring-and-assurance:
+    kind: invariant
+provenance:
+  method: section extract
+  source: de.md
+  lines: 237-245
+  heading: 8 Monitoring and Assurance

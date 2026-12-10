@@ -1,0 +1,17 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of de to lines 140-163
+coverage: all
+source_sha256: 4a5d963769be549fb71fd6e95c98ec015f5c2abd36e715edb2ce05389291b2d9
+follow_sha256: 41f6d4e50d699dde02057093d61d92c7e2f9cfe2bc98a2d8230541da63de7d5f
+log: review-de.md
+notes: []
+entries:
+- clause: L21
+  label: minor_difference
+  evidence: Line 160, "NHS value sharing frameworks" → "Value-Sharing-Rahmenwerke des NHS". English is
+    partly kept inside a German compound. It is understandable and not a meaning error.

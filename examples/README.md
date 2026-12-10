@@ -31,6 +31,15 @@ says so in its "Read with care" section.
 | [`llm-free_ca4309a_multilingual-bi-encoder_equal-chunks`](guy-nhs/report/llm-free_ca4309a_multilingual-bi-encoder_equal-chunks/report.md) | `ca4309a` | LLM-free, multilingual bi-encoder, equal chunk sizes | 4 | 5 | 0.40 | 45–67%, failed |
 | [`full-pipeline_llama-3.3-70b_ca4309a`](guy-nhs/report/full-pipeline_llama-3.3-70b_ca4309a/report.md) | `ca4309a` | full pipeline, Llama 3.3 70B | 4 | 1 | 0.53 | 31–41%, skipped (1 run) |
 
+Further folders, made with the property-verification framework (every report above was also
+regenerated with it, so each now has the property, stage, severity and semantic-validity sections):
+
+| Folder | What it shows |
+|---|---|
+| [`guy-nhs/report/llm-free_mapper-main_transformations`](guy-nhs/report/llm-free_mapper-main_transformations/report.md) | `runs/guy-nhs-ir-m2`: languages, paraphrases, section reordering, formatting, clause deletion and addition, all on one catalogue; critical failures with their counterfactual results |
+| [`guy-nhs/report/llm-free_mapper-main_sections`](guy-nhs/report/llm-free_mapper-main_sections/report.md) | `runs/guy-nhs-sections`: every section of six versions run on its own (section × version verdicts). `report.json` (12 MB) is not committed; rebuild it with the command below |
+| [`guy-nhs/counterfactual`](guy-nhs/counterfactual/counterfactual.md) | section-swap counterfactuals for the critical losses: which section's wording causes which loss |
+
 Start with `llm-free_mapper-main`: it is upstream's current code and the only configuration with
 the paraphrases (paraphrase invariance, MR2, is violated for 40% of stable risks by the heavy
 paraphrase and 11% by the light one). The `ca4309a` configurations are the ablations that locate the
@@ -71,3 +80,6 @@ uv run asago-mt replay --runs runs/guy-nhs-ir-main \
 | `llm-free_ca4309a_multilingual-bi-encoder_no-cross-encoder` | `runs/guy-nhs-ir-mlemb-noce` |
 | `llm-free_ca4309a_multilingual-bi-encoder_equal-chunks` | `runs/guy-nhs-ir-mlemb-eqchunk` |
 | `full-pipeline_llama-3.3-70b_ca4309a` | `runs/guy-nhs-llama33` |
+| `llm-free_mapper-main_transformations` | `runs/guy-nhs-ir-m2`, with `--counterfactual examples/guy-nhs/counterfactual/counterfactual.json` |
+| `llm-free_mapper-main_sections` | `runs/guy-nhs-sections`, with `--cases benchmark/cases/clause-level/asago-policy-examples/guy-nhs` (strict scoring) |
+| `guy-nhs/counterfactual` | `asago-mt diagnose report --plan benchmark/counterfactual/guy-nhs/plan.yaml --runs runs/guy-nhs-counterfactual --follow-runs runs/guy-nhs-ir-m2` |

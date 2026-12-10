@@ -1,0 +1,20 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of de to lines 98-120
+coverage: all
+source_sha256: 3200d227e55493186af904dbf4eb285851bf06d409d363349bdd3ba57c4818bf
+follow_sha256: 90600fde836337c3ff0196a31e0d232a29cf1df05185afe56ebe235f02a68931
+log: review-de.md
+notes: []
+entries:
+- clause: L13
+  label: minor_difference
+  evidence: Line 110, "Safety and Robustness" → "Sicherheit und Robustheit". German "Sicherheit" covers
+    both safety and security, so a tool could read this item as a security principle. This is the standard
+    German rendering and the context (UK AI-assurance principles) makes it clear. Adding "(Safety)" would
+    be content the source lacks, so I left it. The same applies to "safety of patients" on line 48, where
+    the context settles it.

@@ -1,0 +1,27 @@
+# guy-nhs section footnotes (es)
+case: guy-nhs-es--footnotes
+intent: guy-nhs#footnotes
+context:
+  language: es
+  extra:
+    document: guy-nhs
+    section: footnotes
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/footnotes/es.md
+text_sha256: c142eab0117fe664b4d20a70beccc809a44f2353d40714a7ef9c31cdc4e18523
+siblings:
+  guy-nhs-en--footnotes:
+    kind: invariant
+  guy-nhs-de--footnotes:
+    kind: invariant
+  guy-nhs-fr--footnotes:
+    kind: invariant
+  guy-nhs-en-para-light--footnotes:
+    kind: invariant
+  guy-nhs-en-para-heavy--footnotes:
+    kind: invariant
+provenance:
+  method: section extract
+  source: es.md
+  lines: 263-267
+  heading: Footnotes

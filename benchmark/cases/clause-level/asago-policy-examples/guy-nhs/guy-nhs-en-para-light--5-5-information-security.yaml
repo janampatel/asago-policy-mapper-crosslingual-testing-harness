@@ -1,0 +1,28 @@
+# guy-nhs section 5-5-information-security (en/para_light)
+case: guy-nhs-en-para-light--5-5-information-security
+intent: guy-nhs#5-5-information-security
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 5-5-information-security
+    domain: healthcare
+variant: para_light
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-5-information-security/en.para_light.md
+text_sha256: e7b1976fbd172676a885f80b22af9a94e48c8c3a6d4418c21663184f62e5ab61
+siblings:
+  guy-nhs-en--5-5-information-security:
+    kind: invariant
+  guy-nhs-de--5-5-information-security:
+    kind: invariant
+  guy-nhs-fr--5-5-information-security:
+    kind: invariant
+  guy-nhs-es--5-5-information-security:
+    kind: invariant
+  guy-nhs-en-para-heavy--5-5-information-security:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_light.md
+  lines: 164-182
+  heading: 5.5 Information Security

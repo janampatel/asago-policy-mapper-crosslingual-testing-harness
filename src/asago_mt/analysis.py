@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from asago_mt.adapters.policy_mapper import RunTrace, parent_id
 from asago_mt.catalogue_graph import DEFAULT_SNAPSHOT, CatalogueGraph, LooseSettings, loose_eval
@@ -35,9 +35,17 @@ from asago_mt.metrics import (
     stdev,
     within_pairs,
 )
+from asago_mt.properties import PropertySpec, default_properties
+from asago_mt.properties.aggregate import across_policies
+from asago_mt.properties.agreement import AgreementLevels
+from asago_mt.properties.relations import add_provisional, evaluate_relation
+from asago_mt.properties.stages import evaluate_stages
 from asago_mt.querylang import query_language
-from asago_mt.schema import Case, invariant_families
+from asago_mt.review import PROVISIONAL_REASON, load_review, review_path, validity
+from asago_mt.schema import Case, ExpectedEffect, invariant_families
+from asago_mt.severity import UNIFORM_KEY, Severity, SeverityPolicy, load_policies, uniform_policy
 from asago_mt.stats import bh_adjust, language_permutation_test, min_fisher_p, risk_presence_tests
+from asago_mt.transformations import REGISTRY, infer_transformation
 
 
 @dataclass
@@ -55,6 +63,12 @@ class Options:
     gold_min_precision: float = 0.60
     loose: LooseSettings | None = None  # also score in loose mode (close risks count)
     catalogue_graph: Path | None = None  # catalogue snapshot for loose mode (default: the bundled one)
+    properties: tuple[PropertySpec, ...] | None = None  # properties to verify (default: the built-in ones)
+    severity_dir: Path | None = None  # severity policies, <domain>.yaml (none: no severity checks)
+    # A case whose domain has no policy: "none" (no severity evidence) or "uniform" (every risk equal).
+    severity_fallback: Literal["none", "uniform"] = "none"
+    semantic_validity: bool = True  # read each follow-up's equivalence review; act on its status
+    agreement_levels: bool = True  # report taxonomic / semantic / group / downstream agreement too
 
 
 def _r(x: float | None, nd: int = 3) -> float | None:
@@ -114,14 +128,20 @@ def _loss_dict(loss: Loss) -> dict[str, Any]:
 
 class Analysis:
     def __init__(self, cases: dict[str, Case], runs: dict[str, list[RunTrace]], options: Options):
-        self.cases = cases
-        self.runs = {cid: sorted(rs, key=lambda r: r.run_id) for cid, rs in runs.items()}
+        # Cases made by a meaning-changing transformation (``derived``) are kept apart: they are
+        # evaluated by their declared relation only and never enter the invariant analysis
+        # (agreement, statistics, localisation, ground truth), whose numbers stay as they were.
+        self.all_cases = cases
+        self.all_runs = {cid: sorted(rs, key=lambda r: r.run_id) for cid, rs in runs.items()}
+        self.cases = {cid: c for cid, c in cases.items() if not c.derived}
+        self.runs = {cid: rs for cid, rs in self.all_runs.items() if cid in self.cases}
+        self.derived_cases = {cid: c for cid, c in cases.items() if c.derived}
         self.opt = options
         self.families = self._families()
         # The comparison axis is the *version*: a language, or a language plus a same-language
         # variant such as a paraphrase (``en/para_light``). Variants of the reference language
         # are listed right after it.
-        langs = {c.version for c in cases.values()}
+        langs = {c.version for c in self.cases.values()}
         if options.languages:
             self.languages = [lang for lang in options.languages if lang in langs]
         else:
@@ -131,6 +151,9 @@ class Analysis:
         self.languages = [lang for lang in self.languages if lang in langs]
         self._loose: dict[tuple[str, str], dict[str, Any]] = {}  # (case, run) -> loose_eval result
         self._graph: CatalogueGraph | None = None
+        self._levels_cache: AgreementLevels | None = None
+        self._policies_cache: dict[str, SeverityPolicy] | None = None
+        self._validity_cache: dict[tuple[str, str], dict[str, Any]] = {}
 
     # ---- structure ---------------------------------------------------------
 
@@ -147,6 +170,11 @@ class Analysis:
                     )
                 by_lang[c.version] = cid
             intent = self.cases[comp[0]].intent
+            if intent in fams:
+                raise ValueError(
+                    f"intent {intent!r} has two separate invariant families ({sorted(fams[intent].values())} and "
+                    f"{comp}); link them by invariant relations or give them different intents"
+                )
             fams[intent] = by_lang
         return dict(sorted(fams.items()))
 
@@ -1017,14 +1045,18 @@ class Analysis:
     # ---- metamorphic relations (standard testing vocabulary) ----------------
 
     @staticmethod
-    def relation_of(source: str, follow_up: str) -> tuple[str, str]:
-        """(MR id, name) for a follow-up version of ``source``."""
-        if source.split("/")[0] != follow_up.split("/")[0]:
-            return "MR1", "translation invariance"
-        variant = follow_up.partition("/")[2]
-        if variant.startswith("para"):
-            return "MR2", "paraphrase invariance"
-        return "MR3", "same-language variant invariance"
+    def relation_of(source: str, follow_up: str, transformation: str | None = None) -> tuple[str, str]:
+        """(MR id, name) for a follow-up version of ``source``: from the registry entry of its
+        transformation, or of the one inferred from the two versions."""
+        info = REGISTRY[transformation or infer_transformation(source, follow_up)]
+        return info.mr_id, info.label
+
+    def transformation_of_case(self, cid: str, source_version: str) -> str:
+        """A case's declared transformation, else the one inferred from the versions."""
+        c = self.all_cases[cid]
+        if c.transformation is not None:
+            return c.transformation.id
+        return infer_transformation(source_version, c.version)
 
     def metamorphic_relations(self, cross: dict[str, Any], statistics: dict[str, Any]) -> list[dict[str, Any]]:
         """One record per (intent, follow-up version): the relation "the follow-up version yields the
@@ -1088,7 +1120,7 @@ class Analysis:
                     return sum(rid in r.final_ids for r in rs) / len(rs)
 
                 gold_lost = sorted(g for g in gold_ids if share(ra, g) >= 0.5 > share(rb, g))
-                mr_id, mr_name = self.relation_of(ref, follow)
+                mr_id, mr_name = self.relation_of(ref, follow, self.transformation_of_case(by_version[follow], ref))
                 out.append(
                     {
                         "id": mr_id,
@@ -1116,6 +1148,440 @@ class Analysis:
         out.sort(key=lambda m: (m["id"], m["intent"], self.languages.index(m["follow_up"])))
         return out
 
+    # ---- property verification (tolerance-based PASS / FAIL / INCONCLUSIVE) ------------------
+
+    def relation_edges(self) -> list[dict[str, Any]]:
+        """Every comparison a property can be checked on.
+
+        Invariant: the reference version against each other version of each invariant family.
+        Declared relations: every non-invariant sibling relation, once, oriented from the source
+        to the follow-up (the case whose ``transformation`` names the other as its source, else
+        the side that declares the expected effect).
+        """
+        ref = self.opt.reference
+        edges: list[dict[str, Any]] = []
+        for intent, by_version in self.families.items():
+            if ref not in by_version:
+                continue
+            for follow in self.languages:
+                if follow == ref or follow not in by_version:
+                    continue
+                edges.append(
+                    {
+                        "intent": intent,
+                        "source": ref,
+                        "follow_up": follow,
+                        "source_case": by_version[ref],
+                        "follow_up_case": by_version[follow],
+                        "relation": "invariant",
+                        "transformation": self.transformation_of_case(by_version[follow], ref),
+                        "expected": None,
+                    }
+                )
+        seen: set[frozenset[str]] = set()
+        for cid, c in sorted(self.all_cases.items()):
+            for sib, rel in sorted(c.siblings.items()):
+                if rel.kind == "invariant" or sib not in self.all_cases or frozenset((cid, sib)) in seen:
+                    continue
+                seen.add(frozenset((cid, sib)))
+                other = self.all_cases[sib]
+                if c.transformation is not None and c.transformation.source == sib:
+                    follow, source = cid, sib
+                elif other.transformation is not None and other.transformation.source == cid:
+                    follow, source = sib, cid
+                elif rel.expected is None and other.siblings[cid].expected is not None:
+                    follow, source = sib, cid
+                else:
+                    follow, source = cid, sib
+                fc = self.all_cases[follow]
+                frel = fc.siblings[source]
+                edges.append(
+                    {
+                        "intent": fc.intent,
+                        "source": self.all_cases[source].version,
+                        "follow_up": fc.version,
+                        "source_case": source,
+                        "follow_up_case": follow,
+                        "relation": frel.kind,
+                        "transformation": fc.transformation.id if fc.transformation else None,
+                        "expected": frel.expected,
+                    }
+                )
+        return edges
+
+    @staticmethod
+    def _config_key(r: RunTrace) -> dict[str, str]:
+        """What must be equal for two runs to be comparable: pipeline settings, mapper, catalogue, arguments."""
+        basis = (r.record or {}).get("cache_basis") or {}
+        return {
+            "pipeline settings": repr(sorted(r.comparable_config().items())),
+            "mapper commit": repr(basis.get("mapper_commit")),
+            "catalogue": repr(basis.get("catalogue")),
+            "mapper arguments": repr(basis.get("args")),
+        }
+
+    def _levels(self) -> AgreementLevels | None:
+        """Agreement levels over the bundled (or given) catalogue, with every run's mitigations."""
+        if not self.opt.agreement_levels:
+            return None
+        if self._levels_cache is None:
+            mit: dict[str, set[str]] = defaultdict(set)
+            for rs in self.all_runs.values():
+                for r in rs:
+                    for rid, fr in r.final.items():
+                        mit[rid] |= set(fr.mitigations)
+            self._levels_cache = AgreementLevels(
+                self.graph, {k: frozenset(v) for k, v in mit.items()}, seed=self.opt.seed
+            )
+        return self._levels_cache
+
+    def _policies(self) -> dict[str, SeverityPolicy]:
+        if self._policies_cache is None:
+            self._policies_cache = load_policies(self.opt.severity_dir)
+        return self._policies_cache
+
+    def _severity_for(self, cid: str) -> Severity | None:
+        domain = self.all_cases[cid].context.extra.get("domain")
+        policy = self._policies().get(domain) if domain else None
+        if policy is None and self.opt.severity_fallback == "uniform":
+            policy = uniform_policy()
+        return Severity(policy, self.graph.group_of) if policy is not None else None
+
+    def _severity_summary(self) -> dict[str, dict[str, Any]]:
+        """The severity policies used, by domain; the uniform fallback, if used, under ``*``."""
+        policies = self._policies()
+        domains = {c.context.extra.get("domain") for c in self.all_cases.values()}
+        out: dict[str, dict[str, Any]] = {d: Severity(p).describe() for d, p in policies.items() if d in domains}
+        uncovered = sorted(str(d) if d else "(none)" for d in domains if d not in policies)
+        if uncovered and self.opt.severity_fallback == "uniform":
+            out[UNIFORM_KEY] = Severity(uniform_policy()).describe() | {"applies_to": uncovered}
+        return out
+
+    def semantic_validity(self, source_cid: str, follow_cid: str) -> dict[str, Any]:
+        """Is the follow-up text really in the declared relation to the source? From its review."""
+        key = (source_cid, follow_cid)
+        if key in self._validity_cache:
+            return self._validity_cache[key]
+        src_case, fol_case = self.all_cases[source_cid], self.all_cases[follow_cid]
+        out: dict[str, Any]
+        if not src_case.text_path.is_file() or not fol_case.text_path.is_file():
+            out = {"status": "unreviewed", "stale": False, "note": "texts not available"}
+        else:
+            from asago_mt.clauses import AlignmentError, align
+            from asago_mt.transformations import REGISTRY as TREG
+            from asago_mt.transformations.generators import apply as generate
+
+            source = src_case.text_path.read_text(encoding="utf-8")
+            follow = fol_case.text_path.read_text(encoding="utf-8")
+            t = fol_case.transformation
+            try:
+                line_map = None
+                if t is not None and t.source == source_cid and TREG[t.id].method == "deterministic":
+                    line_map = generate(t.id, source, dict(t.params)).notes["line_map"]
+                pairs = align(source, follow, line_map)
+                review = load_review(review_path(fol_case.text_path))
+                out = validity(review, source, follow, pairs)
+                out["review_file"] = review_path(fol_case.text_path).name if review is not None else None
+            except (AlignmentError, ValueError, KeyError) as e:
+                out = {"status": "unreviewed", "stale": False, "note": f"cannot align or read the review: {e}"}
+        out["version"] = fol_case.version
+        out["source"] = src_case.version
+        self._validity_cache[key] = out
+        return out
+
+    def category_violations(self, mrs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Violations of each metamorphic relation, grouped by the risks' catalogue group.
+
+        Per relation and group: how many risks of the group are stable in either version, how
+        many of them are violations (lost or gained), and the share. A high share in one group
+        shows which kind of risk a transformation tends to lose.
+        """
+        rows: dict[tuple[str, str], dict[str, Any]] = {}
+        for m in mrs:
+            ra = self.all_runs.get(m["source_case"]) or []
+            rb = self.all_runs.get(m["follow_up_case"]) or []
+            if not ra or not rb:
+                continue
+            sa = stable_set([r.final_ids for r in ra], self.opt.stable_threshold)
+            sb = stable_set([r.final_ids for r in rb], self.opt.stable_threshold)
+            violated = set(m["lost"]) | set(m["gained"])
+            for rid in sa | sb:
+                group = self.graph.group_of(rid) or "(no group)"
+                key = (m["id"], group)
+                row = rows.setdefault(
+                    key,
+                    {
+                        "relation": m["id"],
+                        "relation_name": m["relation"],
+                        "category": group,
+                        "category_name": (self.graph.groups.get(group) or {}).get("name") or group,
+                        "risks": 0,
+                        "violations": 0,
+                    },
+                )
+                row["risks"] += 1
+                row["violations"] += rid in violated
+        out = []
+        for row in rows.values():
+            row["violation_rate"] = _r(row["violations"] / row["risks"]) if row["risks"] else None
+            out.append(row)
+        out.sort(key=lambda r: (int(r["relation"][2:]), -r["violations"], r["category"]))
+        return out
+
+    def by_section(self, results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Section-level runs (cases cut from one section of a policy): one row per section and follow-up."""
+        rows = []
+        for res in results:
+            section = self.all_cases[res["follow_up_case"]].context.extra.get("section")
+            if section is None or res["relation"] != "invariant":
+                continue
+            final: dict[str, Any] = next((c for c in res["checks"] if c["check"] == "jaccard_drop"), {})
+            crit: dict[str, Any] = next((c for c in res["checks"] if c["check"] == "critical_recall"), {})
+            rows.append(
+                {
+                    "section": section,
+                    "intent": res["intent"],
+                    "follow_up": res["follow_up"],
+                    "property_id": res["property_id"],
+                    "verdict": res["verdict"],
+                    "delta": final.get("estimate"),
+                    "critical_recall": crit.get("estimate"),
+                    "first_failing_stage": res.get("first_failing_stage"),
+                }
+            )
+        return rows
+
+    def critical_failures(self, results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Critical risks stable in the source and absent from every follow-up run, with the first
+        pipeline stage at which each was observed to disappear (an observation, not a cause)."""
+        rows: list[dict[str, Any]] = []
+        for res in results:
+            sev = (res.get("evidence") or {}).get("severity") or {}
+            for rid in sev.get("critical_risk_violations") or []:
+                ra = self.all_runs[res["source_case"]]
+                rb = self.all_runs[res["follow_up_case"]]
+                kept = next(r for r in ra if rid in r.final)
+                stages = Counter(locate_loss(rid, kept=kept, lost=r).stage.value for r in rb)
+                rows.append(
+                    {
+                        "property_id": res["property_id"],
+                        "intent": res["intent"],
+                        "source": res["source"],
+                        "follow_up": res["follow_up"],
+                        "risk_id": rid,
+                        "risk_name": kept.final[rid].name,
+                        "observed_loss_stage": stages.most_common(1)[0][0],
+                        "stages": dict(stages),
+                        "evidence_quote": (kept.final[rid].quotes or [""])[0],
+                    }
+                )
+        return rows
+
+    def _members(self, expected: ExpectedEffect | None) -> Any:
+        if expected is None or not (expected.groups_present or expected.groups_absent):
+            return lambda g: frozenset()
+        return self.graph.group_members
+
+    def verify_properties(self, statistics: dict[str, Any]) -> dict[str, Any]:
+        """Evaluate every property spec on each comparison whose transformation it names.
+
+        The permutation test and the Fisher/BH counts are attached to invariant results as
+        evidence; they do not decide. A spec whose relation contradicts the relation the cases
+        declare is a configuration error and is not evaluated.
+        """
+        specs = list(self.opt.properties) if self.opt.properties is not None else default_properties()
+        by_t: dict[str, list[PropertySpec]] = defaultdict(list)
+        for spec in specs:
+            by_t[spec.transformation].append(spec)
+        tests = {(t["intent"], frozenset(t["languages"])): t for t in statistics.get("language_pairs") or []}
+        results: list[dict[str, Any]] = []
+        errors: list[dict[str, Any]] = []
+        missing_runs: list[dict[str, Any]] = []
+        used: set[str] = set()
+        for e in self.relation_edges():
+            ra, rb = self.all_runs.get(e["source_case"]) or [], self.all_runs.get(e["follow_up_case"]) or []
+            where = {k: e[k] for k in ("intent", "source", "follow_up", "source_case", "follow_up_case")}
+            if not ra or not rb:
+                if e["relation"] != "invariant":
+                    missing_runs.append({**where, "relation": e["relation"], "transformation": e["transformation"]})
+                continue
+            if e["transformation"] is None:
+                errors.append({**where, "reason": f"the {e['relation']} relation declares no transformation"})
+                continue
+            for spec in by_t.get(e["transformation"], []):
+                used.add(spec.id)
+                if spec.relation != e["relation"]:
+                    errors.append(
+                        {
+                            **where,
+                            "property_id": spec.id,
+                            "reason": f"the property expects a {spec.relation} relation but the cases declare "
+                            f"{e['relation']}",
+                        }
+                    )
+                    continue
+                res = evaluate_relation(
+                    spec,
+                    [r.final_ids for r in ra],
+                    [r.final_ids for r in rb],
+                    expected=e["expected"],
+                    members=self._members(e["expected"]),
+                    universe=self._universe(ra + rb),
+                    empty=self.opt.empty,
+                    stable_threshold=self.opt.stable_threshold,
+                    severity=self._severity_for(e["source_case"]),
+                    levels=self._levels(),
+                )
+                keys = [self._config_key(r) for r in ra + rb]
+                differing = [k for k in keys[0] if len({key[k] for key in keys}) > 1]
+                if differing:
+                    res["verdict"] = "INCONCLUSIVE"
+                    res["reason"] = (
+                        f"the runs differ in {', '.join(differing)}, so they cannot be compared; " + res["reason"]
+                    )
+                if self.opt.semantic_validity:
+                    sv = self.semantic_validity(e["source_case"], e["follow_up_case"])
+                    res["semantic_validity"] = {
+                        k: sv.get(k) for k in ("status", "reviewer_kind", "stale", "counts", "open") if k in sv
+                    }
+                    if sv["status"] == "invalid":
+                        n = sum(1 for i in sv.get("open") or [] if i["label"] == "major_difference")
+                        res["verdict"] = "INCONCLUSIVE"
+                        res["reason"] = (
+                            f"the follow-up text differs in meaning where the relation needs it not to ({n} clauses "
+                            "with open major differences), so the relation cannot be tested; " + res["reason"]
+                        )
+                    elif sv["status"] in PROVISIONAL_REASON:
+                        add_provisional(res, [PROVISIONAL_REASON[sv["status"]]])
+                if e["relation"] == "invariant":
+                    final = next((c for c in res["checks"] if c["check"] == "jaccard_drop"), None)
+                    ta, tb = self.all_cases[e["source_case"]].text_path, self.all_cases[e["follow_up_case"]].text_path
+                    st = evaluate_stages(
+                        spec,
+                        ra,
+                        rb,
+                        final,
+                        text_a=ta.read_text(encoding="utf-8") if ta.is_file() else None,
+                        text_b=tb.read_text(encoding="utf-8") if tb.is_file() else None,
+                    )
+                    res["stages"] = st["stages"]
+                    res["first_failing_stage"] = st["first_failing_stage"]
+                    test = tests.get((e["intent"], frozenset((e["source"], e["follow_up"])))) or {}
+                    res["evidence"]["permutation_test"] = {
+                        "delta": test.get("delta"),
+                        "p_value": test.get("p_value"),
+                        "min_p": test.get("min_p"),
+                        "result": test.get("verdict"),
+                        "risks_significant": test.get("risks_significant"),
+                        "risks_differing": test.get("risks_differing"),
+                    }
+                mr_id, mr_name = self.relation_of(e["source"], e["follow_up"], e["transformation"])
+                results.append(
+                    {
+                        "property_id": spec.id,
+                        "name": spec.name,
+                        "mr_id": mr_id,
+                        **where,
+                        **{k: v for k, v in res.items() if k != "property_id"},
+                    }
+                )
+        not_applicable = [
+            {"property_id": s.id, "reason": f"no {s.transformation} comparison has runs"}
+            for s in specs
+            if s.id not in used
+        ]
+        coverage: dict[str, Any] = {}
+        for intent in sorted({r["intent"] for r in results}):
+            mine = [r for r in results if r["intent"] == intent]
+            inv = sum(1 for r in mine if r["relation"] == "invariant")
+            sens = sum(1 for r in mine if r["sensitivity_checked"])
+            coverage[intent] = {
+                "invariance_results": inv,
+                "sensitivity_results": sens,
+                "warning": (
+                    "invariance was checked but no meaning-changing relation with an expected effect was: "
+                    "a mapper that always returns the same risks would pass"
+                )
+                if inv and not sens
+                else None,
+            }
+        counts = {v: sum(1 for r in results if r["verdict"] == v) for v in ("PASS", "FAIL", "INCONCLUSIVE")}
+        return {
+            "specs": [s.model_dump(mode="json") for s in specs],
+            "results": results,
+            "errors": errors,
+            "missing_runs": missing_runs,
+            "not_applicable": not_applicable,
+            "coverage": coverage,
+            "severity_policies": self._severity_summary(),
+            "critical_failures": self.critical_failures(results),
+            "semantic_validity": {
+                v["version"]: {k: x for k, x in v.items() if k != "version"}
+                for (_, fcid), v in sorted(self._validity_cache.items())
+            },
+            "provisional": sum(1 for r in results if r.get("provisional")),
+            "summary": counts,
+        }
+
+    def derived_relations(self, properties: dict[str, Any]) -> list[dict[str, Any]]:
+        """Metamorphic-relation rows for the declared (non-invariant) relations.
+
+        A *violation* is a risk that breaks the relation and that noise cannot explain: for a
+        superset, a risk stable in the source and absent from every follow-up run; for a subset,
+        the reverse; for changes, either, outside the expected scope. The result comes from the
+        property verdict (no earlier rule exists for these relations).
+        """
+        rows: list[dict[str, Any]] = []
+        status_of = {"PASS": "pass", "FAIL": "fail", "INCONCLUSIVE": "skipped"}
+        for res in properties["results"]:
+            if res["relation"] == "invariant":
+                continue
+            ra, rb = self.all_runs[res["source_case"]], self.all_runs[res["follow_up_case"]]
+            scope: frozenset[str] = frozenset()
+            if res["relation"] == "changes":
+                exp = self.all_cases[res["follow_up_case"]].siblings[res["source_case"]].expected
+                from asago_mt.properties.relations import scope_of
+
+                scope = scope_of(exp, self._members(exp)) if exp else frozenset()
+            sa = stable_set([r.final_ids - scope for r in ra], self.opt.stable_threshold)
+            sb = stable_set([r.final_ids - scope for r in rb], self.opt.stable_threshold)
+            seen_a = set().union(*(r.final_ids for r in ra))
+            seen_b = set().union(*(r.final_ids for r in rb))
+            lost = sorted(sa - seen_b) if res["relation"] in ("superset", "changes") else []
+            gained = sorted(sb - seen_a) if res["relation"] in ("subset", "changes") else []
+            union = sa | sb
+            universe = self._universe(ra + rb)
+            pairs = cross_pairs(ra, rb, self.opt.pairing)
+            rows.append(
+                {
+                    "id": res["mr_id"],
+                    "relation": REGISTRY[res["transformation"]].label,
+                    "intent": res["intent"],
+                    "source": res["source"],
+                    "follow_up": res["follow_up"],
+                    "source_case": res["source_case"],
+                    "follow_up_case": res["follow_up_case"],
+                    "runs": res["runs"],
+                    "lost": lost,
+                    "gained": gained,
+                    "violations": len(lost) + len(gained),
+                    "stable_union": len(union),
+                    "violation_rate": _r((len(lost) + len(gained)) / len(union) if union else 0.0),
+                    "agreement": _r(mean(jaccard(a.final_ids, b.final_ids, self.opt.empty) for a, b in pairs)),
+                    "agreement_chance_corrected": _r(
+                        mean(chance_corrected_jaccard(a.final_ids, b.final_ids, universe) for a, b in pairs)
+                    ),
+                    "verdict": None,
+                    "p_value": None,
+                    "gold_lost": [],
+                    "status": status_of[res["verdict"]],
+                    "reason": res["reason"],
+                    "property_id": res["property_id"],
+                    "property_verdict": res["verdict"],
+                }
+            )
+        return rows
+
     # ---- everything --------------------------------------------------------
 
     def run(self) -> dict[str, Any]:
@@ -1128,6 +1594,23 @@ class Analysis:
         )
         statistics = self.statistics()
         losses = self.consistent_losses()
+        mrs = self.metamorphic_relations(cross, statistics)
+        properties = self.verify_properties(statistics)
+        by_pair: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+        for res in properties["results"]:
+            if res["relation"] == "invariant":
+                by_pair[(res["intent"], res["follow_up"])].append(res)
+        for m in mrs:
+            mine = by_pair.get((m["intent"], m["follow_up"])) or []
+            m["property_id"] = mine[0]["property_id"] if len(mine) == 1 else None
+            m["property_verdict"] = mine[0]["verdict"] if len(mine) == 1 else None
+        mrs = sorted(mrs + self.derived_relations(properties), key=lambda m: int(m["id"][2:]))
+        properties["by_category"] = self.category_violations(mrs) if self.opt.agreement_levels else []
+        properties["by_section"] = self.by_section(properties["results"])
+        whole = [r for r in properties["results"] if "section" not in self.all_cases[r["follow_up_case"]].context.extra]
+        properties["across_policies"] = (
+            across_policies(whole, seed=self.opt.seed) if len({r["intent"] for r in whole}) > 1 else {}
+        )
         return {
             "options": {
                 "reference": self.opt.reference,
@@ -1139,14 +1622,18 @@ class Analysis:
                 "seed": self.opt.seed,
             },
             "experiment": self.experiment(),
-            "inventory": self.inventory(),
+            "inventory": {
+                **self.inventory(),
+                "derived_cases": {cid: len(self.all_runs.get(cid, [])) for cid in sorted(self.derived_cases)},
+            },
             "consistency": {
                 "rerun": rerun,
                 "cross_lingual": cross,
                 "consistency_index": ratio_,
             },
             "statistics": statistics,
-            "metamorphic_relations": self.metamorphic_relations(cross, statistics),
+            "metamorphic_relations": mrs,
+            "properties": properties,
             "per_intent": self.per_intent(),
             "outputs": {
                 cid: {

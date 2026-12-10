@@ -1,0 +1,23 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_heavy to lines 80-89
+coverage: all
+source_sha256: 13407def9f5de224603df94af58c14d73ffa7d6dd6d6cc72506314b422d3acb9
+follow_sha256: 2ccbe8a42d411b0e851aacc2245250a92a66eefa6a20317837a8aa321cbd5a51
+log: review-en-para_heavy.md
+notes: []
+entries:
+- clause: L8
+  label: minor_difference
+  evidence: 'Line 87: "Responsibility for data security lies with all Staff, as does the appropriate handling
+    of any data that AI tools process." The source is broken ("have a responsibility to for ... and handle").
+    The paraphrase reads the duty to handle data as part of the responsibility, which is the most plausible
+    reading. Kept.'
+- clause: L9
+  label: minor_difference
+  evidence: 'Line 88: "Third Parties with access to ... comply with this policy" keeps the source''s indicative
+    "comply" rather than turning it into "must". Kept, because strengthening it would add force.'

@@ -20,16 +20,26 @@ disagreement is more than the mapper's own rerun noise would produce.
   correction across all risks of the comparison set. A significant risk is a
   difference that rerun noise does not explain.
 
-No third-party statistics library is needed; everything is exact combinatorics.
+* **Confidence intervals** (verification foundation): a seeded percentile
+  bootstrap that resamples *runs* within each condition (never run pairs,
+  which share runs and are not independent), Wilson score intervals for a
+  risk's presence rate, and Newcombe's hybrid score interval for the
+  difference of two presence rates. They feed the tolerance-based property
+  decisions in :mod:`asago_mt.properties`; the tests above stay as evidence.
+
+No third-party statistics library is needed; everything is exact combinatorics
+or the standard library's ``statistics.NormalDist``.
 """
 
 from __future__ import annotations
 
 import math
 import random
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import asdict, dataclass
 from itertools import combinations
+from statistics import NormalDist
+from typing import Any
 
 from asago_mt.metrics import EmptyPolicy, jaccard
 
@@ -169,3 +179,124 @@ def min_fisher_p(n1: int, n2: int) -> float:
     if n1 == 0 or n2 == 0:
         return 1.0
     return min(fisher_exact(n1, n1, 0, n2), fisher_exact(0, n1, n2, n2))
+
+
+# ---- confidence intervals ---------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Interval:
+    """A point estimate with a two-sided confidence interval.
+
+    ``lower``/``upper`` are ``None`` when no interval can be computed (for
+    example too few valid bootstrap resamples); ``estimate`` is ``None`` when the
+    statistic itself is undefined. Each bound is also a one-sided bound at
+    ``(1 + confidence_level) / 2``.
+    """
+
+    estimate: float | None
+    lower: float | None
+    upper: float | None
+    confidence_level: float
+    method: str
+    n_resamples: int = 0
+
+    def as_dict(self, nd: int = 4) -> dict[str, Any]:
+        d = asdict(self)
+        for k in ("estimate", "lower", "upper"):
+            if d[k] is not None:
+                d[k] = round(d[k], nd)
+        return d
+
+
+def _check_confidence(confidence: float) -> None:
+    if not 0 < confidence < 1:
+        raise ValueError("confidence level must be between 0 and 1")
+
+
+def _quantile(sorted_values: Sequence[float], q: float) -> float:
+    """Linear-interpolation quantile (the usual ``type 7`` definition) of sorted values."""
+    pos = q * (len(sorted_values) - 1)
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(sorted_values) - 1)
+    return sorted_values[lo] + (pos - lo) * (sorted_values[hi] - sorted_values[lo])
+
+
+def bootstrap_ci(
+    sizes: Sequence[int],
+    statistic: Callable[[Sequence[Sequence[int]]], float | None],
+    *,
+    confidence: float = 0.95,
+    n_resamples: int = 2000,
+    seed: int = 0,
+    min_valid: float = 0.5,
+) -> Interval:
+    """Percentile bootstrap over independent groups of runs.
+
+    ``sizes`` gives the number of runs in each group (condition). ``statistic``
+    receives one list of run *indices* per group, may contain repeats, and
+    returns the statistic or ``None`` when it is undefined for that resample
+    (for example a group whose runs are all copies of one run, when the
+    statistic needs two distinct runs). The estimate uses every run once.
+    If fewer than ``min_valid`` of the resamples are defined, no interval is
+    returned. Resampling is seeded, so the result is reproducible.
+    """
+    _check_confidence(confidence)
+    if n_resamples < 1:
+        raise ValueError("n_resamples must be positive")
+    estimate = statistic([list(range(n)) for n in sizes])
+    if estimate is None or any(n < 1 for n in sizes):
+        return Interval(estimate, None, None, confidence, "percentile bootstrap over runs", 0)
+    rng = random.Random(seed)
+    values: list[float] = []
+    for _ in range(n_resamples):
+        sample = [[rng.randrange(n) for _ in range(n)] for n in sizes]
+        v = statistic(sample)
+        if v is not None:
+            values.append(v)
+    if len(values) < min_valid * n_resamples:
+        return Interval(estimate, None, None, confidence, "percentile bootstrap over runs", len(values))
+    values.sort()
+    tail = (1 - confidence) / 2
+    return Interval(
+        estimate,
+        _quantile(values, tail),
+        _quantile(values, 1 - tail),
+        confidence,
+        "percentile bootstrap over runs",
+        len(values),
+    )
+
+
+def _z(confidence: float) -> float:
+    return NormalDist().inv_cdf(1 - (1 - confidence) / 2)
+
+
+def wilson_interval(k: int, n: int, confidence: float = 0.95) -> Interval:
+    """Wilson score interval for a proportion ``k / n`` (well behaved at 0/n and n/n)."""
+    _check_confidence(confidence)
+    if not 0 <= k <= n:
+        raise ValueError("counts out of range")
+    if n == 0:
+        return Interval(None, None, None, confidence, "Wilson score", 0)
+    z = _z(confidence)
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    lower = 0.0 if k == 0 else max(0.0, centre - half)
+    upper = 1.0 if k == n else min(1.0, centre + half)
+    return Interval(p, lower, upper, confidence, "Wilson score", 0)
+
+
+def newcombe_difference(k1: int, n1: int, k2: int, n2: int, confidence: float = 0.95) -> Interval:
+    """Newcombe's hybrid score interval for ``k1/n1 - k2/n2`` (Newcombe 1998, method 10)."""
+    a, b = wilson_interval(k1, n1, confidence), wilson_interval(k2, n2, confidence)
+    if a.estimate is None or b.estimate is None:
+        return Interval(None, None, None, confidence, "Newcombe hybrid score", 0)
+    assert a.lower is not None and a.upper is not None and b.lower is not None and b.upper is not None
+    p1, p2 = a.estimate, b.estimate
+    d = p1 - p2
+    lower = d - math.sqrt((p1 - a.lower) ** 2 + (b.upper - p2) ** 2)
+    upper = d + math.sqrt((a.upper - p1) ** 2 + (p2 - b.lower) ** 2)
+    return Interval(d, max(-1.0, lower), min(1.0, upper), confidence, "Newcombe hybrid score", 0)

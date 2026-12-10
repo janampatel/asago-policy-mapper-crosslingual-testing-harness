@@ -1,0 +1,43 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of de to lines 211-236
+coverage: all
+source_sha256: b2c8513951e965d79448f681189fdc64fce335d8c5ce5bf8b176c206dfafc09b
+follow_sha256: 916c412a07f084b7c98fb3fad96b52885944c21022397306f300e930f8784ea4
+log: review-de.md
+notes: []
+entries:
+- clause: L10
+  label: minor_difference
+  evidence: Line 220, "correct due diligence" → "erforderliche Sorgfaltsprüfung". A slight nuance shift
+    (correct vs required). The prohibition itself is intact.
+- clause: L11
+  label: minor_difference
+  evidence: 'Lines 221, 227, 234, "DO …" → "UNBEDINGT". The English capitalised "DO" is an emphatic imperative,
+    and the German "Denken Sie UNBEDINGT daran" / "Stellen Sie UNBEDINGT sicher" matches that emphasis
+    without turning a recommendation into a new legal obligation. The bare English imperatives are directive
+    already. One small mismatch: line 234 has a lowercase "Do ensure" in English but uppercase "UNBEDINGT"
+    in German. That adds a little typographic emphasis. The meaning is unchanged, so I left it.'
+- clause: L17
+  label: minor_difference
+  evidence: 'Lines 221, 227, 234, "DO …" → "UNBEDINGT". The English capitalised "DO" is an emphatic imperative,
+    and the German "Denken Sie UNBEDINGT daran" / "Stellen Sie UNBEDINGT sicher" matches that emphasis
+    without turning a recommendation into a new legal obligation. The bare English imperatives are directive
+    already. One small mismatch: line 234 has a lowercase "Do ensure" in English but uppercase "UNBEDINGT"
+    in German. That adds a little typographic emphasis. The meaning is unchanged, so I left it.'
+- clause: L19
+  label: minor_difference
+  evidence: Line 229, "information you post" → "veröffentlichten Informationen". This echoes the "public
+    website" analogy on line 228. "Eingegebenen" would be more neutral, but the risk meaning (data exposure
+    to the provider's staff) is unchanged.
+- clause: L24
+  label: minor_difference
+  evidence: 'Lines 221, 227, 234, "DO …" → "UNBEDINGT". The English capitalised "DO" is an emphatic imperative,
+    and the German "Denken Sie UNBEDINGT daran" / "Stellen Sie UNBEDINGT sicher" matches that emphasis
+    without turning a recommendation into a new legal obligation. The bare English imperatives are directive
+    already. One small mismatch: line 234 has a lowercase "Do ensure" in English but uppercase "UNBEDINGT"
+    in German. That adds a little typographic emphasis. The meaning is unchanged, so I left it.'

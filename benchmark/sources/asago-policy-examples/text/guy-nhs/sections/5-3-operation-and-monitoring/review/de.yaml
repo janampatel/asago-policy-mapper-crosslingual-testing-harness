@@ -1,0 +1,17 @@
+# Semantic-equivalence review of de against en.
+version: de
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of de to lines 121-139
+coverage: all
+source_sha256: 620514ee0547365fac1ea5ba6558f93cb97fba22b1e76ed154aa795f84f8608d
+follow_sha256: dd4cc5c82279ce1e116769120b9b51f254f053b64aa5276d170e6a1971c2d45e
+log: review-de.md
+notes: []
+entries:
+- clause: L15
+  label: minor_difference
+  evidence: Line 135, "Robot accounts" → "Roboterkonten". A literal rendering ("Bot-Konten" would be more
+    idiomatic). It is not meaning-changing.

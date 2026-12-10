@@ -1,0 +1,17 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_heavy to lines 164-182
+coverage: all
+source_sha256: 74586c6c5367c5efc2c2c2532703f1a99590695c1fb71da2ffe12bdd6463e3de
+follow_sha256: 3c4cf01421c2f72ec548ffa30c7770866edcd61898471dd725b23f9b64f6d24b
+log: review-en-para_heavy.md
+notes: []
+entries:
+- clause: L9
+  label: minor_difference
+  evidence: 'Line 172: "Trust data must not be used by AI security tools for their machine learning models"
+    is passive but reads acceptably. Rewording it as "train on" would narrow "use".'

@@ -1,0 +1,15 @@
+case: guy-nhs-es--swap-0ecc1dfe
+intent: guy-nhs-es--swap-0ecc1dfe
+context:
+  language: es
+  extra:
+    document: guy-nhs section swap
+text: ../text/guy-nhs-es--swap-0ecc1dfe.md
+text_sha256: 693fe1914443c5dfa5c81d8e54ee23dbce0e45dc3e14fde8a474fee861f1d204
+provenance:
+  method: section swap (counterfactual)
+  target: guy-nhs-es
+  donor: guy-nhs-en
+  units: 1-scope, 5-4-information-governance-and-resilience, 5-5-information-security,
+    5-6-information-governance-and-security-incidents, 7-1-education, 7-2-other-considerations,
+    7-education-and-other-considerations, 8-do-s-and-don-ts

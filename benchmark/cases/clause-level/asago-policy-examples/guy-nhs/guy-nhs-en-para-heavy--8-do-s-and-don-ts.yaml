@@ -1,0 +1,28 @@
+# guy-nhs section 8-do-s-and-don-ts (en/para_heavy)
+case: guy-nhs-en-para-heavy--8-do-s-and-don-ts
+intent: guy-nhs#8-do-s-and-don-ts
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 8-do-s-and-don-ts
+    domain: healthcare
+variant: para_heavy
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/8-do-s-and-don-ts/en.para_heavy.md
+text_sha256: 04e90b0ffc6abc3016451ec65c0f7d9f98dddd1cfc108e980c3b055a76b91a26
+siblings:
+  guy-nhs-en--8-do-s-and-don-ts:
+    kind: invariant
+  guy-nhs-de--8-do-s-and-don-ts:
+    kind: invariant
+  guy-nhs-fr--8-do-s-and-don-ts:
+    kind: invariant
+  guy-nhs-es--8-do-s-and-don-ts:
+    kind: invariant
+  guy-nhs-en-para-light--8-do-s-and-don-ts:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_heavy.md
+  lines: 211-236
+  heading: 8 Do's and Don'ts

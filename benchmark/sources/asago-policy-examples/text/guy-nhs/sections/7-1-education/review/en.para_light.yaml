@@ -1,0 +1,13 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 194-205
+coverage: all
+source_sha256: d00426c282fc71ceb7ef5d780ca9f92f7a216be048776f51d58b167ef55e0a81
+follow_sha256: 3300171581f12bb5642887f47e8066905190719b948fe3843b2a84072c96bb95
+log: review-en-para_light.md
+notes: []
+entries: []

@@ -1,0 +1,21 @@
+# Semantic-equivalence review of es against en.
+version: es
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of es to lines 211-236
+coverage: all
+source_sha256: b2c8513951e965d79448f681189fdc64fce335d8c5ce5bf8b176c206dfafc09b
+follow_sha256: 8ec5998ace8bc332ba192d01a01c1058ba695298e7f218310e1851d0475d9347
+log: review-es.md
+notes: []
+entries:
+- clause: L19
+  label: minor_difference
+  evidence: 'Line 229: "safety requirements" -> "requisitos de seguridad". Spanish uses one word for both
+    safety and security. This is unavoidable and does not affect the meaning here.'
+- clause: L24
+  label: minor_difference
+  evidence: 'Line 234: "Sí, asegúrese" has a comma, unlike "SÍ asegúrese" on line 227. This is a style
+    inconsistency only and does not change the meaning.'

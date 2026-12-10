@@ -1,0 +1,8 @@
+# Property gate for the committed guy-nhs example with transformed versions
+# (examples/guy-nhs/report/llm-free_mapper-main_transformations/report.json; CI runs it on every PR).
+# Hard requirement: a formatting change must never change the risks.
+# Every other verdict is held by the ratchet: CI fails if a verdict gets worse than the baseline.
+require:
+  formatting_invariance: PASS
+provisional: allow
+baseline: ../../baselines/guy-nhs-properties.json

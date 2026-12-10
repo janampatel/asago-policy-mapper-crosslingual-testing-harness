@@ -1,0 +1,184 @@
+# Semantic-equivalence review of en/para_heavy against en.
+version: en/para_heavy
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: 'imported from review-en-para_heavy.md: the reviewer compared every line pair; concerns left unchanged
+  (judged meaning-preserving) are minor differences, every other clause equivalent'
+coverage: all
+source_sha256: 5fc0c72e3dd279aeed492ff18e59ec1291560cc03687512482f9f7f68868bbe0
+follow_sha256: 36f4951ba04f99f2e233cc146e662c79dd86ef02efc8917c1a54528c6a9c9b63
+log: review-en-para_heavy.md
+notes: []
+entries:
+- clause: L9
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L10
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L11
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L12
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L13
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L14
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L15
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L16
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L17
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L18
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L19
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L20
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L21
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L22
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L87
+  label: minor_difference
+  evidence: 'Line 87: "Responsibility for data security lies with all Staff, as does the appropriate handling
+    of any data that AI tools process." The source is broken ("have a responsibility to for ... and handle").
+    The paraphrase reads the duty to handle data as part of the responsibility, which is the most plausible
+    reading. Kept.'
+- clause: L88
+  label: minor_difference
+  evidence: 'Line 88: "Third Parties with access to ... comply with this policy" keeps the source''s indicative
+    "comply" rather than turning it into "must". Kept, because strengthening it would add force.'
+- clause: L110
+  label: minor_difference
+  evidence: 'Line 110 etc.: list items reordered within a line ("Robustness and Safety", "Redress and
+    Contestability"). No item is lost.'
+- clause: L118
+  label: minor_difference
+  evidence: 'Line 118: "Evaluation and AI Lifecycle" -> "The AI Lifecycle and its evaluation". The source
+    is ambiguous and the paraphrase picks one reading, but the risk content is the same.'
+- clause: L172
+  label: minor_difference
+  evidence: 'Line 172: "Trust data must not be used by AI security tools for their machine learning models"
+    is passive but reads acceptably. Rewording it as "train on" would narrow "use".'
+- clause: L199
+  label: minor_difference
+  evidence: 'Line 199: "AI tools may be used to help you" (passive for "You may use") keeps the permission
+    and its scope.'
+- clause: L202
+  label: minor_difference
+  evidence: 'Line 202: "Presenting AI-generated work as your own" for "Passing off work generated by AI":
+    this is the plain meaning of "passing off", not an addition.'
+- clause: L231
+  label: minor_difference
+  evidence: 'Line 231: "It is advisable to document and standardise" for "should be documented and standardised":
+    an equivalent recommendation.'
+- clause: L239
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L240
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L241
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L242
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L243
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L244
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L246
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L248
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L249
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L250
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L252
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L253
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L254
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L255
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L256
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L257
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L258
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L259
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L260
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'
+- clause: L261
+  label: minor_difference
+  evidence: 'Lines 9-22, 239-261 (tables): labels are reworded and column padding is collapsed. The pipes
+    per line match, and values, dates and titles are unchanged.'

@@ -1,0 +1,23 @@
+## 5.4 Gouvernance de l'information et résilience
+
+- 5.4.1 Des accords de traitement ou de partage de données (DPA) et des analyses d'impact relatives à la protection des données (DPIA) doivent être établis respectivement en ce qui concerne l'évaluation des risques et le partage de données. Cela comprend, sans s'y limiter, la documentation de la manière dont l'outil tiers obtient, traite et stocke les données, de qui y accède, quand et pourquoi. Les DPIA nécessitent la validation de la gouvernance de l'information.
+- 5.4.2 Conformité réglementaire : tout développement et toute acquisition doivent tenir compte de la confidentialité des données ; du consentement (& de l'opposition), des préoccupations en matière de surveillance [p. ex. RIPA], du partage de données, de la propriété intellectuelle ; de l'égalité d'utilisation ; du droit d'auteur ; de la FOI ; etc.
+- Capacités de responsabilité / d'audit, y compris les éléments de preuve forensiques
+- Destruction des données/demande d'accès de la personne concernée
+- Résilience
+- Outils permettant de signaler des données inexactes
+- La classification des données de l'IA doit être déterminée ainsi que leur sensibilité (p. ex. données identifiables ; anonymes ; synthétiques)
+- Le risque d'agrégation de données doit être évalué, car un outil d'IA peut permettre de mettre en œuvre cette tactique beaucoup plus facilement qu'avec les méthodes traditionnelles.
+- 5.4.3 Les données marquées comme sensibles/hautement sensibles ou restreintes ne doivent pas être utilisées dans des solutions d'IA, sauf en cas de propriété exclusive du Trust et de couverture par des clauses contractuelles appropriées. La traçabilité des données doit être assurée. Les exceptions doivent être validées par l'IG, l'IS et l'IAO.
+- 5.4.4 Garantir la transparence concernant la collecte et le traitement des données, y compris l'annotation, l'étiquetage, le nettoyage, l'enrichissement et l'agrégation.
+- 5.4.5 Pour les ensembles de données existants destinés à entraîner le système d'IA, les collègues doivent évaluer la quantité et l'adéquation des données disponibles dont le système aura besoin.
+- 5.4.6 Concernant les grands modèles de langage (LLM)
+- Lors de l'inscription à un LLM pour un usage personnel, le personnel ne doit pas utiliser son adresse électronique professionnelle (@gstt.nhs.uk ou @nhs.net). Toute exception à cette règle ne peut être faite qu'après l'approbation de la DPIA, et pour un cas d'utilisation défini tel que convenu et documenté dans la DPIA
+- Les LLM sont entraînés sur des ensembles massifs de données textuelles et de code, et sont encore en cours de développement. Ils peuvent parfois générer des informations incorrectes ou trompeuses pouvant sembler correctes.
+- Les LLM ne devraient être utilisés que pour des tâches adaptées à leurs capacités.
+- Les LLM ne devraient pas être utilisés pour établir des diagnostics médicaux ou fournir des conseils médicaux s'ils ne sont pas approuvés pour une utilisation en tant que dispositif médical.
+- Les LLM devraient être utilisés conjointement avec d'autres sources d'information, telles que les manuels médicaux et les recommandations cliniques.
+- Les LLM devraient être utilisés avec prudence, et leurs résultats devraient toujours être vérifiés par une intervention humaine.
+- Le LLM lui-même peut stocker et utiliser les informations qui y sont saisies de manière non sécurisée ou dans un pays où la législation sur la protection des données n'est pas alignée sur le UK GDPR, ce qui pourrait exposer GSTT à un risque de non-conformité à la législation sur la protection des données ou aux cadres de partage de valeur du NHS. Un examen attentif doit être exercé à cet égard.
+- En aucun cas des informations personnelles identifiables ou sensibles pour l'activité ne devraient être saisies dans le LLM. Seules les informations déjà accessibles au public devraient être utilisées. À moins que l'accès aux données et leur partage puissent être restreints de manière appropriée.
+- 5.4.7 Se référer aux politiques de gouvernance de l'information pour de plus amples informations sur l'ensemble des notions plus larges de gouvernance de l'information.

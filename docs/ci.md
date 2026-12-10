@@ -43,6 +43,35 @@ It also fails when a baseline case has no runs. It reports, without failing:
 
 `--warn-only` reports without failing.
 
+## The property gate
+
+The regression gate above asks whether a new mapper got *worse than a stored baseline*. The
+**property gate** (`asago-mt gate-property`) asks whether it satisfies the *declared behavioural
+properties*. A mapper can pass one and fail the other, so they are separate commands
+(`asago-mt gate-regression` is the regression gate under its explicit name).
+
+A gate file (`benchmark/gates/*.yaml`) lists hard requirements per property (`PASS`, or `not-FAIL`;
+`"*"` matches every property), whether a provisional verdict may meet them, and optionally a
+**verdict baseline** for a ratchet: the gate fails when any (property, policy, follow-up) verdict
+gets worse than in the baseline (PASS → INCONCLUSIVE → FAIL), and lists improvements so the
+baseline can be refreshed with `--write-baseline`. It writes Markdown and JUnit.
+
+| Where | Gate file | Fails the job? |
+|---|---|---|
+| `ci.yml`, every PR | `benchmark/gates/guy-nhs.yaml` on the committed guy-nhs example with transformed versions: formatting invariance must PASS; no verdict may be worse than `baselines/guy-nhs-properties.json` | yes |
+| `upstream-eval.yml`, scheduled | `benchmark/gates/upstream-eval.yaml`: lists every comparison, flags FAILs | no (informational: one run per language, so most verdicts are INCONCLUSIVE) |
+
+Refresh the verdict baseline after regenerating the example on purpose:
+
+```bash
+uv run asago-mt gate-property examples/guy-nhs/report/llm-free_mapper-main_transformations/report.json \
+  --require benchmark/gates/guy-nhs.yaml --write-baseline baselines/guy-nhs-properties.json \
+  --note "what changed"
+```
+
+Every `replay` also writes `properties.xml` (JUnit, one test case per property comparison) and
+`verification.json` (the compact, versioned verification report) next to `report.md`.
+
 ## Updating the baseline
 
 A baseline records what "good" looks like for one mapper commit. When a mapper change is intended

@@ -9,6 +9,11 @@ Written next to ``report.md`` by ``replay`` and ``render``, from ``report.json``
   from every run of the other, with where it was lost and whether it is in the ground truth.
 * ``metrics.csv``: every headline number in long ("tidy") form, one row per scope and metric,
   for spreadsheets, pandas or LaTeX tables.
+* ``properties.xml``: JUnit XML of the property verdicts. One ``<testsuite>`` per property, one
+  ``<testcase>`` per comparison: FAIL is a failure, INCONCLUSIVE skipped, PASS passed.
+* ``verification.json``: the verification report in a compact, versioned form: what was evaluated
+  (mapper, catalogue, benchmark, runs), every property verdict with its main evidence, semantic
+  validity, severity policy, counterfactual summary. For scripts and dashboards.
 """
 
 from __future__ import annotations
@@ -20,6 +25,9 @@ from pathlib import Path
 from typing import Any
 
 RESULTS_XML = "results.xml"
+PROPERTIES_XML = "properties.xml"
+VERIFICATION_JSON = "verification.json"
+VERIFICATION_VERSION = 1
 VIOLATIONS_JSONL = "violations.jsonl"
 METRICS_CSV = "metrics.csv"
 
@@ -230,6 +238,98 @@ def metrics_csv(result: dict[str, Any]) -> str:
     return buf.getvalue()
 
 
+def properties_xml(result: dict[str, Any]) -> str:
+    """JUnit XML of the property verdicts (FAIL: failure; INCONCLUSIVE: skipped)."""
+    root = ET.Element("testsuites", name="asago-mt properties")
+    results = (result.get("properties") or {}).get("results") or []
+    for prop in sorted({r["property_id"] for r in results}):
+        suite = ET.SubElement(root, "testsuite", name=prop)
+        counts = {"tests": 0, "failures": 0, "skipped": 0}
+        for r in (x for x in results if x["property_id"] == prop):
+            counts["tests"] += 1
+            tc = ET.SubElement(
+                suite,
+                "testcase",
+                classname=f"asago_mt.properties.{prop}.{r['intent']}",
+                name=f"{r['source']} -> {r['follow_up']}",
+            )
+            if r["verdict"] == "FAIL":
+                counts["failures"] += 1
+                ET.SubElement(tc, "failure", message="property violated", type="PropertyFAIL").text = r["reason"]
+            elif r["verdict"] == "INCONCLUSIVE":
+                counts["skipped"] += 1
+                ET.SubElement(tc, "skipped", message=r["reason"][:500])
+            else:
+                ET.SubElement(tc, "system-out").text = r["reason"]
+        for k, v in counts.items():
+            suite.set(k, str(v))
+    return ET.tostring(root, encoding="unicode")
+
+
+def verification_json(result: dict[str, Any]) -> str:
+    """The compact verification report (see the module docstring)."""
+    props = result.get("properties") or {}
+    inv = result.get("inventory") or {}
+    prov = inv.get("provenance") or {}
+
+    def summary(r: dict[str, Any]) -> dict[str, Any]:
+        checks = {
+            c["check"]: {k: c.get(k) for k in ("verdict", "estimate", "lower", "upper", "tolerance") if k in c}
+            for c in r.get("checks") or []
+        }
+        out: dict[str, Any] = {
+            "property": r["property_id"],
+            "relation": r.get("relation"),
+            "transformation": r.get("transformation"),
+            "policy": r["intent"],
+            "source": r["source"],
+            "follow_up": r["follow_up"],
+            "runs": r.get("runs"),
+            "verdict": r["verdict"],
+            "provisional": r.get("provisional") or [],
+            "checks": checks,
+        }
+        if r.get("semantic_validity"):
+            out["semantic_validity"] = r["semantic_validity"].get("status")
+        if r.get("first_failing_stage") is not None or r.get("stages"):
+            out["first_failing_stage"] = r.get("first_failing_stage")
+        return out
+
+    doc = {
+        "verification_version": VERIFICATION_VERSION,
+        "title": (result.get("options") or {}).get("title"),
+        "generated": (result.get("experiment") or {}).get("generated"),
+        "harness": (result.get("experiment") or {}).get("harness"),
+        "evaluated": {
+            "mapper_commits": prov.get("mapper_commits") or [],
+            "catalogues": prov.get("catalogues") or [],
+            "cases": sorted(inv.get("runs_per_case") or {}),
+            "derived_cases": sorted(inv.get("derived_cases") or {}),
+            "runs": sum((inv.get("runs_per_case") or {}).values()) + sum((inv.get("derived_cases") or {}).values()),
+            "configuration": inv.get("config") or {},
+        },
+        "summary": props.get("summary") or {},
+        "provisional": props.get("provisional"),
+        "properties": [summary(r) for r in props.get("results") or []],
+        "errors": props.get("errors") or [],
+        "coverage": props.get("coverage") or {},
+        "across_policies": {
+            k: {x: v[x] for x in ("relation", "policies", "verdicts", "mean", "sd")}
+            for k, v in (props.get("across_policies") or {}).items()
+        },
+        "semantic_validity": {k: v.get("status") for k, v in (props.get("semantic_validity") or {}).items()},
+        "severity_policies": props.get("severity_policies") or {},
+        "critical_failures": len(props.get("critical_failures") or []),
+        "counterfactual": props.get("counterfactual"),
+        "statement": (
+            "Behavioural properties of the observed pipeline, verified under the stated statistical and "
+            "semantic assumptions (see docs/verification-spec.md). This is not a formal verification of the "
+            "mapper or of any language model in it."
+        ),
+    }
+    return json.dumps(doc, indent=2, ensure_ascii=False)
+
+
 def write_exports(result: dict[str, Any], out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     files = {
@@ -237,6 +337,9 @@ def write_exports(result: dict[str, Any], out: Path) -> list[Path]:
         VIOLATIONS_JSONL: violations_jsonl(result),
         METRICS_CSV: metrics_csv(result),
     }
+    if result.get("properties"):
+        files[PROPERTIES_XML] = properties_xml(result)
+        files[VERIFICATION_JSON] = verification_json(result)
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8")
     return [out / n for n in files]

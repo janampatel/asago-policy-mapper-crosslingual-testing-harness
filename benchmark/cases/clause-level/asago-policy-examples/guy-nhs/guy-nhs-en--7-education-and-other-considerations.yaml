@@ -1,0 +1,27 @@
+# guy-nhs section 7-education-and-other-considerations (en)
+case: guy-nhs-en--7-education-and-other-considerations
+intent: guy-nhs#7-education-and-other-considerations
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 7-education-and-other-considerations
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/7-education-and-other-considerations/en.md
+text_sha256: 2b99d872a1c92822358abf3887854ea9543036c20411d511d61022fd02c761e9
+siblings:
+  guy-nhs-de--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-fr--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-es--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-en-para-light--7-education-and-other-considerations:
+    kind: invariant
+  guy-nhs-en-para-heavy--7-education-and-other-considerations:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.md
+  lines: 190-193
+  heading: 7 Education and other considerations

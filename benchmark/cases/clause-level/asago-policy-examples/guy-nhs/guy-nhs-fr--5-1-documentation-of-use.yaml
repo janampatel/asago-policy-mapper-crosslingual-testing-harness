@@ -1,0 +1,27 @@
+# guy-nhs section 5-1-documentation-of-use (fr)
+case: guy-nhs-fr--5-1-documentation-of-use
+intent: guy-nhs#5-1-documentation-of-use
+context:
+  language: fr
+  extra:
+    document: guy-nhs
+    section: 5-1-documentation-of-use
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-1-documentation-of-use/fr.md
+text_sha256: e8faf8e967a8a8e6fc23dc0428979bd6003bdac37159923b1c59890f2f789355
+siblings:
+  guy-nhs-en--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-de--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-es--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-en-para-light--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-en-para-heavy--5-1-documentation-of-use:
+    kind: invariant
+provenance:
+  method: section extract
+  source: fr.md
+  lines: 92-97
+  heading: 5.1 Documentation of use

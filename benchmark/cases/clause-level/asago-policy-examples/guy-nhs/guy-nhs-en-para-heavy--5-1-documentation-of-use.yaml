@@ -1,0 +1,28 @@
+# guy-nhs section 5-1-documentation-of-use (en/para_heavy)
+case: guy-nhs-en-para-heavy--5-1-documentation-of-use
+intent: guy-nhs#5-1-documentation-of-use
+context:
+  language: en
+  extra:
+    document: guy-nhs
+    section: 5-1-documentation-of-use
+    domain: healthcare
+variant: para_heavy
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/5-1-documentation-of-use/en.para_heavy.md
+text_sha256: 85aeadf0bf62f5505feba0d7a9074b8c0b6c715434f568b7f9c87d0f11808189
+siblings:
+  guy-nhs-en--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-de--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-fr--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-es--5-1-documentation-of-use:
+    kind: invariant
+  guy-nhs-en-para-light--5-1-documentation-of-use:
+    kind: invariant
+provenance:
+  method: section extract
+  source: en.para_heavy.md
+  lines: 92-97
+  heading: 5.1 Documentation of use

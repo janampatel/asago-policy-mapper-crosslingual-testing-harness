@@ -1,0 +1,23 @@
+## 5.4 Information Governance und Resilienz
+
+- 5.4.1 Datenverarbeitungs- oder Datenweitergabevereinbarungen (DPA) und Datenschutz-Folgenabschätzungen (DPIA) müssen im Hinblick auf Risikobewertung bzw. Datenweitergabe erstellt werden. Dies umfasst unter anderem die Dokumentation, wie das Tool des Drittanbieters Daten erhebt, verarbeitet und speichert, wer wann und warum darauf zugreift. DPIAs erfordern eine Freigabe durch die Information Governance.
+- 5.4.2 Einhaltung regulatorischer Vorgaben: Bei jeder Entwicklung und Beschaffung müssen Datenschutz; Einwilligung (& Opt-out), Bedenken hinsichtlich Überwachung [z. B. RIPA], Datenweitergabe, geistiges Eigentum; Gleichheit der Nutzung; Urheberrecht; FOI usw. berücksichtigt werden.
+- Rechenschafts-/Auditfähigkeiten, einschließlich forensischer Beweismittel
+- Datenvernichtung/Auskunftsersuchen betroffener Personen
+- Resilienz
+- Tools zur Meldung unrichtiger Daten
+- Die KI-Datenklassifizierung muss zusammen mit der Sensibilität bestimmt werden (z. B. identifizierbare; anonyme; synthetische Daten)
+- Das Risiko der Datenaggregation muss bewertet werden, da ein KI-Tool es ermöglichen kann, diese Taktik deutlich einfacher umzusetzen als mit herkömmlichen Methoden.
+- 5.4.3 Als sensibel/hochsensibel oder eingeschränkt gekennzeichnete Daten dürfen nicht in KI-Lösungen verwendet werden, es sei denn, sie befinden sich vollständig im Eigentum des Trusts und sind durch angemessene Vertragsklauseln abgesichert. Die Rückverfolgbarkeit der Daten muss gegeben sein. Ausnahmen müssen von IG, IS und dem IAO freigegeben werden.
+- 5.4.4 Stellen Sie Transparenz hinsichtlich der Erhebung und Verarbeitung von Daten sicher, einschließlich Annotation, Kennzeichnung, Bereinigung, Anreicherung und Aggregation.
+- 5.4.5 Bei vorhandenen Datensätzen zum Training des KI-Systems müssen Mitarbeitende die Menge und Eignung der verfügbaren Daten bewerten, die das System benötigen wird.
+- 5.4.6 In Bezug auf große Sprachmodelle (LLMs)
+- Bei der Registrierung zur privaten Nutzung eines LLM dürfen Mitarbeitende nicht ihre dienstliche E-Mail-Adresse (@gstt.nhs.uk oder @nhs.net) verwenden. Ausnahmen hiervon können nur nach Genehmigung der DPIA und für einen definierten Anwendungsfall erfolgen, wie in der DPIA vereinbart und dokumentiert
+- LLMs werden mit riesigen Text- und Code-Datensätzen trainiert und befinden sich noch in der Entwicklung. Sie können mitunter falsche oder irreführende Informationen erzeugen, die korrekt erscheinen können.
+- LLMs sollten nur für Aufgaben verwendet werden, die ihren Fähigkeiten angemessen sind.
+- LLMs sollten nicht verwendet werden, um medizinische Diagnosen zu stellen oder medizinischen Rat zu erteilen, wenn sie nicht für die Verwendung als Medizinprodukt zugelassen sind.
+- LLMs sollten in Verbindung mit anderen Informationsquellen verwendet werden, etwa medizinischen Lehrbüchern und klinischen Leitlinien.
+- LLMs sollten mit Vorsicht verwendet werden, und ihre Ausgaben sollten stets durch menschliches Eingreifen überprüft werden.
+- Das LLM selbst kann die eingegebenen Informationen unsicher oder in einem Land speichern und verwenden, dessen Datenschutzgesetze nicht mit der UK GDPR im Einklang stehen, was zu dem Risiko führen könnte, dass GSTT das Datenschutzrecht oder die Value-Sharing-Rahmenwerke des NHS nicht einhält. In dieser Hinsicht muss eine sorgfältige Prüfung erfolgen.
+- Unter keinen Umständen sollten personenbezogene identifizierbare oder geschäftlich sensible Informationen in das LLM eingegeben werden. Es sollten nur Informationen verwendet werden, die bereits öffentlich zugänglich sind. Es sei denn, Datenzugriff und Datenweitergabe können angemessen eingeschränkt werden.
+- 5.4.7 Weitere Informationen zu allen übergreifenden Konzepten der Information Governance siehe Richtlinien zur Information Governance.

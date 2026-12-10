@@ -22,8 +22,11 @@ This repository also contains material from others, listed below with its own te
    asago-policy-mapper's policy_examples:
    - benchmark/sources/asago-policy-examples/originals/guy-nhs.pdf and examples/guy-nhs/guy-nhs.pdf
      (unchanged copies);
-   - benchmark/sources/asago-policy-examples/text/guy-nhs/: its Markdown conversion and the German,
-     French, Spanish and English-paraphrase versions derived from it for testing.
+   - benchmark/sources/asago-policy-examples/text/guy-nhs/: its Markdown conversion and the versions
+     derived from it for testing: German, French and Spanish translations, two English
+     paraphrases, generated variants (sections reordered, formatting changed, a section deleted,
+     a section added), the policy cut into sections, and their equivalence reviews;
+   - benchmark/counterfactual/guy-nhs/: test documents that combine sections of those versions.
    The policy remains the work of its authors. It is included only as a test input; the Apache
-   License of this repository does not apply to it. Machine translations and paraphrases are not
-   official versions of the policy.
+   License of this repository does not apply to it. Translations, paraphrases and generated
+   variants are not official versions of the policy.

@@ -1,0 +1,9 @@
+## 4 Duties
+
+- 4.1 The Head of Information Security and Risk will ensure this policy is kept up to date. They are responsible for assurance of technical and organisational security measures at the Trust, and mitigating risks connected with the loss and breach of personal data. They are responsible for risk assessment of and security incident management involving AI solutions in use at the Trust.
+- 4.2 The Trust Data Protection Officer and the Head of Information Governance have oversight and provides guidance and support for data protection and general information governance advice and guidance and will lead on the provision of specialist support to the organisation on all matters concerning compliance with Information Governance policies, setting standards and ensuring best practice.
+- 4.3 The Information Governance Department are responsible for reviewing and approving Data Privacy Impact Assessments as part of any new service processes including where a component will allow use of the service on a personal device.
+- 4.4 Directors and Heads of Departments will ensure that ongoing compliance with this policy is built into local processes, and that their staff are made aware of their obligations under this policy and associated documentation. They will also ensure that their permanent, temporary staff and contractors are given an appropriate level of access to AI systems used in their department.
+- 4.5 Line Managers must ensure that staff have access to, are aware and understand the content of this Policy and other relevant documents and enforce their contents.
+- 4.6 All Staff have a responsibility to for data security and handle any data processed by AI tools appropriately.
+- 4.7 Third Parties access Trust's information systems comply with this policy. See Third Party Security Policy for further information.

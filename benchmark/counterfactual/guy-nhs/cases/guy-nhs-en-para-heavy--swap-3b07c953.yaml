@@ -1,0 +1,13 @@
+case: guy-nhs-en-para-heavy--swap-3b07c953
+intent: guy-nhs-en-para-heavy--swap-3b07c953
+context:
+  language: en
+  extra:
+    document: guy-nhs section swap
+text: ../text/guy-nhs-en-para-heavy--swap-3b07c953.md
+text_sha256: c51ab6b8f177c93710bb0aa4d50ee4db4428c2b3d976d243d77aa560015eda25
+provenance:
+  method: section swap (counterfactual)
+  target: guy-nhs-en-para-heavy
+  donor: guy-nhs-en
+  units: 7-2-other-considerations, 8-do-s-and-don-ts

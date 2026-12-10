@@ -1,0 +1,27 @@
+# guy-nhs section 7-2-other-considerations (de)
+case: guy-nhs-de--7-2-other-considerations
+intent: guy-nhs#7-2-other-considerations
+context:
+  language: de
+  extra:
+    document: guy-nhs
+    section: 7-2-other-considerations
+    domain: healthcare
+text: ../../../../sources/asago-policy-examples/text/guy-nhs/sections/7-2-other-considerations/de.md
+text_sha256: 14768841d1ac172cb44f51a0793512a01b3b725c83fd47edaf8f1324cd5b3887
+siblings:
+  guy-nhs-en--7-2-other-considerations:
+    kind: invariant
+  guy-nhs-fr--7-2-other-considerations:
+    kind: invariant
+  guy-nhs-es--7-2-other-considerations:
+    kind: invariant
+  guy-nhs-en-para-light--7-2-other-considerations:
+    kind: invariant
+  guy-nhs-en-para-heavy--7-2-other-considerations:
+    kind: invariant
+provenance:
+  method: section extract
+  source: de.md
+  lines: 206-210
+  heading: 7.2 Other Considerations

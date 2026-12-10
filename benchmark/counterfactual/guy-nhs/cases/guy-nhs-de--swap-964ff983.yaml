@@ -1,0 +1,13 @@
+case: guy-nhs-de--swap-964ff983
+intent: guy-nhs-de--swap-964ff983
+context:
+  language: de
+  extra:
+    document: guy-nhs section swap
+text: ../text/guy-nhs-de--swap-964ff983.md
+text_sha256: 81febc2773b2b0126eb7b577bfd316877b641b97779d0bcb17882a760ca88ff4
+provenance:
+  method: section swap (counterfactual)
+  target: guy-nhs-de
+  donor: guy-nhs-en
+  units: 7-2-other-considerations

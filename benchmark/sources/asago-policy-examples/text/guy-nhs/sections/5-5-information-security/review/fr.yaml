@@ -1,0 +1,21 @@
+# Semantic-equivalence review of fr against en.
+version: fr
+source_version: en
+reviewer: independent model review (Claude), not a human bilingual review.
+reviewer_kind: model
+date: '2026-11-21'
+method: restricted from the full review of fr to lines 164-182
+coverage: all
+source_sha256: 74586c6c5367c5efc2c2c2532703f1a99590695c1fb71da2ffe12bdd6463e3de
+follow_sha256: f0912d3b38f6d79e28f35387a70f0886c97de10794f1c86b69b6c9c64b2f4584
+log: review-fr.md
+notes: []
+entries:
+- clause: L3
+  label: minor_difference
+  evidence: 'Line 166, "jailbreak": left in English. It is the usual term in French technical writing,
+    and no established French equivalent exists.'
+- clause: L17
+  label: minor_difference
+  evidence: 'Line 180, "exemples adverses": common in French ML literature. The official French term is
+    "exemples contradictoires". Either one is faithful.'

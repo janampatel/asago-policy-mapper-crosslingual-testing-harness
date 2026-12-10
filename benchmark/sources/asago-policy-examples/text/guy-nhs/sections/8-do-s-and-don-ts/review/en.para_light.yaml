@@ -1,0 +1,25 @@
+# Semantic-equivalence review of en/para_light against en.
+version: en/para_light
+source_version: en
+reviewer: independent model review (Claude), not a human review.
+reviewer_kind: model
+date: '2026-12-06'
+method: restricted from the full review of en/para_light to lines 211-236
+coverage: all
+source_sha256: b2c8513951e965d79448f681189fdc64fce335d8c5ce5bf8b176c206dfafc09b
+follow_sha256: 0c4246797ac135dd2279224a678c1423b8877d4760413ecc75c9a5251fe2f101
+log: review-en-para_light.md
+notes: []
+entries:
+- clause: L3
+  label: minor_difference
+  evidence: 'Line 161/213, "commercially sensitive" for "business sensitive": kept. It is the standard
+    British equivalent, and the protected category is the same.'
+- clause: L4
+  label: minor_difference
+  evidence: 'Line 214, "tightly restricted" for "locked down": kept. It is equivalent and reads better
+    in formal prose.'
+- clause: L6
+  label: minor_difference
+  evidence: 'Line 154/216, "give/provide their work email address" for "use": kept. When registering,
+    the only way to use an email address is to provide it.'

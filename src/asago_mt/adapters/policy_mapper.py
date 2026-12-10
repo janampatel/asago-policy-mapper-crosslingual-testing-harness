@@ -68,6 +68,7 @@ class FinalRisk:
     taxonomy: str = ""
     bm25_rank: int | None = None  # 0 or None: no BM25 match
     embedding_distance: float | None = None
+    mitigations: tuple[str, ...] = ()  # action IDs the mapper attaches to this risk (downstream controls)
 
 
 @dataclass
@@ -90,10 +91,17 @@ class RunTrace:
     model: str | None
     token_usage: dict[str, Any]
     record: dict[str, Any] = field(default_factory=dict)  # the runner's run.json, when present
+    chunk_sections: dict[int, str] = field(default_factory=dict)  # chunk index -> section heading text
+    chunk_accepted: dict[int, frozenset[str]] = field(default_factory=dict)  # chunk index -> accepted risk IDs
 
     @property
     def final_ids(self) -> frozenset[str]:
         return frozenset(self.final)
+
+    @property
+    def mitigation_ids(self) -> frozenset[str]:
+        """Every mitigation action the run's final risks imply (the downstream controls)."""
+        return frozenset(a for r in self.final.values() for a in r.mitigations)
 
     @property
     def retrieved(self) -> set[str]:
@@ -144,6 +152,15 @@ def parse_trace(data: dict[str, Any], *, case_id: str, run_id: str, path: Path |
             taxonomy=r.get("taxonomy", ""),
             bm25_rank=(r.get("scores") or {}).get("bm25_rank"),
             embedding_distance=(r.get("scores") or {}).get("embedding_distance"),
+            mitigations=tuple(
+                sorted(
+                    {
+                        str(m["action_id"])
+                        for m in r.get("mitigations") or []
+                        if isinstance(m, dict) and m.get("action_id")
+                    }
+                )
+            ),
         )
 
     queries = [q["query"] for q in metadata.get("query_gen_queries") or [] if isinstance(q, dict) and "query" in q]
@@ -218,6 +235,14 @@ def parse_trace(data: dict[str, Any], *, case_id: str, run_id: str, path: Path |
         final=final,
         queries=queries or call_queries,
         n_chunks=n_chunks,
+        chunk_sections={
+            int(c["index"]): str(c["section"]) for c in chunks if isinstance(c, dict) and c.get("section") is not None
+        },
+        chunk_accepted={
+            int(c["index"]): frozenset(str(x) for x in c.get("accepted_risk_ids") or [])
+            for c in chunks
+            if isinstance(c, dict) and "index" in c
+        },
         judged=judged,
         candidates=candidates,
         candidates_per_chunk={k: len(v) for k, v in candidates_by_chunk.items() if k >= 0},

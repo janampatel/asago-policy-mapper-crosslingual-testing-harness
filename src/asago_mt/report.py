@@ -706,6 +706,307 @@ KEY_METRICS = [
 ]
 
 
+def _level_cell(block: dict[str, Any]) -> str:
+    """``observed (chance-corrected)`` for one agreement level."""
+    return f"{_f(block['cross']['estimate'])} ({_f(block.get('cross_chance_corrected'))})"
+
+
+def counterfactual_markdown(result: dict[str, Any]) -> str:
+    """counterfactual.md: what each section swap did to the lost risks."""
+    md = [
+        "# Counterfactual diagnosis: section swaps",
+        "",
+        f"Method: {result['method']}. A risk *restored* in every run of the swapped document is lost because of "
+        "the follow-up's wording of those sections (all else fixed). *Not restored* means that wording alone does "
+        "not explain the loss.",
+        "",
+        "Summary: " + ", ".join(f"{n} {k}" for k, n in sorted((result.get("summary") or {}).items())),
+        "",
+        _table(
+            ["Follow-up", "Risk", "sections swapped in", "restored runs", "verdict"],
+            [
+                [
+                    f"`{r['follow_up']}`",
+                    f"`{r['risk_id']}`",
+                    ", ".join(r["units"]),
+                    f"{r['restored_runs']}/{r['runs']}",
+                    r["verdict"],
+                ]
+                for r in result.get("results") or []
+            ],
+        ),
+        "",
+    ]
+    side = [iv for iv in result.get("interventions") or [] if iv.get("side_effects")]
+    if side:
+        md += [
+            "Side effects of each swap besides the targeted risks (gained: in every swapped run and in no original "
+            "run; lost: in no swapped run but in some original run):",
+            "",
+            _table(
+                ["Swap", "gained", "lost"],
+                [
+                    [
+                        f"`{iv['follow_up']}` ← {', '.join(iv['units'])}",
+                        str(len(iv["side_effects"]["gained"])),
+                        str(len(iv["side_effects"]["lost"])),
+                    ]
+                    for iv in side
+                ],
+            ),
+            "",
+        ]
+    skipped = result.get("skipped") or []
+    if skipped:
+        md += [
+            f"Skipped: {len(skipped)} lost risks of versions whose sections are not line-aligned with the source.",
+            "",
+        ]
+    return "\n".join(md)
+
+
+def _property_evidence_section(result: dict[str, Any], max_examples: int) -> list[str]:
+    """Every property's evidence with confidence intervals, and the risks whose presence differs most."""
+    from asago_mt.summary_report import _ci
+
+    results = (result.get("properties") or {}).get("results") or []
+    if not results:
+        return []
+    md = [
+        "### Property evidence",
+        "",
+        "Estimates with bootstrap confidence intervals (runs resampled within each version; seeded). "
+        "Within = rerun agreement J_rerun, pooled over both versions; cross = agreement between versions "
+        "J_cross; retention = share of the source runs' risks present in the follow-up runs. The permutation "
+        "p-value is evidence of a difference beyond rerun noise; it does not decide the verdict.",
+        "",
+    ]
+    rows = []
+    for x in results:
+        if x.get("relation", "invariant") != "invariant":
+            continue
+        e = x["evidence"]
+        perm = e.get("permutation_test") or {}
+        rows.append(
+            [
+                x["property_id"],
+                f"`{x['source']}` → `{x['follow_up']}`",
+                _ci(e["within"]),
+                _ci(e["cross"]),
+                _ci(e["delta"]),
+                _ci(e["chance_corrected_delta"]),
+                _ci(e["retention"]),
+                _ci(e["violation_rate"]),
+                _p(perm.get("p_value")),
+            ]
+        )
+    md += [
+        _table(
+            [
+                "Property",
+                "Pair",
+                "Within",
+                "Cross",
+                "ΔJ",
+                "ΔJ, chance-corrected",
+                "Retention",
+                "Violation rate",
+                "Permutation p",
+            ],
+            rows,
+        ),
+        "",
+    ]
+    with_levels = [x for x in results if (x.get("evidence") or {}).get("agreement_levels")]
+    if with_levels:
+        md += [
+            "**Agreement levels.** Cross-version agreement at five levels, never replacing exact agreement: "
+            "*exact* risk IDs; *taxonomic* (risks the catalogue maps to each other or puts at most 2 steps apart "
+            "count as the same); *semantic* (also related matches and embedding cosine ≥ 0.70); *group* (the risk "
+            "groups, or themes, the outputs cover, e.g. privacy); *downstream* (the "
+            "mitigation actions the risks imply; *coverage* is the share of output risks with any). Looser "
+            "levels match more by construction: the chance level is what random outputs of the same sizes "
+            "would reach, and *cc* is the chance-corrected value.",
+            "",
+            _table(
+                [
+                    "Property",
+                    "Pair",
+                    "exact",
+                    "taxonomic (cc)",
+                    "semantic (cc)",
+                    "group (cc)",
+                    "downstream (cc; coverage)",
+                ],
+                [
+                    [
+                        x["property_id"],
+                        f"`{x['source']}` → `{x['follow_up']}`",
+                        _f(lv["exact"]["cross"]["estimate"]),
+                        _level_cell(lv["taxonomic"]),
+                        _level_cell(lv["semantic"]),
+                        _level_cell(lv["group"]) if "group" in lv else "–",
+                        _level_cell(lv["downstream"]) + f"; {_pct(lv['downstream'].get('coverage'))}",
+                    ]
+                    for x in with_levels
+                    if (lv := x["evidence"]["agreement_levels"])
+                ],
+            ),
+            "",
+        ]
+    failures = (result.get("properties") or {}).get("critical_failures") or []
+    if failures:
+        md += [
+            f"**Critical failures.** {len(failures)} critical risks are stable in a source version and absent from "
+            "every run of a follow-up version. *Loss stage* is the first pipeline stage at which the risk was "
+            "observed to disappear in the follow-up's runs: an observation, not a proven cause. *Counterfactual*, "
+            "when run, is the result of swapping the source's sections that produced the risk into the follow-up "
+            "(`asago-mt diagnose`): *restored* is interventional evidence that those sections' wording "
+            "causes the loss.",
+            "",
+            _table(
+                ["Property", "Pair", "Risk", "loss stage", "counterfactual", "evidence in the source"],
+                [
+                    [
+                        f["property_id"],
+                        f"`{f['source']}` → `{f['follow_up']}`",
+                        f"`{f['risk_id']}`",
+                        (result.get("stage_labels") or {}).get(f["observed_loss_stage"], f["observed_loss_stage"]),
+                        (
+                            f"{f['counterfactual']['verdict']} ({', '.join(f['counterfactual']['units'])})"
+                            if f.get("counterfactual")
+                            else "–"
+                        ),
+                        _trim(f["evidence_quote"], 140),
+                    ]
+                    for f in failures[:max_examples]
+                ],
+            ),
+            "",
+        ]
+    by_cat = (result.get("properties") or {}).get("by_category") or []
+    if by_cat:
+        top = [c for c in by_cat if c["violations"]][:max_examples]
+        md += [
+            "**Violations by risk category.** For each relation, the catalogue groups whose stable risks are most "
+            "often violated (lost or gained); *share* = violations ÷ stable risks of that group in either version.",
+            "",
+            _table(
+                ["Relation", "Category", "stable risks", "violations", "share"],
+                [
+                    [
+                        c["relation"],
+                        c["category_name"],
+                        str(c["risks"]),
+                        str(c["violations"]),
+                        _pct(c["violation_rate"]),
+                    ]
+                    for c in top
+                ],
+            ),
+            "",
+        ]
+    sections = (result.get("properties") or {}).get("by_section") or []
+    if sections:
+        follows = sorted({r["follow_up"] for r in sections})
+        cell = {(r["section"], r["follow_up"]): r for r in sections}
+        md += [
+            "**Section-level properties.** Each section of the policy run on its own: the property verdict per "
+            "section and follow-up version, with ΔJ (and critical recall when a severity policy applies).",
+            "",
+            _table(
+                ["Section"] + [f"`{f}`" for f in follows],
+                [
+                    [sec]
+                    + [
+                        (
+                            f"{c['verdict']} ({_f(c['delta'])}"
+                            + (f"; crit {_f(c['critical_recall'])}" if c.get("critical_recall") is not None else "")
+                            + ")"
+                        )
+                        if (c := cell.get((sec, f)))
+                        else "–"
+                        for f in follows
+                    ]
+                    for sec in dict.fromkeys(r["section"] for r in sections)
+                ],
+            ),
+            "",
+        ]
+    derived = [x for x in results if x.get("relation", "invariant") != "invariant"]
+    if derived:
+        md += [
+            "**Meaning-changing relations.** Containment: R_rerun = how well the contained version's reruns "
+            "retain each other's risks, R_cross = how well the other version retains them. Expected effect: "
+            "each expected risk or catalogue group, with the runs that list it in each version; *not testable* "
+            "when the source leaves no room for the change.",
+            "",
+        ]
+        for x in derived:
+            e = x["evidence"]
+            md += [
+                f"`{x['source']}` → `{x['follow_up']}` ({x['property_id']}, {x['relation']}): **{x['verdict']}**. "
+                + (
+                    f"R_rerun {_ci(e.get('containment_rerun'))}, R_cross {_ci(e.get('containment_cross'))}, "
+                    f"ΔR {_ci(e.get('containment_drop'))}. "
+                    if "containment_drop" in e
+                    else ""
+                )
+                + (f"Expected effect from: {x['expected_basis']}" if x.get("expected_basis") else "")
+                + ("" if x.get("expected_reviewed") in (None, True) else " (not reviewed by a person)")
+                + ".",
+                "",
+            ]
+            if x.get("expected_effect"):
+                md += [
+                    _table(
+                        ["Expected", "item", "source runs", "follow-up runs", "verdict", "reason"],
+                        [
+                            [
+                                f"{d['expected']} ({d['kind']})",
+                                f"`{d['item']}`",
+                                f"{d['source'][0]}/{d['source'][1]}",
+                                f"{d['follow_up'][0]}/{d['follow_up'][1]}",
+                                d["verdict"] or "not testable",
+                                d["reason"],
+                            ]
+                            for d in x["expected_effect"][:max_examples]
+                        ],
+                    ),
+                    "",
+                ]
+    md += [
+        "**Risk presence.** p(r) = share of a version's runs that list risk r, with a Wilson interval; "
+        "Δp = p(source) − p(follow-up) with Newcombe's interval. Largest |Δp| first"
+        + (f"; at most {max_examples} per pair (all are in report.json)." if max_examples else "."),
+        "",
+    ]
+    for x in results:
+        if "risk_presence" not in x:
+            continue
+        rp = [d for d in x["risk_presence"] if (d["difference"]["estimate"] or 0) != 0][:max_examples]
+        if not rp:
+            continue
+        md += [f"`{x['source']}` → `{x['follow_up']}` ({x['property_id']}):", ""]
+        md += [
+            _table(
+                ["Risk", "source", "follow-up", "Δp [CI]", "verdict"],
+                [
+                    [
+                        f"`{d['risk_id']}`",
+                        f"{d['source'][0]}/{d['source'][1]}",
+                        f"{d['follow_up'][0]}/{d['follow_up'][1]}",
+                        _ci(d["difference"]),
+                        d["verdict"] or "–",
+                    ]
+                    for d in rp
+                ],
+            ),
+            "",
+        ]
+    return md
+
+
 def render_markdown(result: dict[str, Any], *, title: str, missing: list[str], max_examples: int = 25) -> str:
     inv = result["inventory"]
     cons = result["consistency"]
@@ -759,9 +1060,11 @@ def render_markdown(result: dict[str, Any], *, title: str, missing: list[str], m
         ),
         "",
     ]
-    from asago_mt.summary_report import relations_table
+    from asago_mt.summary_report import properties_table, relations_table
 
     md += relations_table(result, heading="##")
+    md += properties_table(result, heading="##")
+    md += _property_evidence_section(result, max_examples)
     warns = _warnings(result, missing)
     if warns:
         md += ["**Read with care**", ""] + [f"- {w}" for w in warns] + [""]
