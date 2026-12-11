@@ -96,6 +96,41 @@ descriptive. Same retrieval as the documented setup (`--no-cross-encoder`), Engl
   Part 1 saw English queries for non-English input with its OpenAI model).
 - Share of final risks with a BM25 match: EN 100 %, DE 87 %, ES 67 %, FR 67 %.
 
+### 4.1 Full pipeline with a rerun baseline (gpt-oss-20b, mapper `main`)
+
+[`examples/guy-nhs/report/full-pipeline_gpt-oss-20b_mapper-main`](../examples/guy-nhs/report/full-pipeline_gpt-oss-20b_mapper-main/report.md).
+Mapper `main` @ `21bfcf2`, `openai/gpt-oss-20b` (revision `6cee5e8`) served locally by vLLM on
+one L40S, mapper defaults except `--no-judge --no-expand-siblings --no-causal-synthesis` (in
+query-gen mode the judge only sees fallback chunks). All 10 versions, 5 runs each: 50 runs, none
+failed, 79 M tokens. English bi-encoder, as in section 4.
+
+| Version | Rerun agreement | Agreement with `en` | ΔJ [95 % CI] |
+|---|---|---|---|
+| `en` | 0.73 | – | – |
+| `de` | 0.69 | 0.67 | 0.045 [0.016, 0.075] |
+| `es` | 0.72 | 0.69 | 0.043 [0.019, 0.067] |
+| `fr` | 0.71 | 0.69 | 0.039 [0.013, 0.068] |
+| `en/para_light` | 0.67 | 0.68 | 0.023 [−0.005, 0.051] |
+| `en/para_heavy` | 0.67 | 0.65 | 0.050 [0.031, 0.070] |
+
+- **The translations agree with English about as much as the English paraphrases do**, and only a
+  little less than reruns of the same text (EN vs others 0.68, 0.63 chance-corrected). The
+  language effect is small (ΔJ ≈ 0.04, within the 0.05 tolerance) but detectable: the
+  permutation test rejects (p = 0.008, the smallest possible with 5 runs) for translations and
+  paraphrases alike.
+- **The LLM stages undo the chunking difference.** Chunking still fails for DE/ES/FR (33/33/31
+  chunks vs 20), but retrieval and grounding pass or are inconclusive (stage-level table).
+- Most differing risks drop out at grounding (60 %), then retrieval (27 %) and variant grounding
+  (14 %); grounding also accounts for most losses between reruns of the same English text.
+- The properties still fail on **critical recall** (0.80–0.86, the property asks for 1.0); the
+  English paraphrases fail the same way, and an English rerun keeps 85 % of the risks.
+- gpt-oss wrote its generated queries **in English** for every language (Llama in section 4 wrote
+  them in the input's language).
+- Grounding often hit truncated output (mapper `output_truncated` incidents, recovered by
+  shortening the prompt): 3.4 per run for EN, 12.8 DE, 12.2 ES, 6.4 FR. One run
+  (`en/add_5_7`, run 5) fell back to per-chunk retrieval for one chunk after query generation
+  was truncated.
+
 ## 5. Against the upstream ground truth
 
 Scored per run exactly like upstream `asago-policy-mapper eval` (exact risk IDs; pass = recall
@@ -107,7 +142,10 @@ English PDF and is shared by every language version.
 | LLM-free, defaults | 0.25 / 0.19 / 0.15 / 0.12 | 0.49 / 0.28 / 0.37 / 0.35 | 0 of 20 | 10 / 20 / 83 |
 | LLM-free, multilingual bi-encoder, no cross-encoder | 0.66 / 0.72 / 0.57 / 0.67 | 0.42 / 0.35 / 0.44 / 0.39 | 0 of 20 | 61 / 20 / 22 |
 | Full pipeline, Llama 3.3 (1 run per language) | 0.80 / 0.84 / 0.74 / 0.71 | 0.44 / 0.42 / 0.41 / 0.41 | 0 of 4 | 70 / 27 / 13 |
+| Full pipeline, gpt-oss-20b, `main` (5 runs per language) | 0.69 / 0.68 / 0.67 / 0.69 | 0.66 / 0.64 / 0.63 / 0.65 | 0 of 20 | 65 / 18 / 24 |
 
+- With gpt-oss-20b on `main` (section 4.1) precision clears the bar in every language and recall
+  is what fails; the bullets below are about the other settings.
 - **Precision is what fails the upstream bar everywhere**, in English too. With the full pipeline
   and in the no-cross-encoder settings the mapper returns about 1.6–2.3 times as many risks as the
   ground truth lists; with LLM-free defaults it returns fewer (40–82 per run) but half or more of

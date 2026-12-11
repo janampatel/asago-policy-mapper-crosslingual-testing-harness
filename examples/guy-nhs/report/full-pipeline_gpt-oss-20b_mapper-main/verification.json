@@ -1,0 +1,479 @@
+{
+  "verification_version": 1,
+  "title": "Cross-lingual consistency report",
+  "generated": "2026-12-11T16:02:03+00:00",
+  "harness": {
+    "version": "0.1.0",
+    "commit": "2e0240c6e6bce3afa396e02d6dfc82332d73c280",
+    "dirty": false
+  },
+  "evaluated": {
+    "mapper_commits": [
+      "21bfcf28f72413ae6dfef0e7a2df9633868390f9"
+    ],
+    "catalogues": [
+      "0b9880752d7c"
+    ],
+    "cases": [
+      "guy-nhs-de",
+      "guy-nhs-en",
+      "guy-nhs-en-formatting",
+      "guy-nhs-en-para-heavy",
+      "guy-nhs-en-para-light",
+      "guy-nhs-en-reorder",
+      "guy-nhs-es",
+      "guy-nhs-fr"
+    ],
+    "derived_cases": [
+      "guy-nhs-en-add-5-7",
+      "guy-nhs-en-del-5-5"
+    ],
+    "runs": 50,
+    "configuration": {
+      "bi_encoder_model": "all-mpnet-base-v2",
+      "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+      "cross_encoder_type": "score",
+      "cross_encoder_model_name": null,
+      "use_cross_encoder": true,
+      "colbert_model": null,
+      "chunk_max_tokens": 512,
+      "top_n_accept": 10,
+      "top_n_judge": 10,
+      "min_score_floor": 0.7,
+      "threshold_high": null,
+      "threshold_low": null,
+      "bm25_rescue_rank": 0,
+      "rrf_min_score": 0.015,
+      "judge_prompt": "judge_risk",
+      "no_judge": true,
+      "no_grounding": false,
+      "judge_context_tokens": 0,
+      "expand_siblings": false,
+      "grounding_passes": 3,
+      "expansion_passes": 3,
+      "no_causal_synthesis": true,
+      "grounding_batch_size": 15,
+      "query_gen": true,
+      "run_plan": {
+        "requested": {
+          "bi_encoder_model": "all-mpnet-base-v2",
+          "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+          "cross_encoder_type": "score",
+          "cross_encoder_model_name": null,
+          "use_cross_encoder": true,
+          "colbert_model": null,
+          "chunk_max_tokens": 512,
+          "top_n_accept": 10,
+          "top_n_judge": 10,
+          "min_score_floor": 0.7,
+          "threshold_high": null,
+          "threshold_low": null,
+          "bm25_rescue_rank": 0,
+          "rrf_min_score": 0.015,
+          "judge_prompt": "judge_risk",
+          "no_judge": true,
+          "no_grounding": false,
+          "judge_context_tokens": 0,
+          "expand_siblings": false,
+          "grounding_passes": 3,
+          "expansion_passes": 3,
+          "no_causal_synthesis": true,
+          "grounding_batch_size": 15,
+          "query_gen": true
+        },
+        "effective": {
+          "candidate_source": "query_gen",
+          "rerank": "cross_encoder",
+          "judge": "auto_promote",
+          "grounding": true,
+          "variant_grounding": true,
+          "expansion": false,
+          "causal_synthesis": false,
+          "prefilter": false,
+          "judge_context_tokens": 0,
+          "llm_stages": [
+            "query_gen",
+            "grounding",
+            "variant_grounding"
+          ],
+          "warnings": []
+        },
+        "warnings": []
+      },
+      "structured_output_mode": "json_schema",
+      "model": "openai/gpt-oss-20b"
+    }
+  },
+  "summary": {
+    "PASS": 0,
+    "FAIL": 9,
+    "INCONCLUSIVE": 0
+  },
+  "provisional": 9,
+  "properties": [
+    {
+      "property": "formatting_invariance",
+      "relation": "invariant",
+      "transformation": "formatting",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/formatting",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "PASS",
+          "estimate": 0.0123,
+          "lower": -0.0041,
+          "upper": 0.0302,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8914,
+          "lower": 0.8383,
+          "upper": 0.9339,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "validated",
+      "first_failing_stage": null
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_heavy",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "INCONCLUSIVE",
+          "estimate": 0.0498,
+          "lower": 0.0313,
+          "upper": 0.07,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.7914,
+          "lower": 0.7417,
+          "upper": 0.8496,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": null
+    },
+    {
+      "property": "paraphrase_invariance",
+      "relation": "invariant",
+      "transformation": "paraphrase",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/para_light",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "INCONCLUSIVE",
+          "estimate": 0.0231,
+          "lower": -0.0046,
+          "upper": 0.0509,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.7328,
+          "lower": 0.6633,
+          "upper": 0.825,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": null
+    },
+    {
+      "property": "reorder_invariance",
+      "relation": "invariant",
+      "transformation": "section_reorder",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/reorder",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "PASS",
+          "estimate": 0.0227,
+          "lower": 0.0071,
+          "upper": 0.041,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8276,
+          "lower": 0.7832,
+          "upper": 0.8775,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "validated",
+      "first_failing_stage": null
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "de",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "INCONCLUSIVE",
+          "estimate": 0.0449,
+          "lower": 0.016,
+          "upper": 0.0752,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.7966,
+          "lower": 0.7504,
+          "upper": 0.8446,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "es",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "INCONCLUSIVE",
+          "estimate": 0.0434,
+          "lower": 0.019,
+          "upper": 0.0667,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8069,
+          "lower": 0.7678,
+          "upper": 0.8436,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "language_invariance",
+      "relation": "invariant",
+      "transformation": "translation",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "fr",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "equivalence reviewed by a model only"
+      ],
+      "checks": {
+        "jaccard_drop": {
+          "verdict": "INCONCLUSIVE",
+          "estimate": 0.0391,
+          "lower": 0.0134,
+          "upper": 0.068,
+          "tolerance": 0.05
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8569,
+          "lower": 0.8099,
+          "upper": 0.9099,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "model_reviewed",
+      "first_failing_stage": "chunking"
+    },
+    {
+      "property": "clause_addition",
+      "relation": "superset",
+      "transformation": "clause_add",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/add_5_7",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed",
+        "expected effect not reviewed"
+      ],
+      "checks": {
+        "containment_drop": {
+          "verdict": "PASS",
+          "estimate": 0.0137,
+          "lower": -0.0094,
+          "upper": 0.0374,
+          "tolerance": 0.05
+        },
+        "expected_effect": {
+          "verdict": "FAIL",
+          "tolerance": 0.5
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8534,
+          "lower": 0.7761,
+          "upper": 0.9133,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "validated"
+    },
+    {
+      "property": "clause_deletion",
+      "relation": "subset",
+      "transformation": "clause_delete",
+      "policy": "guy-nhs",
+      "source": "en",
+      "follow_up": "en/del_5_5",
+      "runs": [
+        5,
+        5
+      ],
+      "verdict": "FAIL",
+      "provisional": [
+        "severity policy not reviewed"
+      ],
+      "checks": {
+        "containment_drop": {
+          "verdict": "PASS",
+          "estimate": 0.0035,
+          "lower": -0.032,
+          "upper": 0.0382,
+          "tolerance": 0.05
+        },
+        "expected_effect": {
+          "verdict": "FAIL",
+          "tolerance": 0.5
+        },
+        "critical_recall": {
+          "verdict": "FAIL",
+          "estimate": 0.8132,
+          "lower": 0.7321,
+          "upper": 0.8869,
+          "tolerance": 1.0
+        }
+      },
+      "semantic_validity": "validated"
+    }
+  ],
+  "errors": [],
+  "coverage": {
+    "guy-nhs": {
+      "invariance_results": 7,
+      "sensitivity_results": 2,
+      "warning": null
+    }
+  },
+  "across_policies": {},
+  "semantic_validity": {
+    "de": "model_reviewed",
+    "en/add_5_7": "validated",
+    "en/del_5_5": "validated",
+    "en/formatting": "validated",
+    "en/para_heavy": "model_reviewed",
+    "en/para_light": "model_reviewed",
+    "en/reorder": "validated",
+    "es": "model_reviewed",
+    "fr": "model_reviewed"
+  },
+  "severity_policies": {
+    "healthcare": {
+      "id": "healthcare",
+      "domain": "healthcare",
+      "reviewed": false,
+      "author": "Claude (claude-opus-5-5), drafted for the guy-nhs case study",
+      "basis": "catalogue group and risk names in the bundled AI Atlas Nexus snapshot, read against the duties of an NHS trust (UK GDPR special-category health data, patient safety, Equality Act, NHS DSPT); covers the 85 catalogue groups that guy-nhs outputs or ground truth touch",
+      "weights": {
+        "critical": 4.0,
+        "high": 3.0,
+        "medium": 2.0,
+        "low": 1.0,
+        "unrated": 1.0
+      },
+      "requirements": {
+        "critical_recall": 1.0
+      },
+      "rated_groups": 85,
+      "rated_variants": 7,
+      "rated_risks": 12,
+      "uniform": false
+    }
+  },
+  "critical_failures": 1,
+  "counterfactual": null,
+  "statement": "Behavioural properties of the observed pipeline, verified under the stated statistical and semantic assumptions (see docs/verification-spec.md). This is not a formal verification of the mapper or of any language model in it."
+}

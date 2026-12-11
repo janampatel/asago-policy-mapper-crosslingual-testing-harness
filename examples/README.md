@@ -30,6 +30,7 @@ says so in its "Read with care" section.
 | [`llm-free_ca4309a_multilingual-bi-encoder_no-cross-encoder`](guy-nhs/report/llm-free_ca4309a_multilingual-bi-encoder_no-cross-encoder/report.md) | `ca4309a` | LLM-free, multilingual bi-encoder, no cross-encoder | 4 | 5 | 0.53 | 36–37%, failed |
 | [`llm-free_ca4309a_multilingual-bi-encoder_equal-chunks`](guy-nhs/report/llm-free_ca4309a_multilingual-bi-encoder_equal-chunks/report.md) | `ca4309a` | LLM-free, multilingual bi-encoder, equal chunk sizes | 4 | 5 | 0.40 | 45–67%, failed |
 | [`full-pipeline_llama-3.3-70b_ca4309a`](guy-nhs/report/full-pipeline_llama-3.3-70b_ca4309a/report.md) | `ca4309a` | full pipeline, Llama 3.3 70B | 4 | 1 | 0.53 | 31–41%, skipped (1 run) |
+| [`full-pipeline_gpt-oss-20b_mapper-main`](guy-nhs/report/full-pipeline_gpt-oss-20b_mapper-main/report.md) | `main` @ `21bfcf2` | full pipeline, gpt-oss-20b (local vLLM) | 10 (all transformations) | 5 | 0.63 | 0–1%, failed (beyond rerun noise, p = 0.008) |
 
 Further folders, made with the property-verification framework (every report above was also
 regenerated with it, so each now has the property, stage, severity and semantic-validity sections):

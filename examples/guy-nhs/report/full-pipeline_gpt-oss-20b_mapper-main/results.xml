@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="asago-mt metamorphic relations" tests="9" failures="9" skipped="0" errors="0">
+  <properties>
+    <property name="generated" value="2026-12-11T16:02:03+00:00" />
+    <property name="reference" value="en" />
+    <property name="mapper_commits" value="21bfcf28f72413ae6dfef0e7a2df9633868390f9" />
+    <property name="catalogues" value="0b9880752d7c" />
+    <property name="eval_mode" value="strict" />
+    <property name="violation" value="a risk stable in one version and absent from every run of the other" />
+  </properties>
+  <testsuite name="MR1 translation invariance" tests="3" failures="3" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; de">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">0 violations (0 lost, 0 gained) of 106 stable risks, violation rate 0.0; chance-corrected agreement 0.616; ground-truth risks lost 9; runs 5 vs 5</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; es">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">1 violations (1 lost, 0 gained) of 105 stable risks, violation rate 0.01; chance-corrected agreement 0.635; ground-truth risks lost 8; runs 5 vs 5</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR1.guy-nhs" name="en -&gt; fr">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">0 violations (0 lost, 0 gained) of 106 stable risks, violation rate 0.0; chance-corrected agreement 0.635; ground-truth risks lost 4; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MR2 paraphrase invariance" tests="2" failures="2" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR2.guy-nhs" name="en -&gt; en/para_heavy">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">2 violations (2 lost, 0 gained) of 101 stable risks, violation rate 0.02; chance-corrected agreement 0.6; ground-truth risks lost 9; runs 5 vs 5</failure>
+    </testcase>
+    <testcase classname="asago_mt.MR2.guy-nhs" name="en -&gt; en/para_light">
+      <failure message="violated beyond rerun noise (permutation p = 0.0159)" type="MetamorphicViolation">0 violations (0 lost, 0 gained) of 100 stable risks, violation rate 0.0; chance-corrected agreement 0.628; ground-truth risks lost 8; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MR4 section reordering invariance" tests="1" failures="1" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR4.guy-nhs" name="en -&gt; en/reorder">
+      <failure message="violated beyond rerun noise (permutation p = 0.0079)" type="MetamorphicViolation">1 violations (0 lost, 1 gained) of 107 stable risks, violation rate 0.009; chance-corrected agreement 0.647; ground-truth risks lost 8; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MR5 formatting invariance" tests="1" failures="1" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR5.guy-nhs" name="en -&gt; en/formatting">
+      <failure message="violated beyond rerun noise (permutation p = 0.0476)" type="MetamorphicViolation">1 violations (1 lost, 0 gained) of 103 stable risks, violation rate 0.01; chance-corrected agreement 0.665; ground-truth risks lost 6; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MR6 clause deletion (subset)" tests="1" failures="1" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR6.guy-nhs" name="en -&gt; en/del_5_5">
+      <failure message="provisional (severity policy not reviewed): expected_effect: 6 of 12 expected items testable: 3 FAIL, 3 INCONCLUSIVE (δ = 0.5, all); critical_recall: critical recall 0.813, CI [0.732, 0.887] &lt; 1.0" type="MetamorphicViolation">0 violations (0 lost, 0 gained) of 103 stable risks, violation rate 0.0; chance-corrected agreement 0.642; ground-truth risks lost 0; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="MR7 clause addition (superset)" tests="1" failures="1" skipped="0" errors="0">
+    <testcase classname="asago_mt.MR7.guy-nhs" name="en -&gt; en/add_5_7">
+      <failure message="provisional (severity policy not reviewed; expected effect not reviewed): expected_effect: 8 of 8 expected items testable: 1 FAIL, 7 INCONCLUSIVE (δ = 0.5, all); critical_recall: critical recall 0.853, CI [0.776, 0.913] &lt; 1.0" type="MetamorphicViolation">0 violations (0 lost, 0 gained) of 117 stable risks, violation rate 0.0; chance-corrected agreement 0.522; ground-truth risks lost 0; runs 5 vs 5</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

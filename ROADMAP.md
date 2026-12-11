@@ -31,7 +31,10 @@ asago team.
    one run per language, so LLM noise and language effects cannot be told apart, and it predates
    upstream `main`. Five runs per version on `main`, with the documented OpenAI setup
    (`configs/frozen-openai.yaml`), would let every property be decided and show whether the LLM
-   stages undo the wording sensitivity seen in chunking and retrieval.
+   stages undo the wording sensitivity seen in chunking and retrieval. *Done with a local open
+   model (gpt-oss-20b, five runs per version on `main`,
+   [findings 4.1](docs/findings-guy-nhs.md#41-full-pipeline-with-a-rerun-baseline-gpt-oss-20b-mapper-main)):
+   the LLM stages undo it. The OpenAI setup is still open.*
 4. **Understand the low precision.** No run passes upstream's bar (recall ≥ 0.80 and precision
    ≥ 0.60); precision is about 0.44 even for English. The loose evaluation finds most English
    outputs close to some ground-truth risk, which suggests the ground truth may be incomplete. A
